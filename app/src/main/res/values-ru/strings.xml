@@ -473,7 +473,6 @@
     <string name="loading_format">Загрузка формата…</string>
     <string name="buffer_health_label">Состояние буфера</string>
     <string name="playback_speed_label">Скорость воспроизведения</string>
-    <string name="state_label">Состояние</string>
     <string name="media_id_label">ID Медиа</string>
     <string name="status_active">АКТИВНЫЙ</string>
     <string name="status_inactive">НЕАКТИВНЫЙ</string>

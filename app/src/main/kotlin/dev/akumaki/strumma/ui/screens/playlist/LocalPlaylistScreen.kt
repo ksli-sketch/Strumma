@@ -67,6 +67,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -153,6 +154,7 @@ fun LocalPlaylistScreen(
     viewModel: LocalPlaylistViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val menuState = LocalMenuState.current
     val database = LocalDatabase.current
     val haptic = LocalHapticFeedback.current
@@ -211,7 +213,7 @@ fun LocalPlaylistScreen(
                             sourceChangeTarget = null
                             sourceChangeSaving = false
                             snackbarHostState.showSnackbar(
-                                context.getString(R.string.song_source_changed),
+                                resources.getString(R.string.song_source_changed),
                             )
                         }
                     } catch (error: CancellationException) {
@@ -221,7 +223,7 @@ fun LocalPlaylistScreen(
                         withContext(Dispatchers.Main) {
                             sourceChangeSaving = false
                             snackbarHostState.showSnackbar(
-                                context.getString(R.string.song_source_change_failed),
+                                resources.getString(R.string.song_source_change_failed),
                             )
                         }
                     }
@@ -234,7 +236,7 @@ fun LocalPlaylistScreen(
         viewModel.coverEvents.collect { event ->
             when (event) {
                 is PlaylistCoverEvent.ShowMessage -> {
-                    snackbarHostState.showSnackbar(context.getString(event.messageRes))
+                    snackbarHostState.showSnackbar(resources.getString(event.messageRes))
                 }
             }
         }
@@ -531,7 +533,7 @@ fun LocalPlaylistScreen(
                         }.onFailure {
                             withContext(Dispatchers.Main) {
                                 snackbarHostState.showSnackbar(
-                                    message = context.getString(R.string.error_unknown),
+                                    message = resources.getString(R.string.error_unknown),
                                     withDismissAction = true,
                                 )
                             }
@@ -875,7 +877,7 @@ fun LocalPlaylistScreen(
                                     if (remoteResult.isFailure) {
                                         withContext(Dispatchers.Main) {
                                             snackbarHostState.showSnackbar(
-                                                message = context.getString(R.string.error_unknown),
+                                                message = resources.getString(R.string.error_unknown),
                                                 withDismissAction = true,
                                             )
                                         }

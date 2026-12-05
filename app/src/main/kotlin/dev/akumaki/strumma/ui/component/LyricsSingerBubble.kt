@@ -97,7 +97,7 @@ fun lyricsSingerSide(
 
 @Composable
 fun rememberLyricsSingerLabelFormatter(): (List<String>) -> String? {
-    val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+    val locale: Locale = LocalConfiguration.current.locales[0]
     return remember(locale) {
         val formatter = ListFormatter.getInstance(locale)
         val formatLabel: (List<String>) -> String? = { singers ->

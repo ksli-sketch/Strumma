@@ -48,8 +48,9 @@ fun headerDownloadState(
     var hasPausedDownload = false
 
     distinctSongIds.forEach { songId ->
-        val download = downloads[songId]
-        when (download?.state) {
+        // Not downloaded: adds no progress.
+        val download = downloads[songId] ?: return@forEach
+        when (download.state) {
             Download.STATE_COMPLETED -> {
                 completedCount++
                 progressTotal += 1f
@@ -80,6 +81,11 @@ fun headerDownloadState(
                         hasPausedDownload || download.stopReason == COLLECTION_PAUSE_STOP_REASON
                 }
             }
+
+            // Failed or being removed: adds no progress.
+            Download.STATE_FAILED,
+            Download.STATE_REMOVING,
+            -> Unit
         }
     }
 

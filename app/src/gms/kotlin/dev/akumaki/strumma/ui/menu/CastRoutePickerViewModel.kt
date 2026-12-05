@@ -139,7 +139,6 @@ internal class CastRoutePickerViewModel(
 
     override fun onCleared() {
         stopDiscovery()
-        super.onCleared()
     }
 
     private fun refreshRoutes() {

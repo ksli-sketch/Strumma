@@ -22,7 +22,10 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import dev.akumaki.strumma.constants.GitHubContributorsEtagKey
 import dev.akumaki.strumma.constants.GitHubContributorsJsonKey
+import dev.akumaki.strumma.constants.GitHubContributorsLastCheckedAtKey
+import dev.akumaki.strumma.constants.GitHubContributorsRepositoryKey
 import dev.akumaki.strumma.utils.GitHubRepository
 import dev.akumaki.strumma.utils.ServiceConfig
 import dev.akumaki.strumma.utils.dataStore
@@ -85,31 +88,44 @@ class AboutContributorsRepository
 
         suspend fun contributors(): Result<AboutContributorCollection> =
             withContext(Dispatchers.IO) {
-                val preferences = context.dataStore.data.first()
-                val cachedJson = preferences[GitHubContributorsJsonKey]
-                val cachedContributors =
-                    cachedJson
-                        ?.takeIf { json -> json.isNotBlank() }
-                        ?.let { json -> parseContributorsJsonSafely(json, maxContributors = ContributorsLimit) }
-                        ?.takeIf { contributors -> !contributors.isEmpty }
-
-                if (cachedContributors != null) {
-                    return@withContext cachedContributors.success()
-                }
-
                 val repository =
                     ServiceConfig.sourceRepository
                         ?: return@withContext Result.failure(IllegalStateException("No source repository is configured"))
+                val preferences = context.dataStore.data.first()
+                val cachedContributors =
+                    preferences[GitHubContributorsJsonKey]
+                        ?.takeIf { json ->
+                            json.isNotBlank() &&
+                                ContributorsCachePolicy.cacheBelongsTo(preferences[GitHubContributorsRepositoryKey], repository)
+                        }?.let { json -> parseContributorsJsonSafely(json, maxContributors = ContributorsLimit) }
+                        ?.takeIf { contributors -> !contributors.isEmpty }
+                val now = System.currentTimeMillis()
+
+                if (cachedContributors != null &&
+                    ContributorsCachePolicy.isFresh(preferences[GitHubContributorsLastCheckedAtKey], now)
+                ) {
+                    return@withContext cachedContributors.success()
+                }
 
                 val networkResult =
                     try {
-                        fetchRepoContributorsNetwork(repository)
+                        fetchRepoContributorsNetwork(
+                            repository = repository,
+                            etag = preferences[GitHubContributorsEtagKey].takeIf { cachedContributors != null },
+                        )
                     } catch (throwable: Throwable) {
                         if (throwable is CancellationException) throw throwable
-                        return@withContext Result.failure(throwable)
+                        return@withContext cachedContributors?.success() ?: Result.failure(throwable)
                     }
 
                 when {
+                    networkResult.status == HttpStatusCode.NotModified && cachedContributors != null -> {
+                        context.dataStore.edit { settings ->
+                            settings[GitHubContributorsLastCheckedAtKey] = now
+                        }
+                        cachedContributors.success()
+                    }
+
                     networkResult.status.value in 200..299 && networkResult.body.isNotBlank() -> {
                         val contributors =
                             parseContributorsJsonSafely(
@@ -118,26 +134,37 @@ class AboutContributorsRepository
                             )
                         when {
                             !contributors.isEmpty -> {
-                                context.dataStore.edit { preferences ->
-                                    preferences[GitHubContributorsJsonKey] = networkResult.body
+                                context.dataStore.edit { settings ->
+                                    settings[GitHubContributorsJsonKey] = networkResult.body
+                                    settings[GitHubContributorsRepositoryKey] = ContributorsCachePolicy.repositoryKey(repository)
+                                    settings[GitHubContributorsLastCheckedAtKey] = now
+                                    val etag = networkResult.etag
+                                    if (etag.isNullOrBlank()) {
+                                        settings.remove(GitHubContributorsEtagKey)
+                                    } else {
+                                        settings[GitHubContributorsEtagKey] = etag
+                                    }
                                 }
                                 contributors.success()
                             }
 
                             else -> {
-                                Result.failure(IllegalStateException("No contributors found"))
+                                cachedContributors?.success()
+                                    ?: Result.failure(IllegalStateException("No contributors found"))
                             }
                         }
                     }
 
                     else -> {
-                        Result.failure(IllegalStateException("GitHub contributors request failed"))
+                        cachedContributors?.success()
+                            ?: Result.failure(IllegalStateException("GitHub contributors request failed"))
                     }
                 }
             }
 
         private suspend fun fetchRepoContributorsNetwork(
             repository: GitHubRepository,
+            etag: String?,
             perPage: Int = ContributorsLimit,
         ): ContributorsNetworkResult {
             val response: HttpResponse =
@@ -145,11 +172,13 @@ class AboutContributorsRepository
                     headers {
                         append("Accept", "application/vnd.github+json")
                         append("User-Agent", "Strumma")
+                        if (!etag.isNullOrBlank()) append("If-None-Match", etag)
                     }
                 }
             return ContributorsNetworkResult(
                 status = response.status,
-                body = response.bodyAsText(),
+                body = if (response.status == HttpStatusCode.NotModified) "" else response.bodyAsText(),
+                etag = response.headers["ETag"],
             )
         }
 
@@ -192,6 +221,7 @@ class AboutContributorsRepository
         private data class ContributorsNetworkResult(
             val status: HttpStatusCode,
             val body: String,
+            val etag: String?,
         )
 
         private companion object {

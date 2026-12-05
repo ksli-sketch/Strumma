@@ -23,7 +23,7 @@ import android.text.StaticLayout
 import android.text.TextPaint
 import android.view.PixelCopy
 import android.view.View
-import androidx.annotation.RequiresApi
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toBitmap
@@ -59,7 +59,6 @@ object ComposeToImage {
         return runCatching { bitmap.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull() ?: bitmap
     }
 
-    @androidx.annotation.RequiresApi(Build.VERSION_CODES.O)
     private suspend fun pixelCopyViewBitmap(view: View): Bitmap? {
         if (!view.isAttachedToWindow || view.width <= 0 || view.height <= 0) return null
         val activity = view.context.findActivity() ?: return null
@@ -106,12 +105,7 @@ object ComposeToImage {
                 }
             }
 
-        val original =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                pixelCopyViewBitmap(view) ?: fallbackBitmap
-            } else {
-                fallbackBitmap
-            }
+        val original = pixelCopyViewBitmap(view) ?: fallbackBitmap
         val needsScale =
             (targetWidth != null && targetWidth > 0 && targetWidth != original.width) ||
                 (targetHeight != null && targetHeight > 0 && targetHeight != original.height)
@@ -180,7 +174,6 @@ object ComposeToImage {
         return out
     }
 
-    @RequiresApi(Build.VERSION_CODES.M)
     suspend fun createLyricsImage(
         context: Context,
         coverArtUrl: String?,
@@ -693,7 +686,7 @@ object ComposeToImage {
         val baseSize = minOf(canvasWidth, canvasHeight).toFloat()
         val logoSize = (baseSize * 0.045f).toInt()
 
-        val rawLogo = context.getDrawable(R.drawable.small_icon)?.toBitmap(logoSize, logoSize)
+        val rawLogo = ContextCompat.getDrawable(context, R.drawable.small_icon)?.toBitmap(logoSize, logoSize)
         val logo =
             rawLogo?.let { source ->
                 val colored = Bitmap.createBitmap(source.width, source.height, Bitmap.Config.ARGB_8888)

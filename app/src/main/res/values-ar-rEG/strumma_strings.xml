@@ -78,8 +78,12 @@
     <string name="news_tooltip_body">عندك إعلانات جديدة من المطورين لسه مقريتهاش.</string>
     <string name="news_author_on_date">%1$s · %2$s</string>
     <plurals name="news_article_count">
-        <item quantity="one">ولا مقال</item>
-        <item quantity="other">مقال واحد</item>
+        <item quantity="zero">ولا مقال</item>
+        <item quantity="one">مقال واحد</item>
+        <item quantity="two">مقالين</item>
+        <item quantity="few">%d مقالات</item>
+        <item quantity="many">%d مقال</item>
+        <item quantity="other">%d مقال</item>
     </plurals>
     <string name="no_title">من غير عنوان</string>
     <string name="unknown_artist">فنان مش معروف</string>
@@ -177,7 +181,6 @@
     <string name="share_as_image">مشاركة كصورة</string>
     <string name="max_selection_limit">أقصى حد للتحديد</string>
     <string name="share_selected">مشاركة المحدد</string>
-    <string name="customize_colors">تخصيص الألوان</string>
     <string name="lyrics_share_layout">التخطيط</string>
     <string name="lyrics_share_layout_square">مربع</string>
     <string name="lyrics_share_layout_portrait">رأسي</string>
@@ -232,12 +235,20 @@
     <string name="show_tags_in_library_desc">بيظهر فلاتر التاجات فوق في المكتبة</string>
     <string name="already_in_playlist">موجودة أصلاً في البلاي ليست:</string>
     <plurals name="n_element">
-        <item quantity="one">ولا عنصر</item>
-        <item quantity="other">عنصر واحد</item>
+        <item quantity="zero">ولا عنصر</item>
+        <item quantity="one">عنصر واحد</item>
+        <item quantity="two">عنصرين</item>
+        <item quantity="few">%d عناصر</item>
+        <item quantity="many">%d عنصر</item>
+        <item quantity="other">%d عنصر</item>
     </plurals>
     <plurals name="n_time">
-        <item quantity="one">ولا مرة</item>
-        <item quantity="other">مرة واحدة</item>
+        <item quantity="zero">ولا مرة</item>
+        <item quantity="one">مرة واحدة</item>
+        <item quantity="two">مرتين</item>
+        <item quantity="few">%d مرات</item>
+        <item quantity="many">%d مرة</item>
+        <item quantity="other">%d مرة</item>
     </plurals>
     <string name="seek_forward_dynamic">+%1$d ثانية للأمام</string>
     <string name="seek_backward_dynamic">-%1$d ثانية للخلف</string>
@@ -370,8 +381,12 @@
     <string name="empty_album">الألبوم فاضي</string>
     <string name="empty_album_desc">الألبوم ده مفيش فيه أي أغاني</string>
     <plurals name="seconds">
-        <item quantity="one">ولا ثانية</item>
-        <item quantity="other">ثانية واحدة</item>
+        <item quantity="zero">ولا ثانية</item>
+        <item quantity="one">ثانية واحدة</item>
+        <item quantity="two">ثانيتين</item>
+        <item quantity="few">%d ثواني</item>
+        <item quantity="many">%d ثانية</item>
+        <item quantity="other">%d ثانية</item>
     </plurals>
     <string name="audio_crossfade_title">التداخل الصوتي (Crossfade)</string>
     <string name="audio_crossfade_description">تداخل الأغنية الجاية مع اختفاء الأغنية الحالية تدريجياً.</string>
@@ -444,7 +459,6 @@
     <string name="theme_seed_tertiary">الثالث</string>
     <string name="theme_seed_neutral">المحايد</string>
     <string name="theme_editor_title">لون %1$s</string>
-    <string name="theme_editor_hex">Hex</string>
     <string name="theme_editor_hex_input">قيمة Hex (#RRGGBB أو #AARRGGBB)</string>
     <string name="theme_presets_title">الإعدادات الجاهزة</string>
     <string name="copy">نسخ</string>

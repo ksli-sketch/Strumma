@@ -7,6 +7,7 @@
 
 package dev.akumaki.strumma.backup.drive
 
+import android.annotation.SuppressLint
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -16,6 +17,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import dev.akumaki.strumma.backup.BackupArchiveRepository
 import dev.akumaki.strumma.db.InternalDatabase
+import dev.akumaki.strumma.utils.ensureFreeSpace
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -112,7 +114,7 @@ class DriveBackupRepository @Inject constructor(@ApplicationContext private val 
     suspend fun download(token: String, backup: DriveBackupMetadata, onProgress: (Int) -> Unit): File =
         withContext(Dispatchers.IO) {
             if (backup.size !in 1..MAX_ARCHIVE_BYTES) throw DriveBackupException(DriveBackupFailure.STORAGE)
-            if (context.cacheDir.usableSpace < backup.size * 2 + STORAGE_RESERVE_BYTES) {
+            if (!context.ensureFreeSpace(context.cacheDir, backup.size * 2 + STORAGE_RESERVE_BYTES)) {
                 throw DriveBackupException(DriveBackupFailure.STORAGE)
             }
             val archive = createTemporaryArchive(forRestore = true)
@@ -153,6 +155,9 @@ class DriveBackupRepository @Inject constructor(@ApplicationContext private val 
             }
         }
 
+    // This guard runs on every block read, where asking the system to clear cached files would be too slow; space
+    // for the restore was already cleared before the download (ensureFreeSpace).
+    @SuppressLint("UsableSpace")
     private suspend fun validateArchive(archive: File) {
         ZipFile(archive).use { zip ->
             val entries = zip.entries()

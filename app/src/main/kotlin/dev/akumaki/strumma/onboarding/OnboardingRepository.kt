@@ -108,9 +108,7 @@ class OnboardingRepository
             }
 
         private fun appInstallationData(): OnboardingPermissionData {
-            val isAllowed =
-                Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
-                    context.packageManager.canRequestPackageInstalls()
+            val isAllowed = context.packageManager.canRequestPackageInstalls()
 
             return if (isAllowed) {
                 OnboardingPermissionData(

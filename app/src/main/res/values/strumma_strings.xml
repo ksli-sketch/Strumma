@@ -334,7 +334,6 @@
     <string name="share_as_image">Share as image</string>
     <string name="max_selection_limit">Max selection limit</string>
     <string name="share_selected">Share selected</string>
-    <string name="customize_colors">Customize colors</string>
     <string name="lyrics_share_layout">Layout</string>
     <string name="lyrics_share_layout_square">Square</string>
     <string name="lyrics_share_layout_portrait">Portrait</string>
@@ -710,7 +709,6 @@
     <string name="theme_seed_tertiary">Tertiary</string>
     <string name="theme_seed_neutral">Neutral</string>
     <string name="theme_editor_title">%1$s Color</string>
-    <string name="theme_editor_hex">Hex</string>
     <string name="theme_editor_hex_input">Hex value (#RRGGBB or #AARRGGBB)</string>
     <string name="theme_presets_title">Presets</string>
     <string name="copy">Copy</string>

@@ -194,7 +194,6 @@
     <string name="music_recognition_notification_recognition_failed_text">識別服務無法辨識此音訊。請稍後再試。</string>
     <string name="max_selection_limit">最大選擇數量限制</string>
     <string name="share_selected">分享所選選項</string>
-    <string name="customize_colors">自訂顏色</string>
     <string name="lyrics_share_layout">佈局</string>
     <string name="lyrics_share_layout_square">方塊</string>
     <string name="lyrics_share_layout_portrait">肖像</string>
@@ -460,7 +459,6 @@
     <string name="theme_seed_tertiary">主題三級色</string>
     <string name="theme_seed_neutral">中性</string>
     <string name="theme_editor_title">%1$s 顏色</string>
-    <string name="theme_editor_hex">Hex</string>
     <string name="theme_editor_hex_input">Hex 值 (#RRGGBB 或 #AARRGGBB)</string>
     <string name="theme_presets_title">預設</string>
     <string name="copy">複製</string>

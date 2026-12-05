@@ -15,6 +15,7 @@ import android.net.Uri
 import android.os.Message
 import android.view.ViewGroup
 import android.webkit.CookieManager
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
@@ -485,6 +486,15 @@ private fun SpotifyLoginSheet(
 
                             webViewClient =
                                 object : WebViewClient() {
+                                    override fun onRenderProcessGone(
+                                        view: WebView,
+                                        detail: RenderProcessGoneDetail,
+                                    ): Boolean {
+                                        // The sheet's WebViews cannot be used again; closing it destroys them.
+                                        onDismiss()
+                                        return true
+                                    }
+
                                     override fun shouldOverrideUrlLoading(
                                         view: WebView,
                                         request: WebResourceRequest,
@@ -527,6 +537,7 @@ private fun SpotifyLoginSheet(
                                     parentWebView = this,
                                     captureCookies = { url -> captureCookies(url) },
                                     onActiveWebViewChanged = { activeWebView -> webView = activeWebView },
+                                    onRendererGone = onDismiss,
                                 )
                             webView = this
                             mainWebView = this
@@ -578,6 +589,7 @@ private class SpotifyLoginWebChromeClient(
     private val parentWebView: WebView,
     private val captureCookies: (String?) -> Boolean,
     private val onActiveWebViewChanged: (WebView) -> Unit,
+    private val onRendererGone: () -> Unit,
 ) : WebChromeClient() {
     override fun onCreateWindow(
         view: WebView,
@@ -595,6 +607,14 @@ private class SpotifyLoginWebChromeClient(
                 configureSpotifyLoginWebView()
                 webViewClient =
                     object : WebViewClient() {
+                        override fun onRenderProcessGone(
+                            view: WebView,
+                            detail: RenderProcessGoneDetail,
+                        ): Boolean {
+                            onRendererGone()
+                            return true
+                        }
+
                         override fun shouldOverrideUrlLoading(
                             view: WebView,
                             request: WebResourceRequest,

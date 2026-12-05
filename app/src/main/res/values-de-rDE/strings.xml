@@ -401,7 +401,6 @@
     <string name="loading_format">Format wird geladen</string>
     <string name="buffer_health_label">Pufferzustand</string>
     <string name="playback_speed_label">Wiedergabegeschwindigkeit</string>
-    <string name="state_label">Status</string>
     <string name="media_id_label">Medien-ID</string>
     <string name="about">Über</string>
     <string name="new_version_available">Neue Version verfügbar</string>

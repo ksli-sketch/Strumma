@@ -7,6 +7,7 @@
 
 package dev.akumaki.strumma.ui.screens.settings
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -46,6 +47,8 @@ object DiscordPresenceManager {
 
     private var scope: CoroutineScope? = null
     private var lifecycleObserver: LifecycleEventObserver? = null
+    // Created with the application context only (see getOrCreateRpc), so it holds no activity.
+    @SuppressLint("StaticFieldLeak")
     private var rpcInstance: DiscordRPC? = null
     private var rpcToken: String? = null
 

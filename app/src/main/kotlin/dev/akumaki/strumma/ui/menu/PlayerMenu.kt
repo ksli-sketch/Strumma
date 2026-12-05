@@ -62,6 +62,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -127,6 +128,7 @@ import kotlin.math.log2
 import kotlin.math.pow
 import kotlin.math.round
 import kotlin.math.roundToInt
+import java.util.Locale
 
 @Composable
 fun PlayerMenu(
@@ -143,6 +145,7 @@ fun PlayerMenu(
 ) {
     mediaMetadata ?: return
     val context = LocalContext.current
+    val resources = LocalResources.current
     val database = LocalDatabase.current
     val playerConnection = LocalPlayerConnection.current ?: return
     val deviceMusicVolumeController = rememberDeviceMusicVolumeController()
@@ -234,8 +237,8 @@ fun PlayerMenu(
         onAddComplete = { songCount, playlistNames ->
             val message =
                 when {
-                    playlistNames.size == 1 -> context.getString(R.string.added_to_playlist, playlistNames.first())
-                    else -> context.getString(R.string.added_to_n_playlists, playlistNames.size)
+                    playlistNames.size == 1 -> resources.getString(R.string.added_to_playlist, playlistNames.first())
+                    else -> resources.getString(R.string.added_to_n_playlists, playlistNames.size)
                 }
             Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
         },
@@ -341,7 +344,7 @@ fun PlayerMenu(
 
     val nowPlayingTitle =
         remember(mediaMetadata.title) {
-            mediaMetadata.title.ifBlank { context.getString(R.string.no_title) }
+            mediaMetadata.title.ifBlank { resources.getString(R.string.no_title) }
         }
 
     val nowPlayingSubtitle =
@@ -458,7 +461,7 @@ fun PlayerMenu(
                             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                             val clip =
                                 ClipData.newPlainText(
-                                    context.getString(R.string.copy_link),
+                                    resources.getString(R.string.copy_link),
                                     "https://music.youtube.com/watch?v=${mediaMetadata.id}",
                                 )
                             clipboard.setPrimaryClip(clip)
@@ -628,7 +631,7 @@ fun PlayerMenu(
                                     Toast
                                         .makeText(
                                             context,
-                                            context.getString(R.string.external_downloader_not_configured),
+                                            resources.getString(R.string.external_downloader_not_configured),
                                             Toast.LENGTH_LONG,
                                         ).show()
                                 }
@@ -636,7 +639,7 @@ fun PlayerMenu(
                                     Toast
                                         .makeText(
                                             context,
-                                            context.getString(R.string.external_downloader_not_installed),
+                                            resources.getString(R.string.external_downloader_not_installed),
                                             Toast.LENGTH_SHORT,
                                         ).show()
                                 }
@@ -1125,7 +1128,7 @@ private fun isPitchSemitoneAligned(pitch: Float): Boolean {
     return abs(reconstructed - pitch) < 0.0015f
 }
 
-private fun formatMultiplier(multiplier: Float): String = String.format("%.2f", multiplier)
+private fun formatMultiplier(multiplier: Float): String = String.format(Locale.getDefault(), "%.2f", multiplier)
 
 private fun sliderToMultiplier(slider: Float): Float {
     val t = slider.coerceIn(0f, 1f)

@@ -627,7 +627,7 @@ object TTMLParser {
                 val nextStart = starts.drop(index + 1).firstOrNull { it != null }
                 val end = explicitEnd ?: nextStart ?: trackEnd
                 val timing =
-                    if (start != null && end != null && end > start && start >= 0L) {
+                    if (start != null && end > start && start >= 0L) {
                         TtmlTimeRange(start, end)
                     } else {
                         null

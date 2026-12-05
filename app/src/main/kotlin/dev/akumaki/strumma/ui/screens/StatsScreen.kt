@@ -112,6 +112,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -193,7 +194,7 @@ fun StatsScreen(
         remember(playerConnection) { playerConnection?.mediaMetadata ?: flowOf(null) }
     val isPlaying by isPlayingFlow.collectAsStateWithLifecycle(initialValue = false)
     val mediaMetadata by mediaMetadataFlow.collectAsStateWithLifecycle(initialValue = null)
-    val context = LocalContext.current
+    val resources = LocalResources.current
 
     val screenState by viewModel.screenState.collectAsStateWithLifecycle()
     val isYearPickerOpen by viewModel.yearPickerOpen.collectAsStateWithLifecycle()
@@ -546,7 +547,7 @@ fun StatsScreen(
                                     onClick = {
                                         playerConnection?.playQueue(
                                             ListQueue(
-                                                title = context.getString(R.string.most_played_songs),
+                                                title = resources.getString(R.string.most_played_songs),
                                                 items = mostPlayedSongs.map { it.toMediaMetadata().toMediaItem() }.shuffled(),
                                             ),
                                         )
@@ -706,7 +707,7 @@ private fun LazyItemScope.sectionMotion(): Modifier {
 }
 
 @Composable
-private fun currentLocale(): Locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+private fun currentLocale(): Locale = LocalConfiguration.current.locales[0]
 
 @Composable
 private fun rememberIntegerFormat(): NumberFormat {

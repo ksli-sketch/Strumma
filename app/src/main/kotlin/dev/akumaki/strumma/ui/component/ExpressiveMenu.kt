@@ -740,6 +740,9 @@ class MenuSectionScope internal constructor() {
     }
 }
 
+// A menu builder like action() and toggle(): it adds a row and emits no UI, so it is named like them. It is
+// composable only to read string resources.
+@Suppress("ComposableNaming")
 @Composable
 fun MenuSectionScope.downloadAction(
     state: Int?,

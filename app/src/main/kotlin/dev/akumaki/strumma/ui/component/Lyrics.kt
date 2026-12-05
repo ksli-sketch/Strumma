@@ -11,11 +11,9 @@ package dev.akumaki.strumma.ui.component
 
 import android.annotation.SuppressLint
 import android.content.res.Configuration
-import android.os.Build
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
-import androidx.annotation.RequiresApi
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -103,6 +101,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -402,7 +401,6 @@ private fun KaraokeWord(
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.M)
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @SuppressLint("UnusedBoxWithConstraintsScope", "StringFormatInvalid")
 @Composable
@@ -415,6 +413,7 @@ fun Lyrics(
     val menuState = LocalMenuState.current
     val density = LocalDensity.current
     val context = LocalContext.current
+    val resources = LocalResources.current
     val configuration = LocalConfiguration.current
 
     DisposableEffect(Unit) {
@@ -600,7 +599,7 @@ fun Lyrics(
             Toast
                 .makeText(
                     context,
-                    context.getString(R.string.max_selection_limit),
+                    resources.getString(R.string.max_selection_limit),
                     Toast.LENGTH_SHORT,
                 ).show()
             showMaxSelectionToast = false

@@ -29,7 +29,6 @@
     <string name="share_as_image">Als Bild teilen</string>
     <string name="max_selection_limit">Maximale Auswahlgrenze</string>
     <string name="share_selected">Teilen ausgewählt</string>
-    <string name="customize_colors">Farben anpassen</string>
     <string name="more_options">Weitere Optionen</string>
     <string name="remove_from_cache">Aus Cache entfernen</string>
     <string name="select">Alles auswählen</string>
@@ -387,7 +386,6 @@
     <string name="theme_seed_tertiary">Tertiär</string>
     <string name="theme_seed_neutral">Neutral</string>
     <string name="theme_editor_title">%1$s Farbe</string>
-    <string name="theme_editor_hex">Hex</string>
     <string name="theme_editor_hex_input">Hex-Wert (#RRGGBB oder #AARRGGBB)</string>
     <string name="theme_presets_title">Vorlagen</string>
     <string name="copy">Kopieren</string>

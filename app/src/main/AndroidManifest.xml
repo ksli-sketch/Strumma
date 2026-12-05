@@ -100,8 +100,9 @@
                     android:scheme="strumma" />
             </intent-filter>
 
-            <!-- Youtube filter -->
-            <intent-filter>
+            <!-- Youtube filter. These links stay unverified: the app cannot be verified for YouTube's domains, so
+                 Android asks the user whether to open them here. -->
+            <intent-filter tools:ignore="AppLinkWarning">
                 <action android:name="android.intent.action.VIEW" />
                 <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
                 <action android:name="android.nfc.action.NDEF_DISCOVERED" />
@@ -131,7 +132,8 @@
                 <data android:pathPrefix="/search" />
             </intent-filter>
 
-            <intent-filter>
+            <!-- Unverified for the same reason as the YouTube filter above. -->
+            <intent-filter tools:ignore="AppLinkWarning">
                 <action android:name="android.intent.action.VIEW" />
                 <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
                 <action android:name="android.nfc.action.NDEF_DISCOVERED" />

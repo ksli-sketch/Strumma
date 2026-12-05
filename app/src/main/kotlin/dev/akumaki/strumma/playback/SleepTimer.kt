@@ -8,6 +8,7 @@
 package dev.akumaki.strumma.playback
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.media3.common.C
@@ -25,7 +26,7 @@ class SleepTimer(
     private val service: MusicService,
 ) : Player.Listener {
     private var sleepTimerJob: Job? = null
-    var triggerTime by mutableStateOf(-1L)
+    var triggerTime by mutableLongStateOf(-1L)
         private set
     var pauseWhenSongEnd by mutableStateOf(false)
         private set

@@ -75,6 +75,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.Morph
 import coil3.compose.AsyncImage
@@ -447,7 +448,7 @@ private fun SettingsProfileManagePill(isPressed: Boolean) {
                 modifier =
                     Modifier
                         .size(18.dp)
-                        .offset(x = arrowShift),
+                        .offset { IntOffset(arrowShift.roundToPx(), 0) },
             )
         }
     }
@@ -730,7 +731,7 @@ fun SettingsHubListItem(
                     modifier =
                         Modifier
                             .size(SettingsDimensions.ChevronSize)
-                            .offset(x = chevronShift),
+                            .offset { IntOffset(chevronShift.roundToPx(), 0) },
                 )
             }
         },

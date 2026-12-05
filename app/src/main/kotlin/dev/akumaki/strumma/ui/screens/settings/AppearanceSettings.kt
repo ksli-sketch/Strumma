@@ -60,6 +60,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -156,6 +157,7 @@ fun AppearanceSettings(navController: NavController) {
     val playlistTagsViewModel: PlaylistTagsViewModel = hiltViewModel()
     val playlistTagsState by playlistTagsViewModel.screenState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val defaultDisableAnimations = remember(context) { context.isLowRamDevice() }
     val (dynamicTheme, onDynamicThemeChange) =
         rememberPreference(
@@ -356,7 +358,7 @@ fun AppearanceSettings(navController: NavController) {
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri == null) return@rememberLauncherForActivityResult
             if (!CustomFontLoader.isSupportedTtf(context, uri)) {
-                Toast.makeText(context, context.getString(R.string.custom_font_invalid), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, resources.getString(R.string.custom_font_invalid), Toast.LENGTH_SHORT).show()
                 return@rememberLauncherForActivityResult
             }
 

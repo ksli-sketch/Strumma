@@ -68,6 +68,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -97,6 +98,7 @@ fun LogcatScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(viewModel, context, snackbarHostState) {
@@ -105,7 +107,7 @@ fun LogcatScreen(
                 is LogcatEffect.Copy -> {
                     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                     clipboard.setPrimaryClip(ClipData.newPlainText(null, effect.text))
-                    snackbarHostState.showSnackbar(context.getString(effect.confirmationResId))
+                    snackbarHostState.showSnackbar(resources.getString(effect.confirmationResId))
                 }
 
                 is LogcatEffect.Share -> {
@@ -117,7 +119,7 @@ fun LogcatScreen(
                     context.startActivity(
                         Intent.createChooser(
                             shareIntent,
-                            context.getString(R.string.share_logs),
+                            resources.getString(R.string.share_logs),
                         ),
                     )
                 }
@@ -133,13 +135,13 @@ fun LogcatScreen(
                     context.startActivity(
                         Intent.createChooser(
                             exportIntent,
-                            context.getString(R.string.export),
+                            resources.getString(R.string.export),
                         ),
                     )
                 }
 
                 is LogcatEffect.Message -> {
-                    snackbarHostState.showSnackbar(context.getString(effect.messageResId))
+                    snackbarHostState.showSnackbar(resources.getString(effect.messageResId))
                 }
             }
         }

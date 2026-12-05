@@ -7,13 +7,13 @@
 
 package dev.akumaki.strumma.musicrecognition
 
-import android.app.PendingIntent
 import android.content.Intent
 import android.graphics.drawable.Icon
 import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import dev.akumaki.strumma.R
+import dev.akumaki.strumma.utils.startActivityAndCollapseCompat
 
 class MusicRecognitionTileService : TileService() {
     override fun onStartListening() {
@@ -37,19 +37,7 @@ class MusicRecognitionTileService : TileService() {
     }
 
     private fun launchAndCollapse(launchIntent: Intent) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            val pendingIntent =
-                PendingIntent.getActivity(
-                    this,
-                    0,
-                    launchIntent,
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-                )
-            startActivityAndCollapse(pendingIntent)
-        } else {
-            @Suppress("DEPRECATION")
-            startActivityAndCollapse(launchIntent)
-        }
+        startActivityAndCollapseCompat(launchIntent)
     }
 
     private fun updateTile() {

@@ -9,6 +9,7 @@
 
 package dev.akumaki.strumma.ui.screens.settings
 
+import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -25,6 +26,8 @@ import androidx.navigation.NavController
 import dev.akumaki.strumma.BuildConfig
 import dev.akumaki.strumma.R
 
+// The "open by default" settings action (API 31) is used only when isAndroid12OrLater is true.
+@SuppressLint("InlinedApi")
 @Composable
 fun buildSettingsContent(
     navController: NavController,

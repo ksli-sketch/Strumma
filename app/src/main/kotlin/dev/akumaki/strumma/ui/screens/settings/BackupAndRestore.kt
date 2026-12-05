@@ -64,6 +64,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -142,6 +143,7 @@ fun BackupAndRestore(
     val exportPlaylistState by viewModel.exportPlaylistState.collectAsStateWithLifecycle()
     val (importLocalFirst, onImportLocalFirstChange) = rememberPreference(ImportSourcePriorityKey, false)
     val context = LocalContext.current
+    val resources = LocalResources.current
     val coroutineScope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -153,7 +155,7 @@ fun BackupAndRestore(
 
     LaunchedEffect(Unit) {
         viewModel.scheduledBackupEvent.collect { messageRes ->
-            snackbarHostState.showSnackbar(context.getString(messageRes))
+            snackbarHostState.showSnackbar(resources.getString(messageRes))
         }
     }
 
@@ -177,7 +179,7 @@ fun BackupAndRestore(
                         pendingRestoreUri = uri
                         showRestoreOptionsDialog = true
                     } else {
-                        restoreValidationErrorMessage = result.errorMessage ?: context.getString(R.string.restore_corrupted)
+                        restoreValidationErrorMessage = result.errorMessage ?: resources.getString(R.string.restore_corrupted)
                         showRestoreValidationError = true
                     }
                 }
@@ -220,7 +222,7 @@ fun BackupAndRestore(
                 }
 
                 is ExportPlaylistEvent.ShowMessage -> {
-                    snackbarHostState.showSnackbar(context.getString(event.messageRes))
+                    snackbarHostState.showSnackbar(resources.getString(event.messageRes))
                 }
             }
         }
@@ -304,7 +306,7 @@ fun BackupAndRestore(
                                 pendingRestoreUri = uri
                                 showRestoreOptionsDialog = true
                             } else {
-                                restoreValidationErrorMessage = result.errorMessage ?: context.getString(R.string.restore_corrupted)
+                                restoreValidationErrorMessage = result.errorMessage ?: resources.getString(R.string.restore_corrupted)
                                 showRestoreValidationError = true
                             }
                         }
@@ -421,7 +423,7 @@ fun BackupAndRestore(
                 showBackupOptionsDialog = false
                 val formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmss")
                 backupLauncher.launch(
-                    "${context.getString(R.string.app_name)}_${LocalDateTime.now().format(formatter)}.backup",
+                    "${resources.getString(R.string.app_name)}_${LocalDateTime.now().format(formatter)}.backup",
                 )
             },
             onDismiss = { showBackupOptionsDialog = false },

@@ -93,7 +93,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -203,8 +203,7 @@ internal fun SearchLyricsInputDialog(
     onSearchOnline: () -> Unit,
     onSearch: () -> Unit,
 ) {
-    val configuration = LocalConfiguration.current
-    val maximumDialogHeight = (configuration.screenHeightDp.dp - 48.dp).coerceAtLeast(280.dp)
+    val maximumDialogHeight = (LocalWindowInfo.current.containerDpSize.height - 48.dp).coerceAtLeast(280.dp)
     val canSearch = titleField.text.isNotBlank()
     val canSearchOnline = canSearch || artistField.text.isNotBlank()
     val isEdited = titleField.text != songTitle || artistField.text != songArtists

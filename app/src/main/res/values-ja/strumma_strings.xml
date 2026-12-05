@@ -132,7 +132,6 @@
     <string name="local_song_settings_found">見つかりました</string>
     <string name="local_song_settings_removed">削除されました</string>
     <plurals name="local_song_settings_folder_count">
-        <item quantity="one">%d フォルダー</item>
         <item quantity="other">%d 個のフォルダー</item>
     </plurals>
     <string name="local_songs_no_matches_title">一致するローカルソングはありません</string>
@@ -160,11 +159,9 @@
     <string name="local_library_no_artists_desc">アーティストタグのない曲は「曲」にのみ表示されます。</string>
     <string name="local_library_clear_search">検索をクリア</string>
     <plurals name="local_library_queued_next">
-        <item quantity="one">次に %d 曲が再生されます</item>
         <item quantity="other">次に %d 曲が再生されます</item>
     </plurals>
     <plurals name="local_library_added_to_queue">
-        <item quantity="one">%d 曲をキューに追加しました</item>
         <item quantity="other">%d 曲をキューに追加しました</item>
     </plurals>
     <string name="sort_by_album">アルバム</string>
@@ -187,7 +184,6 @@
     <string name="news_tooltip_body">開発者からの未読のお知らせがあります。</string>
     <string name="news_author_on_date">%1$s · %2$s</string>
     <plurals name="news_article_count">
-        <item quantity="one">%d 記事</item>
         <item quantity="other">%d 件の記事</item>
     </plurals>
     <string name="no_title">タイトルなし</string>
@@ -333,7 +329,6 @@
     <string name="share_as_image">画像として共有</string>
     <string name="max_selection_limit">最大選択制限</string>
     <string name="share_selected">選択した共有</string>
-    <string name="customize_colors">色のカスタマイズ</string>
     <string name="lyrics_share_layout">レイアウト</string>
     <string name="lyrics_share_layout_square">正方形</string>
     <string name="lyrics_share_layout_portrait">肖像画</string>
@@ -401,11 +396,9 @@
     <string name="show_tags_in_library_desc">ライブラリ内のタグフィルターチップを表示します</string>
     <string name="already_in_playlist">すでにプレイリストにあります:</string>
     <plurals name="n_element">
-        <item quantity="one">%d 要素</item>
         <item quantity="other">%d 要素</item>
     </plurals>
     <plurals name="n_time">
-        <item quantity="one">%d time</item>
         <item quantity="other">%d回</item>
     </plurals>
     <string name="seek_forward_dynamic">+%1$d 秒進む</string>
@@ -615,7 +608,6 @@
     <string name="empty_album">空のアルバム</string>
     <string name="empty_album_desc">このアルバムには曲が含まれていません</string>
     <plurals name="seconds">
-        <item quantity="one">1 second</item>
         <item quantity="other">%d秒</item>
     </plurals>
     <string name="audio_crossfade_title">クロスフェード</string>
@@ -707,7 +699,6 @@
     <string name="theme_seed_tertiary">三次</string>
     <string name="theme_seed_neutral">ニュートラル</string>
     <string name="theme_editor_title">%1$s 色</string>
-    <string name="theme_editor_hex">16進数</string>
     <string name="theme_editor_hex_input">16 進値 (#RRGGBB または #AARRGGBB)</string>
     <string name="theme_presets_title">プリセット</string>
     <string name="copy">コピー</string>
@@ -717,7 +708,6 @@
     <string name="palette_in_use">In use</string>
     <string name="palette_catalog_title">パレット</string>
     <plurals name="palette_count">
-        <item quantity="one">%dパレット</item>
         <item quantity="other">%d palettes</item>
     </plurals>
     <string name="palette_family_all">すべて</string>
@@ -972,7 +962,6 @@
     <string name="android_auto_preview_buttons">カスタム車ボタン: %1$s、%2$s</string>
     <string name="android_auto_preview_button">カスタム車ボタン: %1$s</string>
     <plurals name="android_auto_sources_enabled">
-        <item quantity="one">%1$d/%2$d 日</item>
         <item quantity="other">%1$d/%2$d 日</item>
     </plurals>
     <string name="android_auto_verdict_title">現在のネットワーク上で</string>
@@ -1002,7 +991,6 @@
     <string name="whats_new_fixes">修正</string>
     <string name="whats_new_improvements">改善点</string>
     <plurals name="whats_new_change_count">
-        <item quantity="one">%dの変更</item>
         <item quantity="other">%d 件の変更</item>
     </plurals>
     <string name="whats_new_no_highlights">詳細については、このバージョンのリリース ノートを開いてください。</string>
@@ -1019,7 +1007,6 @@
     <string name="media_detail_summary">%1$s, %2$s</string>
     <string name="media_detail_duration_hours">%1$d時間%2$d分</string>
     <plurals name="n_minute">
-        <item quantity="one">%d分</item>
         <item quantity="other">%d分</item>
     </plurals>
     <string name="menu_type_song">歌</string>
@@ -1116,11 +1103,9 @@
     <string name="media_notification_seek_increment">シーク距離</string>
     <string name="media_notification_seconds_short">%1$d秒</string>
     <plurals name="media_notification_seek_back">
-        <item quantity="one">%d秒巻き戻します</item>
         <item quantity="other">%d秒巻き戻します</item>
     </plurals>
     <plurals name="media_notification_seek_forward">
-        <item quantity="one">%d秒進む</item>
         <item quantity="other">%d秒進む</item>
     </plurals>
     <string name="media_notification_sleep_timer_title">スリープタイマーの持続時間</string>

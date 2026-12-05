@@ -248,7 +248,8 @@ android {
     lint {
         lintConfig = file("lint.xml")
         warningsAsErrors = false
-        abortOnError = false
+        // Lint errors fail the build; the remaining warnings are listed in the report.
+        abortOnError = true
         checkDependencies = false
     }
 
@@ -315,6 +316,8 @@ dependencies {
     implementation(libs.haze.glass)
     implementation(libs.androidx.graphics.shapes)
     implementation(libs.palette)
+    // Already in the app through Media3 and Coil; declared because PlaylistCoverRepository uses it directly.
+    implementation(libs.exifinterface)
     implementation(libs.androidsvg)
     implementation(libs.aboutlibraries.core)
     implementation(libs.markwon.core)

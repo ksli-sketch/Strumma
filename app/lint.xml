@@ -3,10 +3,21 @@
     <!-- Translations are crowdsourced, we can't have 100% coverage at all times -->
     <issue id="MissingTranslation" severity="ignore" />
 
-    <!-- The translation platform does not yet produce every plural form these locales require -->
+    <!-- Czech, Lithuanian and Slovak use "many" only for fractions; getQuantityString takes an int, so it is never
+         chosen there. -->
     <issue id="MissingQuantity" severity="error">
         <ignore path="src/main/res/values-cs" />
         <ignore path="src/main/res/values-lt" />
         <ignore path="src/main/res/values-sk" />
+    </issue>
+
+    <!-- Lint's plural data predates CLDR 38, which gave these languages a "many" form (used for numbers such as
+         1 000 000). Android versions with newer ICU data choose it, so these forms are kept. -->
+    <issue id="UnusedQuantity">
+        <ignore path="src/main/res/values-es" />
+        <ignore path="src/main/res/values-fr" />
+        <ignore path="src/main/res/values-it" />
+        <ignore path="src/main/res/values-pt" />
+        <ignore path="src/main/res/values-pt-rBR" />
     </issue>
 </lint>

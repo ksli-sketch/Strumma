@@ -76,6 +76,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -165,6 +166,7 @@ fun LyricsEnhanced(
     val playerConnection = LocalPlayerConnection.current ?: return
     val player = playerConnection.player
     val context = LocalContext.current
+    val resources = LocalResources.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val density = LocalDensity.current
 
@@ -354,7 +356,7 @@ fun LyricsEnhanced(
             Toast
                 .makeText(
                     context,
-                    context.getString(R.string.max_selection_limit),
+                    resources.getString(R.string.max_selection_limit),
                     Toast.LENGTH_SHORT,
                 ).show()
             showMaxSelectionToast = false

@@ -10,6 +10,7 @@ package dev.akumaki.strumma.canvas
 import android.annotation.SuppressLint
 import android.content.Context
 import android.webkit.CookieManager
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
@@ -101,7 +102,9 @@ class SpotifyCanvasSessionRepository @Inject constructor(
         }
     }
 
-    @SuppressLint("SetJavaScriptEnabled")
+    // The WebView features used here (DOCUMENT_START_SCRIPT, WEB_MESSAGE_LISTENER, MULTI_PROFILE) are all checked at
+    // the start of the function, which throws when one is missing; lint does not follow the combined check.
+    @SuppressLint("SetJavaScriptEnabled", "RequiresFeature")
     private suspend fun harvest(credential: String): SpotifyInternalToken = withContext(Dispatchers.Main.immediate) {
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT) ||
             !WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) ||
@@ -135,6 +138,12 @@ class SpotifyCanvasSessionRepository @Inject constructor(
                 mediaPlaybackRequiresUserGesture = true
             }
             view.webViewClient = object : WebViewClient() {
+                override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                    // Fail this attempt instead of letting the system end the app; the finally block destroys the view.
+                    deferred.completeExceptionally(IOException("Spotify Canvas WebView renderer stopped"))
+                    return true
+                }
+
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
                     try {
                         CanvasNetworkAccess.check(CanvasSource.SPOTIFY)

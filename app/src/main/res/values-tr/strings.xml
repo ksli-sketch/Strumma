@@ -431,7 +431,6 @@
     <string name="loading_format">Biçim yükleniyor</string>
     <string name="buffer_health_label">Tampon Sağlığı</string>
     <string name="playback_speed_label">Oynatma Hızı</string>
-    <string name="state_label">Durum</string>
     <string name="media_id_label">Medya Kimliği</string>
     <string name="about">Hakkında</string>
     <string name="new_version_available">Yeni sürüm mevcut</string>

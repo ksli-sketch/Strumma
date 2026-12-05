@@ -29,7 +29,6 @@
     <string name="explore">Uuri ja tutvu</string>
     <string name="max_selection_limit">Valiku ülempiir</string>
     <string name="share_selected">Jaga valitut</string>
-    <string name="customize_colors">Kohenda värve</string>
     <string name="more_options">Täiendavad valikud</string>
     <string name="remove_from_cache">Eemalda vahemälust</string>
     <string name="copy_link">Kopeeri link</string>
@@ -179,7 +178,6 @@
     <string name="theme_editor_title">%1$s värv</string>
     <string name="theme_editor_hex_input">Väärtus kuueteistkümnendarvuna (#RRGGBB või #AARRGGBB)</string>
     <string name="theme_presets_title">Eelseadistused</string>
-    <string name="theme_editor_hex">Kuueteistkümnendarv</string>
     <string name="copy">Kopeeri</string>
     <string name="backup_in_progress">Varundamine on töös</string>
     <string name="restore_in_progress">Taastamine on töös</string>

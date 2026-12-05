@@ -64,10 +64,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -203,7 +203,7 @@ private fun YouTubeBrowseContent(
         .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom).asPaddingValues()
     val containerColor = MaterialTheme.colorScheme.surfaceContainer
     val isGenreOverview = data.genreTitle != null && data.expandedSection == null
-    val artworkExpandedHeight = (LocalConfiguration.current.screenHeightDp.dp / 2).coerceIn(
+    val artworkExpandedHeight = (LocalWindowInfo.current.containerDpSize.height / 2).coerceIn(
         TopAppBarDefaults.LargeFlexibleAppBarWithoutSubtitleExpandedHeight,
         240.dp,
     )

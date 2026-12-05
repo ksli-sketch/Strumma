@@ -43,7 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -131,7 +131,7 @@ fun InternetWarningBox(modifier: Modifier = Modifier) {
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun InternetSettings(navController: NavController) {
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
 
     val (dnsOverHttpsEnabled, onDnsOverHttpsEnabledChange) = rememberPreference(key = EnableDnsOverHttpsKey, defaultValue = false)
@@ -309,9 +309,9 @@ fun InternetSettings(navController: NavController) {
                                         val proxy = ProxyUtils.createProxyOrNull(proxyType, proxyHost, proxyPort)
                                         if (proxy == null) {
                                             testResult =
-                                                context.getString(
+                                                resources.getString(
                                                     R.string.proxy_connection_failed,
-                                                    context.getString(R.string.proxy_connection_invalid_configuration),
+                                                    resources.getString(R.string.proxy_connection_invalid_configuration),
                                                 )
                                             return@launch
                                         }
@@ -341,16 +341,16 @@ fun InternetSettings(navController: NavController) {
                                         client.newCall(request).execute().use { response ->
                                             testResult =
                                                 if (response.isSuccessful || response.code == 204) {
-                                                    context.getString(R.string.proxy_connection_success)
+                                                    resources.getString(R.string.proxy_connection_success)
                                                 } else {
-                                                    context.getString(R.string.proxy_connection_failed, "HTTP ${response.code}")
+                                                    resources.getString(R.string.proxy_connection_failed, "HTTP ${response.code}")
                                                 }
                                         }
                                     } catch (e: Exception) {
                                         testResult =
-                                            context.getString(
+                                            resources.getString(
                                                 R.string.proxy_connection_failed,
-                                                e.message ?: context.getString(R.string.error_unknown),
+                                                e.message ?: resources.getString(R.string.error_unknown),
                                             )
                                     } finally {
                                         testingProxy = false

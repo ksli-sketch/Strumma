@@ -910,7 +910,7 @@
     <string name="account_integrations_summary">Discord, Last.fm, Libre.fm, ListenBrainz</string>
     <string name="discord_login_description">Connect your Discord account with OAuth so Strumma can publish Rich Presence.</string>
     <string name="discord_open_authorization">Open Discord authorization</string>
-    <string name="discord_waiting_for_authorization">Waiting for Discord authorization...</string>
+    <string name="discord_waiting_for_authorization">Waiting for Discord authorization…</string>
     <string name="discord_authorization_success">Discord account connected</string>
     <string name="discord_authorization_failed">Discord authorization failed</string>
     <string name="discord_account_ready">Strumma is ready to publish Rich Presence for your listening session.</string>
@@ -1094,7 +1094,6 @@
     <string name="loading_format">Loading format</string>
     <string name="buffer_health_label">Buffer Health</string>
     <string name="playback_speed_label">Playback Speed</string>
-    <string name="state_label">State</string>
     <string name="media_id_label">Media ID</string>
     <string name="status_active">ACTIVE</string>
     <string name="status_inactive">INACTIVE</string>

@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
@@ -122,6 +123,7 @@ fun SongMenu(
     isFromCache: Boolean = false,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val database = LocalDatabase.current
     val playerConnection = LocalPlayerConnection.current ?: return
     val songState = database.song(originalSong.id).collectAsState(initial = originalSong)
@@ -283,8 +285,8 @@ fun SongMenu(
         onAddComplete = { songCount, playlistNames ->
             val message =
                 when {
-                    playlistNames.size == 1 -> context.getString(R.string.added_to_playlist, playlistNames.first())
-                    else -> context.getString(R.string.added_to_n_playlists, playlistNames.size)
+                    playlistNames.size == 1 -> resources.getString(R.string.added_to_playlist, playlistNames.first())
+                    else -> resources.getString(R.string.added_to_n_playlists, playlistNames.size)
                 }
             Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
         },
@@ -577,7 +579,7 @@ fun SongMenu(
                                     Toast
                                         .makeText(
                                             context,
-                                            context.getString(R.string.external_downloader_not_configured),
+                                            resources.getString(R.string.external_downloader_not_configured),
                                             Toast.LENGTH_LONG,
                                         ).show()
                                 }
@@ -585,7 +587,7 @@ fun SongMenu(
                                     Toast
                                         .makeText(
                                             context,
-                                            context.getString(R.string.external_downloader_not_installed),
+                                            resources.getString(R.string.external_downloader_not_installed),
                                             Toast.LENGTH_SHORT,
                                         ).show()
                                 }
@@ -698,7 +700,7 @@ fun SongMenu(
                                         Toast
                                             .makeText(
                                                 context,
-                                                context.getString(R.string.error_unknown),
+                                                resources.getString(R.string.error_unknown),
                                                 Toast.LENGTH_SHORT,
                                             ).show()
                                         onDismiss()

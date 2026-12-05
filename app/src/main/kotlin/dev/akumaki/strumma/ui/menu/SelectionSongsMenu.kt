@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -86,6 +87,7 @@ fun SelectionSongMenu(
     onRemoveFromCache: ((List<Song>) -> Unit)? = null,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val database = LocalDatabase.current
     val downloadUtil = LocalDownloadUtil.current
     val coroutineScope = rememberCoroutineScope()
@@ -152,11 +154,11 @@ fun SelectionSongMenu(
             val message =
                 when {
                     songCount == 1 && playlistNames.size == 1 -> {
-                        context.getString(R.string.added_to_playlist, playlistNames.first())
+                        resources.getString(R.string.added_to_playlist, playlistNames.first())
                     }
 
                     songCount > 1 && playlistNames.size == 1 -> {
-                        context.getString(
+                        resources.getString(
                             R.string.added_n_songs_to_playlist,
                             songCount,
                             playlistNames.first(),
@@ -164,11 +166,11 @@ fun SelectionSongMenu(
                     }
 
                     songCount == 1 -> {
-                        context.getString(R.string.added_to_n_playlists, playlistNames.size)
+                        resources.getString(R.string.added_to_n_playlists, playlistNames.size)
                     }
 
                     else -> {
-                        context.getString(R.string.added_n_songs_to_n_playlists, songCount, playlistNames.size)
+                        resources.getString(R.string.added_n_songs_to_n_playlists, songCount, playlistNames.size)
                     }
                 }
             Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
@@ -375,7 +377,7 @@ fun SelectionSongMenu(
                                         clearAction()
                                         if (failedSongIds.isNotEmpty()) {
                                             Toast
-                                                .makeText(context, context.getString(R.string.error_unknown), Toast.LENGTH_SHORT)
+                                                .makeText(context, resources.getString(R.string.error_unknown), Toast.LENGTH_SHORT)
                                                 .show()
                                         }
                                     }
@@ -589,7 +591,7 @@ fun SelectionSongMenu(
                                         clearAction()
                                         if (failed.isNotEmpty()) {
                                             Toast
-                                                .makeText(context, context.getString(R.string.error_unknown), Toast.LENGTH_SHORT)
+                                                .makeText(context, resources.getString(R.string.error_unknown), Toast.LENGTH_SHORT)
                                                 .show()
                                         }
                                     }
@@ -647,6 +649,7 @@ fun SelectionMediaMetadataMenu(
     onRemoveFromHistory: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val database = LocalDatabase.current
     val downloadUtil = LocalDownloadUtil.current
     val coroutineScope = rememberCoroutineScope()
@@ -678,11 +681,11 @@ fun SelectionMediaMetadataMenu(
             val message =
                 when {
                     songCount == 1 && playlistNames.size == 1 -> {
-                        context.getString(R.string.added_to_playlist, playlistNames.first())
+                        resources.getString(R.string.added_to_playlist, playlistNames.first())
                     }
 
                     songCount > 1 && playlistNames.size == 1 -> {
-                        context.getString(
+                        resources.getString(
                             R.string.added_n_songs_to_playlist,
                             songCount,
                             playlistNames.first(),
@@ -690,11 +693,11 @@ fun SelectionMediaMetadataMenu(
                     }
 
                     songCount == 1 -> {
-                        context.getString(R.string.added_to_n_playlists, playlistNames.size)
+                        resources.getString(R.string.added_to_n_playlists, playlistNames.size)
                     }
 
                     else -> {
-                        context.getString(R.string.added_n_songs_to_n_playlists, songCount, playlistNames.size)
+                        resources.getString(R.string.added_n_songs_to_n_playlists, songCount, playlistNames.size)
                     }
                 }
             Toast.makeText(context, message, Toast.LENGTH_SHORT).show()

@@ -10,7 +10,6 @@ package dev.akumaki.strumma.viewmodels
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.util.Log
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
@@ -85,6 +84,7 @@ import java.util.Locale
 import javax.inject.Inject
 import kotlin.math.roundToInt
 import kotlin.system.exitProcess
+import timber.log.Timber
 
 data class BackupRestoreProgressUi(
     val title: String,
@@ -288,6 +288,10 @@ class BackupRestoreViewModel
         private var scheduledBackupUpdateJob: Job? = null
         private var manualBackupJob: Job? = null
         private var restoreJob: Job? = null
+        private val _isRestoring = MutableStateFlow(false)
+
+        /** True from the moment [restore] starts a restore until that restore has failed or been cancelled. */
+        val isRestoring: StateFlow<Boolean> = _isRestoring.asStateFlow()
         private var exportablePlaylists: ImmutableList<ExportablePlaylist> = ImmutableList.of()
         private var pendingExportPlaylistId: String? = null
         private var exportPlaylistListJob: Job? = null
@@ -575,180 +579,198 @@ class BackupRestoreViewModel
                 )
         }
 
+        /**
+         * Starts restoring [categories] from [uri] and returns true, or returns false when a backup or restore is
+         * already running. A successful restore restarts the app.
+         */
         fun restore(
             context: Context,
             uri: Uri,
             categories: Set<BackupCategory>,
-        ) {
-            if (restoreJob?.isActive == true || manualBackupJob?.isActive == true) return
+        ): Boolean {
+            if (restoreJob?.isActive == true || manualBackupJob?.isActive == true) return false
+            _isRestoring.value = true
             restoreJob = viewModelScope.launch(Dispatchers.IO) {
-                backupOperationCoordinator.withLock {
-                    val title = context.getString(R.string.restore_in_progress)
-                    var databaseRestoreDirectory: File? = null
-                    try {
-                        val includeSettings = BackupCategory.SETTINGS in categories
-                        val includeAccount = BackupCategory.ACCOUNT in categories
-                        val includeLibrary = BackupCategory.LIBRARY in categories
-                        val includeDownloads = BackupCategory.DOWNLOADS in categories
-                        val settingsExcludedKeys = if (includeAccount) emptySet() else ACCOUNT_PREF_KEYS
-                        emitProgress(
-                            title = title,
-                            step = context.getString(R.string.restore_step_verifying),
-                            percent = 0,
-                            indeterminate = true,
-                        )
+                try {
+                    restoreLocked(context, uri, categories)
+                } finally {
+                    _isRestoring.value = false
+                }
+            }
+            return true
+        }
 
-                        val entryNames = ArrayList<String>()
-                        var hasDb = false
-                        context.applicationContext.contentResolver.openInputStream(uri)?.use { stream ->
+        private suspend fun restoreLocked(
+            context: Context,
+            uri: Uri,
+            categories: Set<BackupCategory>,
+        ) {
+            backupOperationCoordinator.withLock {
+                val title = context.getString(R.string.restore_in_progress)
+                var databaseRestoreDirectory: File? = null
+                try {
+                    val includeSettings = BackupCategory.SETTINGS in categories
+                    val includeAccount = BackupCategory.ACCOUNT in categories
+                    val includeLibrary = BackupCategory.LIBRARY in categories
+                    val includeDownloads = BackupCategory.DOWNLOADS in categories
+                    val settingsExcludedKeys = if (includeAccount) emptySet() else ACCOUNT_PREF_KEYS
+                    emitProgress(
+                        title = title,
+                        step = context.getString(R.string.restore_step_verifying),
+                        percent = 0,
+                        indeterminate = true,
+                    )
+
+                    val entryNames = ArrayList<String>()
+                    var hasDb = false
+                    context.applicationContext.contentResolver.openInputStream(uri)?.use { stream ->
+                        stream.zipInputStream().use { zip ->
+                            var entry = zip.nextEntry
+                            while (entry != null) {
+                                entryNames.add(entry.name)
+                                if (entry.name == InternalDatabase.DB_NAME) hasDb = true
+                                entry = zip.nextEntry
+                            }
+                        }
+                    }
+                    if (includeLibrary && !hasDb) throw IllegalStateException("Backup missing database")
+                    check(entryNames.size == entryNames.distinct().size) { context.getString(R.string.restore_invalid_file) }
+
+                    val restoreEntries =
+                        entryNames.filter { name ->
+                            (includeSettings && (name == SETTINGS_XML_FILENAME || name == SETTINGS_FILENAME || name == ModuleRepository.BACKUP_ENTRY)) ||
+                                (
+                                    includeLibrary && (
+                                        name == InternalDatabase.DB_NAME ||
+                                            name == "${InternalDatabase.DB_NAME}-wal" ||
+                                            name == "${InternalDatabase.DB_NAME}-journal"
+                                    )
+                                )
+                        }
+
+                    val totalUnits = 1 + (if (includeLibrary) 1 else 0) + restoreEntries.size
+                    val unitSpan = 100f / totalUnits.coerceAtLeast(1)
+                    var completedUnits = 0
+
+                    fun emit(
+                        step: String,
+                        indeterminate: Boolean,
+                    ) {
+                        val p = (completedUnits * unitSpan).roundToInt().coerceIn(0, 100)
+                        emitProgress(title = title, step = step, percent = p, indeterminate = indeterminate)
+                    }
+
+                    if (includeLibrary) {
+                        databaseRestoreDirectory =
+                            Files.createTempDirectory(context.cacheDir.toPath(), "database-restore-").toFile()
+                    }
+                    currentCoroutineContext().ensureActive()
+                    withContext(NonCancellable) {
+                        completedUnits++
+                        if (includeLibrary) {
+                            emit(context.getString(R.string.restore_step_stopping_playback), indeterminate = true)
+                            context.stopService(Intent(context, MusicService::class.java))
+                            completedUnits++
+                        }
+
+                        val restoreStream = context.applicationContext.contentResolver.openInputStream(uri)
+                            ?: throw IllegalStateException(context.getString(R.string.restore_file_not_found))
+                        restoreStream.use { stream ->
                             stream.zipInputStream().use { zip ->
                                 var entry = zip.nextEntry
                                 while (entry != null) {
-                                    entryNames.add(entry.name)
-                                    if (entry.name == InternalDatabase.DB_NAME) hasDb = true
+                                    val name = entry.name
+                                    if (name !in restoreEntries) {
+                                        entry = zip.nextEntry
+                                        continue
+                                    }
+                                    when (name) {
+                                        ModuleRepository.BACKUP_ENTRY -> {
+                                            emit(context.getString(R.string.restore_step_restoring_settings), indeterminate = true)
+                                            restoreModuleBackup(zip.readModuleBytes(ModuleRepository.MAX_REGISTRY_BYTES))
+                                        }
+                                        SETTINGS_XML_FILENAME -> {
+                                            emit(context.getString(R.string.restore_step_restoring_settings), indeterminate = true)
+                                            restoreSettingsFromXml(context, zip, settingsExcludedKeys)
+                                        }
+
+                                        SETTINGS_FILENAME -> {
+                                            emit(context.getString(R.string.restore_step_restoring_settings), indeterminate = true)
+                                            val settingsDir = context.filesDir / "datastore"
+                                            if (!settingsDir.exists()) settingsDir.mkdirs()
+                                            (settingsDir / SETTINGS_FILENAME).outputStream().use { out ->
+                                                zip.copyTo(out)
+                                            }
+                                        }
+
+                                        InternalDatabase.DB_NAME,
+                                        "${InternalDatabase.DB_NAME}-wal",
+                                        "${InternalDatabase.DB_NAME}-journal",
+                                        -> {
+                                            emit(context.getString(R.string.restore_step_restoring_file, name), indeterminate = true)
+                                            val dbFile = checkNotNull(databaseRestoreDirectory).resolve(name)
+                                            FileOutputStream(dbFile).use { out ->
+                                                zip.copyTo(out)
+                                                out.fd.sync()
+                                            }
+                                        }
+                                    }
+                                    completedUnits++
                                     entry = zip.nextEntry
                                 }
                             }
                         }
-                        if (includeLibrary && !hasDb) throw IllegalStateException("Backup missing database")
-                        check(entryNames.size == entryNames.distinct().size) { context.getString(R.string.restore_invalid_file) }
 
-                        val restoreEntries =
-                            entryNames.filter { name ->
-                                (includeSettings && (name == SETTINGS_XML_FILENAME || name == SETTINGS_FILENAME || name == ModuleRepository.BACKUP_ENTRY)) ||
-                                    (
-                                        includeLibrary && (
-                                            name == InternalDatabase.DB_NAME ||
-                                                name == "${InternalDatabase.DB_NAME}-wal" ||
-                                                name == "${InternalDatabase.DB_NAME}-journal"
-                                        )
-                                    )
-                            }
-
-                        val totalUnits = 1 + (if (includeLibrary) 1 else 0) + restoreEntries.size
-                        val unitSpan = 100f / totalUnits.coerceAtLeast(1)
-                        var completedUnits = 0
-
-                        fun emit(
-                            step: String,
-                            indeterminate: Boolean,
-                        ) {
-                            val p = (completedUnits * unitSpan).roundToInt().coerceIn(0, 100)
-                            emitProgress(title = title, step = step, percent = p, indeterminate = indeterminate)
-                        }
-
-                        if (includeLibrary) {
-                            databaseRestoreDirectory =
-                                Files.createTempDirectory(context.cacheDir.toPath(), "database-restore-").toFile()
-                        }
-                        currentCoroutineContext().ensureActive()
-                        withContext(NonCancellable) {
-                            completedUnits++
-                            if (includeLibrary) {
-                                emit(context.getString(R.string.restore_step_stopping_playback), indeterminate = true)
-                                context.stopService(Intent(context, MusicService::class.java))
-                                completedUnits++
-                            }
-
-                            val restoreStream = context.applicationContext.contentResolver.openInputStream(uri)
-                                ?: throw IllegalStateException(context.getString(R.string.restore_file_not_found))
-                            restoreStream.use { stream ->
-                                stream.zipInputStream().use { zip ->
-                                    var entry = zip.nextEntry
-                                    while (entry != null) {
-                                        val name = entry.name
-                                        if (name !in restoreEntries) {
-                                            entry = zip.nextEntry
-                                            continue
-                                        }
-                                        when (name) {
-                                            ModuleRepository.BACKUP_ENTRY -> {
-                                                emit(context.getString(R.string.restore_step_restoring_settings), indeterminate = true)
-                                                restoreModuleBackup(zip.readModuleBytes(ModuleRepository.MAX_REGISTRY_BYTES))
-                                            }
-                                            SETTINGS_XML_FILENAME -> {
-                                                emit(context.getString(R.string.restore_step_restoring_settings), indeterminate = true)
-                                                restoreSettingsFromXml(context, zip, settingsExcludedKeys)
-                                            }
-
-                                            SETTINGS_FILENAME -> {
-                                                emit(context.getString(R.string.restore_step_restoring_settings), indeterminate = true)
-                                                val settingsDir = context.filesDir / "datastore"
-                                                if (!settingsDir.exists()) settingsDir.mkdirs()
-                                                (settingsDir / SETTINGS_FILENAME).outputStream().use { out ->
-                                                    zip.copyTo(out)
-                                                }
-                                            }
-
-                                            InternalDatabase.DB_NAME,
-                                            "${InternalDatabase.DB_NAME}-wal",
-                                            "${InternalDatabase.DB_NAME}-journal",
-                                            -> {
-                                                emit(context.getString(R.string.restore_step_restoring_file, name), indeterminate = true)
-                                                val dbFile = checkNotNull(databaseRestoreDirectory).resolve(name)
-                                                FileOutputStream(dbFile).use { out ->
-                                                    zip.copyTo(out)
-                                                    out.fd.sync()
-                                                }
-                                            }
-                                        }
-                                        completedUnits++
-                                        entry = zip.nextEntry
-                                    }
-                                }
-                            }
-
-                            databaseRestoreDirectory?.let { directory ->
-                                PendingDatabaseRestore.prepare(context, directory, database.openHelper.writableDatabase.version)
-                            }
-                            emitProgress(
-                                title = title,
-                                step = context.getString(R.string.restore_step_restarting),
-                                percent = 100,
-                                indeterminate = true,
-                            )
-
-                            try {
-                                context.filesDir.resolve(PERSISTENT_QUEUE_FILE).delete()
-                            } catch (_: Exception) {
-                            }
-
-                            if (includeDownloads) {
-                                context.dataStore.edit { prefs ->
-                                    prefs[RedownloadOnRestoreKey] = true
-                                }
-                            }
-
-                            databaseRestoreDirectory?.let { directory ->
-                                PendingDatabaseRestore.commit(context, directory)
-                                if (!directory.deleteRecursively()) {
-                                    Log.w("BackupRestore", "Failed to remove database restore staging directory")
-                                }
-                                databaseRestoreDirectory = null
-                            }
-                            withContext(Dispatchers.Main) {
-                                Toast.makeText(context, R.string.restore_success, Toast.LENGTH_SHORT).show()
-                            }
-
-                            _backupRestoreProgress.value = null
-                            context.startActivity(Intent(context, MainActivity::class.java))
-                            exitProcess(0)
-                        }
-                    } catch (cancellation: CancellationException) {
-                        throw cancellation
-                    } catch (e: Exception) {
-                        reportException(e)
-                        withContext(Dispatchers.Main) {
-                            Toast.makeText(context, e.message ?: context.getString(R.string.restore_failed), Toast.LENGTH_LONG).show()
-                        }
-                    } finally {
                         databaseRestoreDirectory?.let { directory ->
-                            if (!directory.deleteRecursively()) {
-                                Log.w("BackupRestore", "Failed to remove database restore staging directory")
+                            PendingDatabaseRestore.prepare(context, directory, database.openHelper.writableDatabase.version)
+                        }
+                        emitProgress(
+                            title = title,
+                            step = context.getString(R.string.restore_step_restarting),
+                            percent = 100,
+                            indeterminate = true,
+                        )
+
+                        try {
+                            context.filesDir.resolve(PERSISTENT_QUEUE_FILE).delete()
+                        } catch (_: Exception) {
+                        }
+
+                        if (includeDownloads) {
+                            context.dataStore.edit { prefs ->
+                                prefs[RedownloadOnRestoreKey] = true
                             }
                         }
+
+                        databaseRestoreDirectory?.let { directory ->
+                            PendingDatabaseRestore.commit(context, directory)
+                            if (!directory.deleteRecursively()) {
+                                Timber.tag("BackupRestore").w("Failed to remove database restore staging directory")
+                            }
+                            databaseRestoreDirectory = null
+                        }
+                        withContext(Dispatchers.Main) {
+                            Toast.makeText(context, R.string.restore_success, Toast.LENGTH_SHORT).show()
+                        }
+
                         _backupRestoreProgress.value = null
+                        context.startActivity(Intent(context, MainActivity::class.java))
+                        exitProcess(0)
                     }
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (e: Exception) {
+                    reportException(e)
+                    withContext(Dispatchers.Main) {
+                        Toast.makeText(context, e.message ?: context.getString(R.string.restore_failed), Toast.LENGTH_LONG).show()
+                    }
+                } finally {
+                    databaseRestoreDirectory?.let { directory ->
+                        if (!directory.deleteRecursively()) {
+                            Timber.tag("BackupRestore").w("Failed to remove database restore staging directory")
+                        }
+                    }
+                    _backupRestoreProgress.value = null
                 }
             }
         }
