@@ -1,0 +1,30 @@
+[
+  {
+    "Id": "strumma-midnight",
+    "Name": "Midnight",
+    "Author": "Akumaki",
+    "Source": "strumma-midnight.svg",
+    "BackgroundMode": "integrated"
+  },
+  {
+    "Id": "strumma-daylight",
+    "Name": "Daylight",
+    "Author": "Akumaki",
+    "Source": "strumma-daylight.svg",
+    "BackgroundMode": "integrated"
+  },
+  {
+    "Id": "strumma-neon",
+    "Name": "Neon",
+    "Author": "Akumaki",
+    "Source": "strumma-neon.svg",
+    "BackgroundMode": "integrated"
+  },
+  {
+    "Id": "strumma-mono",
+    "Name": "Mono",
+    "Author": "Akumaki",
+    "Source": "strumma-mono.svg",
+    "BackgroundMode": "integrated"
+  }
+]
