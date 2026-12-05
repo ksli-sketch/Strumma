@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -31,6 +32,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -106,6 +108,7 @@ fun DiscordSettings(navController: NavController) {
     val song by playerConnection.currentSong.collectAsStateWithLifecycle(initialValue = null)
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val snackbarHostState = remember { SnackbarHostState() }
 
     var discordToken by rememberPreference(DiscordTokenKey, "")
@@ -196,8 +199,8 @@ fun DiscordSettings(navController: NavController) {
             when {
                 activeDiscordName.isNotBlank() -> activeDiscordName
                 activeDiscordUsername.isNotBlank() -> activeDiscordUsername
-                isLoggedIn -> context.getString(R.string.account)
-                else -> context.getString(R.string.not_logged_in)
+                isLoggedIn -> resources.getString(R.string.account)
+                else -> resources.getString(R.string.not_logged_in)
             }
         }
 
@@ -215,7 +218,7 @@ fun DiscordSettings(navController: NavController) {
             )
         }.onFailure {
             authorizationUiModeName = DiscordAuthorizationUiMode.Failure.name
-            authorizationMessage = it.message ?: context.getString(R.string.discord_authorization_failed)
+            authorizationMessage = it.message ?: resources.getString(R.string.discord_authorization_failed)
         }
     }
 
@@ -246,11 +249,11 @@ fun DiscordSettings(navController: NavController) {
                     discordUsername = authorizedUsername
                     discordName = authorizedName
                     discordAvatarUrl = authorizedAvatarUrl
-                    authorizationMessage = context.getString(R.string.discord_authorization_success)
+                    authorizationMessage = resources.getString(R.string.discord_authorization_success)
                     authorizationUiModeName = DiscordAuthorizationUiMode.Success.name
                     authorizationSession = DiscordOAuthRepository.createAuthorizationSession()
                 }.onFailure {
-                    authorizationMessage = it.message ?: context.getString(R.string.discord_authorization_failed)
+                    authorizationMessage = it.message ?: resources.getString(R.string.discord_authorization_failed)
                     authorizationUiModeName = DiscordAuthorizationUiMode.Failure.name
                     authorizationSession = DiscordOAuthRepository.createAuthorizationSession()
                 }
@@ -518,9 +521,9 @@ fun DiscordSettings(navController: NavController) {
                                                 snackbarHostState.showSnackbar(
                                                     message =
                                                         if (success) {
-                                                            context.getString(R.string.discord_refresh_success)
+                                                            resources.getString(R.string.discord_refresh_success)
                                                         } else {
-                                                            context.getString(R.string.discord_refresh_failed)
+                                                            resources.getString(R.string.discord_refresh_failed)
                                                         },
                                                 )
                                             }
@@ -1476,7 +1479,7 @@ fun SongProgressBar(
     durationMillis: Long,
     isPlaying: Boolean = false,
 ) {
-    var displayedTime by remember { mutableStateOf(currentTimeMillis) }
+    var displayedTime by remember { mutableLongStateOf(currentTimeMillis) }
 
     LaunchedEffect(isPlaying) {
         if (isPlaying) {

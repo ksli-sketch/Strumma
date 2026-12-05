@@ -28,7 +28,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -94,7 +96,6 @@ import dev.akumaki.strumma.viewmodels.PlaybackPerformanceSettingsViewModel
 import dev.akumaki.strumma.viewmodels.SponsorBlockCategoryUiModel
 import dev.akumaki.strumma.viewmodels.SponsorBlockSettingsScreenState
 import dev.akumaki.strumma.viewmodels.SponsorBlockSettingsViewModel
-import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -501,9 +502,10 @@ fun PlayerSettings(navController: NavController) {
 
                 item(visible = usbDirectDriverActive) {
                     val context = LocalContext.current
+                    val resources = LocalResources.current
                     val volumeText =
                         remember(context) {
-                            { value: Int -> context.getString(R.string.percentage_format, value) }
+                            { value: Int -> resources.getString(R.string.percentage_format, value) }
                         }
                     NumberPickerPreference(
                         title = { Text(stringResource(R.string.usb_dac_volume)) },
@@ -552,6 +554,7 @@ fun PlayerSettings(navController: NavController) {
 
                 item(visible = pauseOnDeviceMute) {
                     val context = LocalContext.current
+                    val resources = LocalResources.current
                     val disabledLabel = stringResource(R.string.device_mute_recovery_volume_disabled)
                     val recoveryVolumeText =
                         remember(context, disabledLabel) {
@@ -559,7 +562,7 @@ fun PlayerSettings(navController: NavController) {
                                 if (value == 0) {
                                     disabledLabel
                                 } else {
-                                    context.getString(R.string.percentage_format, value)
+                                    resources.getString(R.string.percentage_format, value)
                                 }
                             }
                         }
@@ -708,7 +711,7 @@ private fun UsbBitPerfectStatusPreference() {
                     if (status.sampleRateHz % 1000 == 0) {
                         (status.sampleRateHz / 1000).toString()
                     } else {
-                        String.format(Locale.getDefault(), "%.1f", status.sampleRateHz / 1000f)
+                        String.format(LocalConfiguration.current.locales[0], "%.1f", status.sampleRateHz / 1000f)
                     }
                 stringResource(
                     if (status.exact) R.string.usb_bit_perfect_status_active else R.string.usb_bit_perfect_status_inexact,

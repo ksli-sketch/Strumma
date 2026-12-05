@@ -71,6 +71,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -121,11 +122,12 @@ fun AiIntegrationSettings(
     viewModel: AiIntegrationSettingsViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val screenState by viewModel.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(viewModel, context) {
         viewModel.events.collect { messageResId ->
-            Toast.makeText(context, context.getString(messageResId), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, resources.getString(messageResId), Toast.LENGTH_SHORT).show()
         }
     }
 

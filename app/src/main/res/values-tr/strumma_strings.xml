@@ -29,7 +29,6 @@
     <string name="share_as_image">Resim olarak paylaş</string>
     <string name="max_selection_limit">Maksimum seçim sınırı</string>
     <string name="share_selected">Seçileni paylaş</string>
-    <string name="customize_colors">Renkleri özelleştirin</string>
     <string name="more_options">Daha fazla seçenek</string>
     <string name="remove_from_cache">Önbellekten kaldır</string>
     <string name="copy_link">Bağlantıyı kopyala</string>
@@ -169,7 +168,6 @@
     <string name="theme_seed_tertiary">Üçüncül</string>
     <string name="theme_seed_neutral">Nötr</string>
     <string name="theme_editor_title">%1$s Renk</string>
-    <string name="theme_editor_hex">Altıgen</string>
     <string name="theme_editor_hex_input">Onaltılı değer (#RRGGBB veya #AARRGGBB)</string>
     <string name="theme_presets_title">Ön ayarlar</string>
     <string name="copy">Kopyala</string>
@@ -225,7 +223,7 @@
     <string name="music_recognition_history_empty_title">Tanınmış şarkı bulunamadı</string>
     <string name="music_recognition_history_empty_body">Eşleşen şarkılar tanıma bittiğinde burda gözükücek.</string>
     <string name="music_recognition_history_no_results_title">Geçmiş eşleşme bulunamadı</string>
-    <string name="music_recognition_history_no_results_body">Farklı bir şarkı, sanatçı, albüm yada kod deneyin.</string>
+    <string name="music_recognition_history_no_results_body">Farklı bir şarkı, sanatçı, albüm ya da kod deneyin.</string>
     <string name="music_recognition_history_recognized_at">Tanımlandı %1$s</string>
     <string name="local_songs_scan_summary">Son tarama: %1$d şarkılar bulundu, %2$d kaldılırdı</string>
     <string name="local_songs_scan_title">Lokal şarkıları tara</string>
@@ -244,7 +242,7 @@
     <string name="local_songs_scan_folders_empty">Daha hiçbir klasör hariç tutulmadı.</string>
     <string name="local_songs_scan_folders_add">Klasör ekle</string>
     <string name="local_songs_no_matches_title">Eşleşen yerel şarkı bulunamadı</string>
-    <string name="local_songs_no_matches_desc">Farklı bir şarkı, sanatçı yada albüm adı deneyin.</string>
+    <string name="local_songs_no_matches_desc">Farklı bir şarkı, sanatçı ya da albüm adı deneyin.</string>
     <string name="sort_by_album">Albüm</string>
     <string name="news">Geliştiriciler için haberler</string>
     <string name="news_loading">Haberler yükleniyor…</string>

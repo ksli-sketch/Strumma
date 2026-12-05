@@ -6,7 +6,8 @@
     <string name="albums">Album</string>
     <string name="playlists">Playlist</string>
     <plurals name="n_selected">
-        <item quantity="other">%d selezionato</item>
+        <item quantity="one">%d selezionato</item>
+        <item quantity="other">%d selezionati</item>
     </plurals>
     <string name="history">Cronologia</string>
     <string name="stats">Statistiche</string>
@@ -25,7 +26,7 @@
     <string name="last_week">La settimana scorsa</string>
     <string name="most_played_songs">Canzoni più suonate</string>
     <string name="search">Cerca</string>
-    <string name="search_yt_music">Cerca su YouTube Musica...</string>
+    <string name="search_yt_music">Cerca su YouTube Musica…</string>
     <string name="search_library">Cerca nella libreria…</string>
     <string name="filter_library">Biblioteca</string>
     <string name="filter_liked">Mi è piaciuto</string>
@@ -290,7 +291,7 @@
     <string name="add_symbol">Aggiungi simbolo</string>
     <string name="enter_symbol">Inserisci il simbolo</string>
     <string name="equalizer">Equalizzatore</string>
-    <string name="eq_waiting_for_audio_session">In attesa della sessione audio...</string>
+    <string name="eq_waiting_for_audio_session">In attesa della sessione audio…</string>
     <string name="eq_open_system_equalizer">Equalizzatore di sistema aperto</string>
     <string name="eq_presets">Preimpostazioni</string>
     <string name="eq_flat">Piatto</string>
@@ -426,10 +427,9 @@
     <string name="unknown_sample_rate">Frequenza di campionamento sconosciuta</string>
     <string name="content_length_label">Lunghezza del contenuto</string>
     <string name="unknown_content_length">Lunghezza del contenuto sconosciuta</string>
-    <string name="loading_format">Caricamento formato...</string>
+    <string name="loading_format">Caricamento formato…</string>
     <string name="buffer_health_label">Salute del buffer</string>
     <string name="playback_speed_label">Velocità di riproduzione</string>
-    <string name="state_label">Stato</string>
     <string name="media_id_label">ID supporto</string>
     <string name="about">Circa</string>
     <string name="new_version_available">Nuova versione disponibile</string>

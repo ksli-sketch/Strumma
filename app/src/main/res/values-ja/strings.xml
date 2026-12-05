@@ -12,7 +12,6 @@
     <string name="search_episodes">エピソードを検索する</string>
     <string name="podcast_has_no_episodes">このポッドキャストには利用可能なエピソードがありません。</string>
     <plurals name="n_episode">
-        <item quantity="one">%d 話</item>
         <item quantity="other">%d エピソード</item>
     </plurals>
     <string name="playlists">プレイリスト</string>
@@ -154,23 +153,18 @@
     <string name="library_empty_spotify_desc">プルダウンして更新するか、設定で Spotify の接続を確認してください。</string>
     <string name="library_spotify_sync_failed">Spotify プレイリストを更新できませんでした</string>
     <plurals name="library_stat_songs">
-        <item quantity="one">歌</item>
         <item quantity="other">歌</item>
     </plurals>
     <plurals name="library_stat_albums">
-        <item quantity="one">アルバム</item>
         <item quantity="other">アルバム</item>
     </plurals>
     <plurals name="library_stat_artists">
-        <item quantity="one">アーティスト</item>
         <item quantity="other">アーティスト</item>
     </plurals>
     <plurals name="library_stat_playlists">
-        <item quantity="one">プレイリスト</item>
         <item quantity="other">プレイリスト</item>
     </plurals>
     <plurals name="library_stat_podcasts">
-        <item quantity="one">ポッドキャスト</item>
         <item quantity="other">ポッドキャスト</item>
     </plurals>
     <string name="other_versions">他のバージョン</string>
@@ -213,7 +207,6 @@
     <string name="widget_listening_time_minutes">%1$d分</string>
     <string name="widget_listening_time_hours_minutes">%1$d 時間 %2$d 分</string>
     <plurals name="widget_total_plays">
-        <item quantity="one">1 play</item>
         <item quantity="other">%d 回再生します</item>
     </plurals>
     <string name="widget_top_song_summary">最近のトップ: %1$s</string>
@@ -330,7 +323,6 @@
     <string name="lyrics_search_title_required">曲名を入力して検索します</string>
     <string name="lyrics_search_online_failed">ウェブ検索アプリを開けませんでした。</string>
     <plurals name="lyrics_search_format_filter_description">
-        <item quantity="one">%1$s、%2$d の結果</item>
         <item quantity="other">%1$s、%2$d の結果</item>
     </plurals>
     <string name="unsupported_language">サポートされていない言語: %1$s</string>
@@ -346,31 +338,24 @@
     <string name="duplicates_description_single">曲はすでにプレイリストにあります</string>
     <string name="duplicates_description_multiple">%d 曲はすでにプレイリストにあります</string>
     <plurals name="n_song">
-        <item quantity="one">%d曲</item>
         <item quantity="other">%d 曲</item>
     </plurals>
     <plurals name="n_artist">
-        <item quantity="one">%d アーティスト</item>
         <item quantity="other">%d 人のアーティスト</item>
     </plurals>
     <plurals name="n_album">
-        <item quantity="one">%d アルバム</item>
         <item quantity="other">%d 枚のアルバム</item>
     </plurals>
     <plurals name="n_playlist">
-        <item quantity="one">%d プレイリスト</item>
         <item quantity="other">%d 個のプレイリスト</item>
     </plurals>
     <plurals name="n_week">
-        <item quantity="one">%d週間</item>
         <item quantity="other">%d週間</item>
     </plurals>
     <plurals name="n_month">
-        <item quantity="one">%d月</item>
         <item quantity="other">%dか月</item>
     </plurals>
     <plurals name="n_year">
-        <item quantity="one">%d年</item>
         <item quantity="other">%d年</item>
     </plurals>
     <string name="added_to_playlist">%s に追加されました</string>
@@ -395,7 +380,6 @@
     <string name="sleep_timer_fade_out">フェードアウト</string>
     <string name="sleep_timer_fade_out_description">最後の %d 秒</string>
     <plurals name="minute">
-        <item quantity="one">1 minute</item>
         <item quantity="other">%d分</item>
     </plurals>
     <string name="error_no_stream" translatable="false">利用可能なストリームがありません</string>
@@ -428,7 +412,6 @@
     <string name="app_icon_identifier">ID %1$s</string>
     <string name="app_icon_community_notice">コミュニティ アイコンはユーザーによって作成され、時間の経過とともに変更される可能性があります。</string>
     <plurals name="app_icon_count">
-        <item quantity="one">%d アイコン</item>
         <item quantity="other">%d 個のアイコン</item>
     </plurals>
     <string name="app_icon_empty">使用できるアプリアイコンがありません</string>
@@ -874,7 +857,7 @@
     <string name="account_integrations_summary">Discord、Last.fm、Libre.fm、ListenBrainz</string>
     <string name="discord_login_description">Discord アカウントを OAuth に接続して、Strumma がリッチ プレゼンスを公開できるようにします。</string>
     <string name="discord_open_authorization">Discord認証を開く</string>
-    <string name="discord_waiting_for_authorization">Discordの承認を待っています...</string>
+    <string name="discord_waiting_for_authorization">Discordの承認を待っています…</string>
     <string name="discord_authorization_success">Discordアカウントが接続されました</string>
     <string name="discord_authorization_failed">Discordの認証に失敗しました</string>
     <string name="discord_account_ready">Strumma は、リスニング セッション用にリッチ プレゼンスを公開する準備ができています。</string>
@@ -1058,7 +1041,6 @@
     <string name="loading_format">読み込みフォーマット</string>
     <string name="buffer_health_label">バッファの健全性</string>
     <string name="playback_speed_label">再生速度</string>
-    <string name="state_label">州</string>
     <string name="media_id_label">メディアID</string>
     <string name="status_active">アクティブ</string>
     <string name="status_inactive">非アクティブ</string>
@@ -1171,23 +1153,18 @@
     <string name="download_added_to_queue">キューに追加されました</string>
     <string name="download_playing_next">次に遊びます</string>
     <plurals name="n_songs_offline">
-        <item quantity="one">%d 曲をオフラインで使用</item>
         <item quantity="other">%d 曲をオフラインで使用</item>
     </plurals>
     <plurals name="n_downloads_active">
-        <item quantity="one">%dのダウンロードが進行中です</item>
         <item quantity="other">%d 件のダウンロードが進行中です</item>
     </plurals>
     <plurals name="n_downloads_failed">
-        <item quantity="one">%d が失敗しました</item>
         <item quantity="other">%d が失敗しました</item>
     </plurals>
     <plurals name="remove_downloads_selection_confirm">
-        <item quantity="one">選択した %d 個のダウンロードを削除しますか?この操作は元に戻すことができません。</item>
         <item quantity="other">選択した %d 個のダウンロードを削除しますか?この操作は元に戻すことができません。</item>
     </plurals>
     <plurals name="cancel_downloads_selection_confirm">
-        <item quantity="one">選択した %d 個のダウンロードが停止され、その部分的なファイルが削除されます。</item>
         <item quantity="other">選択した %d 個のダウンロードが停止され、部分的なファイルが削除されます。</item>
     </plurals>
     <string name="permissions_title">Strumma が最適に動作するようにします</string>
@@ -1418,11 +1395,9 @@
     <string name="crash_report_device_hardware">ハードウェア</string>
     <string name="crash_report_device_fingerprint">フィンガープリントを構築する</string>
     <plurals name="crash_report_frame_count">
-        <item quantity="one">%1$d フレーム</item>
         <item quantity="other">%1$d フレーム</item>
     </plurals>
     <plurals name="crash_report_show_full_trace">
-        <item quantity="one">完全なトレースを表示 (%1$d 行)</item>
         <item quantity="other">完全なトレースを表示 (%1$d 行)</item>
     </plurals>
     <string name="add_to_playlist_hint">1 つ以上のプレイリストを選択します</string>
@@ -1434,12 +1409,10 @@
     <string name="add_to_playlist_empty_hint">プレイリストを作成して曲を集め始めます</string>
     <string name="add_to_playlist_no_match_hint">別の名前を試してください</string>
     <plurals name="add_to_playlist_n_duplicates">
-        <item quantity="one">%d 曲はすでに追加されています</item>
         <item quantity="other">%d 曲はすでに追加されています</item>
     </plurals>
     <string name="import_destination_title">インポート先</string>
     <plurals name="import_n_songs_ready">
-        <item quantity="one">%d 曲をインポートする準備ができました</item>
         <item quantity="other">%d 曲をインポートする準備ができました</item>
     </plurals>
     <string name="import_liked_songs_supporting">インポートされたすべての曲と同様に</string>
@@ -1447,7 +1420,6 @@
     <string name="import_result_of_total">%1$dの</string>
     <string name="import_result_all_success">すべての曲がインポートされました</string>
     <plurals name="import_result_some_failed">
-        <item quantity="one">%d 曲をインポートできませんでした</item>
         <item quantity="other">%d 曲をインポートできませんでした</item>
     </plurals>
     <string name="import_result_failed_items">インポートできませんでした</string>

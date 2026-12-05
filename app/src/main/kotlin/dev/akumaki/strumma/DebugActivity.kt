@@ -101,7 +101,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -300,7 +300,7 @@ private fun CrashReportScreen(
     onClose: () -> Unit,
 ) {
     val clipboard = LocalClipboard.current
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     val layoutDirection = LocalLayoutDirection.current
@@ -312,7 +312,7 @@ private fun CrashReportScreen(
             clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(label, text)))
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                 snackbarHostState.currentSnackbarData?.dismiss()
-                snackbarHostState.showSnackbar(context.getString(R.string.copied))
+                snackbarHostState.showSnackbar(resources.getString(R.string.copied))
             }
         }
     }

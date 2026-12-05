@@ -81,7 +81,7 @@
     <string name="charts">ชาร์ต</string>
     <string name="back_button_desc">กลับ</string>
     <string name="news">ข่าวจากนักพัฒนา</string>
-    <string name="news_loading">กําลังโหลดข่าวสารต่างๆ.....…</string>
+    <string name="news_loading">กําลังโหลดข่าวสารต่างๆ…</string>
     <string name="news_empty_title">ยังไม่มีอะไรที่นี่</string>
     <string name="news_empty_desc">ขณะนี้ยังไม่มีประกาศใดๆ โปรดตรวจสอบอีกครั้งในเร็วๆ นี้</string>
     <string name="news_error_title">ไม่สามารถโหลดข่าวได้</string>

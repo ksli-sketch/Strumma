@@ -98,8 +98,10 @@ data class ModuleManifest(
                     field.optBoolean("required"), secret,
                     (0 until options.length()).map { index ->
                         val option = options.opt(index)
-                        if (option is JSONObject) ModuleOption(option.optString("label", option.opt("value").toString()), jsonValue(option.opt("value")), option.optString("description"), option.optString("kind"))
-                        else ModuleOption(option.toString(), jsonValue(option))
+                        if (option is JSONObject) {
+                            val optionValue = declaredOptionValue(option.opt("value"))
+                            ModuleOption(option.optString("label", optionValue.toString()), jsonValue(optionValue), option.optString("description"), option.optString("kind"))
+                        } else ModuleOption(option.toString(), jsonValue(option))
                     },
                     field.optDouble("min").takeIf(Double::isFinite),
                     field.optDouble("max").takeIf(Double::isFinite),
@@ -345,6 +347,12 @@ data class ModuleCatalogEntry(
 
 fun JSONArray?.strings(): List<String> = if (this == null) emptyList() else
     (0 until length()).mapNotNull { optString(it).takeIf(String::isNotBlank) }
+
+/**
+ * The value of a select option declared as an object. An option object without a value has nothing to store when it
+ * is chosen, so the manifest is rejected as invalid instead of failing with a NullPointerException.
+ */
+internal fun declaredOptionValue(value: Any?): Any = value ?: throw ModuleException(ModuleFailure.INVALID_DOCUMENT)
 
 fun jsonValue(value: Any?): String = when (value) {
     null, JSONObject.NULL -> "null"

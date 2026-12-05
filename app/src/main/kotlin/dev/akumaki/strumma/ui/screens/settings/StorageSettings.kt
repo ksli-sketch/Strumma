@@ -102,6 +102,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -204,6 +205,7 @@ fun StorageSettings(
     viewModel: StorageSettingsViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val screenState by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -215,11 +217,11 @@ fun StorageSettings(
             snackbarHostState.currentSnackbarData?.dismiss()
             if (effect.restartApp) {
                 snackbarHostState.showSnackbar(
-                    message = context.getString(effect.messageResId),
+                    message = resources.getString(effect.messageResId),
                     duration = SnackbarDuration.Indefinite,
                 )
             } else {
-                snackbarHostState.showSnackbar(context.getString(effect.messageResId))
+                snackbarHostState.showSnackbar(resources.getString(effect.messageResId))
             }
         }
     }

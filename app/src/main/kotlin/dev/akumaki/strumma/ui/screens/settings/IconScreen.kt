@@ -131,6 +131,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -1591,7 +1592,7 @@ private suspend fun Activity.updateTaskIcon(
                         ?.launcherLargeIconSize
                         ?.coerceIn(1, MaximumLegacyTaskIconSize)
                         ?: DefaultLegacyTaskIconSize
-                val drawable = getDrawable(drawableResId) ?: return@withContext null
+                val drawable = ContextCompat.getDrawable(this@updateTaskIcon, drawableResId) ?: return@withContext null
                 val bitmap =
                     Bitmap.createBitmap(
                         iconSize,

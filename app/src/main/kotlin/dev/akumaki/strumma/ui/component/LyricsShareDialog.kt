@@ -103,6 +103,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -202,6 +203,7 @@ fun LyricsShareImageDialog(
     onDismissRequest: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val isExpandedLayout =
         currentWindowAdaptiveInfo().windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
@@ -260,14 +262,14 @@ fun LyricsShareImageDialog(
                 context.startActivity(
                     Intent.createChooser(
                         shareIntent,
-                        context.getString(R.string.share_lyrics),
+                        resources.getString(R.string.share_lyrics),
                     ),
                 )
                 onDismissRequest()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                exportError = context.getString(R.string.lyrics_share_export_failed, e.message.orEmpty())
+                exportError = resources.getString(R.string.lyrics_share_export_failed, e.message.orEmpty())
             } finally {
                 isSharing = false
             }

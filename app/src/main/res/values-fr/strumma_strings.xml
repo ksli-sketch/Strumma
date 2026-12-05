@@ -29,7 +29,6 @@
     <string name="share_as_image">Partager comme image</string>
     <string name="max_selection_limit">Limite maximale de sélection</string>
     <string name="share_selected">Partager la sélection</string>
-    <string name="customize_colors">Personnaliser les couleurs</string>
     <string name="more_options">Plus d\'options</string>
     <string name="remove_from_cache">Retirer du cache</string>
     <string name="select">Tout sélectionner</string>
@@ -132,7 +131,7 @@
     <string name="empty_playlist">Playlist vide</string>
     <string name="empty_playlist_desc">Cette playlist ne contient aucun titre</string>
     <plurals name="seconds">
-        <item quantity="one">1 seconde</item>
+        <item quantity="one">%d seconde</item>
         <item quantity="many">%d secondes</item>
         <item quantity="other">%d secondes</item>
     </plurals>
@@ -170,7 +169,6 @@
     <string name="theme_seed_tertiary">Tertiaire</string>
     <string name="theme_seed_neutral">Neutre</string>
     <string name="theme_editor_title">%1$s Couleur</string>
-    <string name="theme_editor_hex">Hex</string>
     <string name="theme_editor_hex_input">Valeur hexadécimale (#RRGGBB ou #AARRGGBB)</string>
     <string name="theme_presets_title">Préréglages</string>
     <string name="copy">Copier</string>

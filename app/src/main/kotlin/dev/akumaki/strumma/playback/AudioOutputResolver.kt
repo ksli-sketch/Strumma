@@ -7,6 +7,7 @@
 
 package dev.akumaki.strumma.playback
 
+import android.annotation.SuppressLint
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.os.Build
@@ -61,6 +62,8 @@ class AudioOutputResolver(
             .getAudioDevicesForAttributes(mediaQueryAttributes)
             .firstOrNull { it.isSink }
 
+    // Device types newer than the running release are only compared against; such devices are never reported there.
+    @SuppressLint("InlinedApi")
     private fun resolveActiveDeviceHeuristic(): AudioDeviceInfo? {
         val sinks =
             audioManager

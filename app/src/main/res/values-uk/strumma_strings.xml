@@ -29,7 +29,6 @@
     <string name="share_as_image">Надіслати зображенням</string>
     <string name="max_selection_limit">Максимальний ліміт вибору</string>
     <string name="share_selected">Поділитися вибраним</string>
-    <string name="customize_colors">Налаштувати кольори</string>
     <string name="more_options">Додаткові параметри</string>
     <string name="remove_from_cache">Видалити з кешу</string>
     <string name="select">Вибрати все</string>
@@ -207,7 +206,6 @@
     <string name="theme_seed_tertiary">Третинні</string>
     <string name="theme_seed_neutral">Нейтральні</string>
     <string name="theme_editor_title">%1$s колір</string>
-    <string name="theme_editor_hex">HEX</string>
     <string name="theme_editor_hex_input">Шістнадцяткове значення (#RRGGBB або #AARRGGBB)</string>
     <string name="theme_presets_title">Пресети</string>
     <string name="copy">Копіювати</string>

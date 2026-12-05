@@ -84,6 +84,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -755,7 +756,7 @@ fun SpeedDialSection(
     scope: CoroutineScope,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
+    val resources = LocalResources.current
 
     data class SpeedDialTile(
         val key: String,
@@ -883,7 +884,7 @@ fun SpeedDialSection(
         if (speedDialSongs.isEmpty()) return
         playerConnection.playQueue(
             ListQueue(
-                title = context.getString(R.string.speed_dial),
+                title = resources.getString(R.string.speed_dial),
                 items = speedDialSongs.map { it.toMediaItem() },
                 startIndex = startIndex,
             ),

@@ -31,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -42,6 +43,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -106,6 +108,7 @@ fun AlbumMenu(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val database = LocalDatabase.current
     val downloadUtil = LocalDownloadUtil.current
     val playerConnection = LocalPlayerConnection.current ?: return
@@ -123,7 +126,7 @@ fun AlbumMenu(
     }
 
     var downloadState by remember {
-        mutableStateOf(STATE_STOPPED)
+        mutableIntStateOf(STATE_STOPPED)
     }
 
     val remoteSongs = remember(songs) { songs.filterNot { it.song.isLocal } }
@@ -223,11 +226,11 @@ fun AlbumMenu(
             val message =
                 when {
                     songCount == 1 && playlistNames.size == 1 -> {
-                        context.getString(R.string.added_to_playlist, playlistNames.first())
+                        resources.getString(R.string.added_to_playlist, playlistNames.first())
                     }
 
                     songCount > 1 && playlistNames.size == 1 -> {
-                        context.getString(
+                        resources.getString(
                             R.string.added_n_songs_to_playlist,
                             songCount,
                             playlistNames.first(),
@@ -235,11 +238,11 @@ fun AlbumMenu(
                     }
 
                     songCount == 1 -> {
-                        context.getString(R.string.added_to_n_playlists, playlistNames.size)
+                        resources.getString(R.string.added_to_n_playlists, playlistNames.size)
                     }
 
                     else -> {
-                        context.getString(R.string.added_n_songs_to_n_playlists, songCount, playlistNames.size)
+                        resources.getString(R.string.added_n_songs_to_n_playlists, songCount, playlistNames.size)
                     }
                 }
             Toast.makeText(context, message, Toast.LENGTH_SHORT).show()

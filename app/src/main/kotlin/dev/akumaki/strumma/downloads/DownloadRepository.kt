@@ -103,6 +103,14 @@ class Media3DownloadRepository
                             NO_STOP_REASON,
                             true,
                         )
+
+                    // Queued, running, finished or being removed: there is nothing to resume.
+                    Download.STATE_QUEUED,
+                    Download.STATE_DOWNLOADING,
+                    Download.STATE_RESTARTING,
+                    Download.STATE_COMPLETED,
+                    Download.STATE_REMOVING,
+                    -> Unit
                 }
             }
         }

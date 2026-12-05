@@ -1006,6 +1006,7 @@ val WhatsNewPendingKey = booleanKey("whats_new_pending")
 val GitHubContributorsEtagKey = stringKey("github_contributors_etag")
 val GitHubContributorsJsonKey = stringKey("github_contributors_json")
 val GitHubContributorsLastCheckedAtKey = longKey("github_contributors_last_checked_at")
+val GitHubContributorsRepositoryKey = stringKey("github_contributors_repository")
 val GitHubTranslationContributorsJsonKey = stringKey("github_translation_contributors_json")
 val GitHubTranslationContributorsLastCheckedAtKey = longKey("github_translation_contributors_last_checked_at")
 

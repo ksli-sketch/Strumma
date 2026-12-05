@@ -80,6 +80,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -146,6 +147,7 @@ fun LyricsMenu(
     viewModel: LyricsMenuViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val controlsVisibility by controlsVisibilityState
     val renderState by lyricsRenderViewModel.state.collectAsStateWithLifecycle()
     val preparedLyrics = (renderState as? LyricsRenderScreenState.Success)?.lyrics
@@ -182,7 +184,7 @@ fun LyricsMenu(
                     LyricsRefetchResult.NotFound -> R.string.lyrics_not_found
                     LyricsRefetchResult.Unavailable -> R.string.lyrics_refetch_failed
                 }
-            messageResId?.let { Toast.makeText(context, context.getString(it), Toast.LENGTH_SHORT).show() }
+            messageResId?.let { Toast.makeText(context, resources.getString(it), Toast.LENGTH_SHORT).show() }
             onDismiss()
         }
     }
@@ -271,9 +273,9 @@ fun LyricsMenu(
             is LyricsTranslationScreenState.Error -> {
                 val message =
                     when (val error = state.error) {
-                        LyricsTranslationError.Failed -> context.getString(R.string.translation_failed)
+                        LyricsTranslationError.Failed -> resources.getString(R.string.translation_failed)
                         is LyricsTranslationError.UnsupportedLanguage ->
-                            context.getString(R.string.unsupported_language, error.languageName)
+                            resources.getString(R.string.unsupported_language, error.languageName)
                     }
                 Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                 viewModel.clearLyricsTranslationResult()
@@ -317,7 +319,7 @@ fun LyricsMenu(
                     showSearchDialog = false
                     onDismiss()
                 } catch (_: ActivityNotFoundException) {
-                    Toast.makeText(context, context.getString(R.string.lyrics_search_online_failed), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, resources.getString(R.string.lyrics_search_online_failed), Toast.LENGTH_SHORT).show()
                 }
             },
             onSearch = {
@@ -333,7 +335,7 @@ fun LyricsMenu(
                 showSearchResultDialog = true
 
                 if (!isNetworkAvailable) {
-                    Toast.makeText(context, context.getString(R.string.error_no_internet), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, resources.getString(R.string.error_no_internet), Toast.LENGTH_SHORT).show()
                 }
             },
         )

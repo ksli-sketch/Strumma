@@ -7,19 +7,24 @@
 
 package dev.akumaki.strumma.musicrecognition
 
+import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import android.util.Base64
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.serialization.json.Json
 import dev.akumaki.strumma.MainActivity
+import dev.akumaki.strumma.NotificationRoutes
 import dev.akumaki.strumma.R
 import javax.inject.Inject
 
@@ -91,7 +96,7 @@ class MusicRecognitionNotificationManager
         }
 
         fun notifyFloating(notification: Notification) {
-            NotificationManagerCompat.from(context).notify(ForegroundNotificationId, notification)
+            notifyIfAllowed(ForegroundNotificationId, notification)
         }
 
         fun result(track: RecognizedTrack): Notification {
@@ -140,7 +145,21 @@ class MusicRecognitionNotificationManager
         }
 
         fun notify(notification: Notification) {
-            NotificationManagerCompat.from(context).notify(NotificationId, notification)
+            notifyIfAllowed(NotificationId, notification)
+        }
+
+        /** Android 13 and higher drop notifications without the notification permission; skip posting them. */
+        private fun notifyIfAllowed(
+            id: Int,
+            notification: Notification,
+        ) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+                PackageManager.PERMISSION_GRANTED
+            ) {
+                return
+            }
+            NotificationManagerCompat.from(context).notify(id, notification)
         }
 
         private fun baseBuilder(
@@ -184,7 +203,7 @@ class MusicRecognitionNotificationManager
             )
             return Intent(context, MainActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                putExtra("navigate_to", "music_recognition/details/$encodedTrack")
+                putExtra(NotificationRoutes.EXTRA_ROUTE, NotificationRoutes.recognitionDetails(encodedTrack))
             }
         }
 

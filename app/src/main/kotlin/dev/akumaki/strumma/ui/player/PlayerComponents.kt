@@ -168,6 +168,7 @@ import dev.akumaki.strumma.ui.utils.tvFocusIndicationOrNull
 import dev.akumaki.strumma.utils.makeTimeString
 import dev.akumaki.strumma.utils.rememberLowDataModeActive
 import dev.akumaki.strumma.utils.rememberPreference
+import java.util.Locale
 
 private const val PlayerBackgroundMaxBlurRadius = 64f
 private const val ExplicitBadgeInlineId = "explicitBadge"
@@ -5228,5 +5229,5 @@ internal fun formatEditorialTime(durationMs: Long): String {
     val totalSeconds = durationMs / 1000
     val minutes = totalSeconds / 60
     val seconds = totalSeconds % 60
-    return String.format("%d:%02d", minutes, seconds)
+    return String.format(Locale.getDefault(), "%d:%02d", minutes, seconds)
 }

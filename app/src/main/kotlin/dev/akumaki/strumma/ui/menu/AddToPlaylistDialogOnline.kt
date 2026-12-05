@@ -52,7 +52,7 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -94,7 +94,7 @@ fun AddToPlaylistDialogOnline(
     onPercentageChange: (Int) -> Unit,
     onStatusChange: (String) -> Unit = {},
 ) {
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val database = LocalDatabase.current
     val syncUtils = LocalSyncUtils.current
     val coroutineScope = rememberCoroutineScope()
@@ -152,7 +152,7 @@ fun AddToPlaylistDialogOnline(
                 withContext(Dispatchers.Main) {
                     onProgressStart(true)
                     onPercentageChange(0)
-                    onStatusChange(context.getString(R.string.import_preparing))
+                    onStatusChange(resources.getString(R.string.import_preparing))
                     onDismiss()
                 }
 
@@ -166,7 +166,7 @@ fun AddToPlaylistDialogOnline(
                             val percent = ((completed.toDouble() / count) * 100).toInt().coerceIn(0, 100)
                             withContext(Dispatchers.Main) {
                                 onPercentageChange(percent)
-                                onStatusChange(context.getString(R.string.import_matching_progress, completed, count))
+                                onStatusChange(resources.getString(R.string.import_matching_progress, completed, count))
                             }
                         },
                     )
@@ -212,7 +212,7 @@ fun AddToPlaylistDialogOnline(
                 withContext(Dispatchers.Main) {
                     onProgressStart(true)
                     onPercentageChange(0)
-                    onStatusChange(context.getString(R.string.import_saving))
+                    onStatusChange(resources.getString(R.string.import_saving))
                 }
 
                 confirmedResults.forEachIndexed { index, result ->
@@ -234,7 +234,7 @@ fun AddToPlaylistDialogOnline(
                     val percent = (((index + 1).toDouble() / total.coerceAtLeast(1)) * 80).toInt()
                     withContext(Dispatchers.Main) {
                         onPercentageChange(percent)
-                        onStatusChange(context.getString(R.string.import_saving_progress, index + 1, total))
+                        onStatusChange(resources.getString(R.string.import_saving_progress, index + 1, total))
                     }
                 }
 

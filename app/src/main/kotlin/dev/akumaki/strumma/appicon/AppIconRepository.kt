@@ -7,6 +7,7 @@
 
 package dev.akumaki.strumma.appicon
 
+import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
@@ -149,6 +150,9 @@ class AppIconRepository
                 generatedIcons.mapTo(this) { generated -> communityAppIcon(generated) }
             }
 
+        // The drawable names come from the generated icon catalog. The generated launcher aliases reference the same
+        // drawables from the manifest, so resource shrinking keeps them and the lookup by name is safe.
+        @SuppressLint("DiscouragedApi")
         private fun communityAppIcon(generated: GeneratedAppIcon): AppIcon {
             val drawableResId =
                 context.resources.getIdentifier(

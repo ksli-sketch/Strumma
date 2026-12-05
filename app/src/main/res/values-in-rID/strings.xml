@@ -237,7 +237,7 @@
     <string name="lyrics_synced_badge">Sinkron Kalimat</string>
     <string name="lyrics_search_plain_badge">Polos</string>
     <string name="lyrics_searching_providers">Mencari penyedia</string>
-    <string name="lyrics_search_still_searching">Masih mencari...</string>
+    <string name="lyrics_search_still_searching">Masih mencari…</string>
     <string name="lyrics_search_results_count">%1$d hasil</string>
     <string name="lyrics_search_result_stats">%1$d baris, %2$d karakter</string>
     <string name="edit_song">Edit lagu</string>
@@ -685,7 +685,7 @@
     <string name="account_integrations_summary">Discord, Last.fm. Libre.fm, ListenBrainz</string>
     <string name="discord_login_description">Hubungkan akun Discord Anda dengan OAuth agar Strumma dapat mempublikasikan Rich Presence melalui Social SDK resmi Discord.</string>
     <string name="discord_open_authorization">Sambungkan ke Discord</string>
-    <string name="discord_waiting_for_authorization">Menunggu otorisasi Discord...</string>
+    <string name="discord_waiting_for_authorization">Menunggu otorisasi Discord…</string>
     <string name="discord_authorization_success">Akun Discord terhubung</string>
     <string name="discord_authorization_failed">Otorisasi Discord gagal</string>
     <string name="discord_account_ready">Strumma siap mempublikasikan Rich Presence untuk sesi mendengarkan Anda.</string>
@@ -821,7 +821,6 @@
     <string name="loading_format">Memuat format…</string>
     <string name="buffer_health_label">Kesehatan Buffer</string>
     <string name="playback_speed_label">Kecepatan Pemutaran</string>
-    <string name="state_label">Status</string>
     <string name="media_id_label">ID media</string>
     <string name="status_active">AKTIF</string>
     <string name="status_inactive">TIDAK AKTIF</string>
@@ -970,7 +969,7 @@
     <string name="leave">Pergi</string>
     <string name="join">Bergabunglah</string>
     <string name="loading">Memuat</string>
-    <string name="connecting">Menghubungkan...</string>
+    <string name="connecting">Menghubungkan…</string>
     <string name="copy_link">Salin tautan</string>
     <string name="together_host_section">Host</string>
     <string name="together_join_section">Bergabunglah</string>

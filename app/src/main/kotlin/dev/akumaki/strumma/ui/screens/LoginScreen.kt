@@ -12,6 +12,7 @@ import android.content.Intent
 import android.net.Uri
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -54,7 +55,6 @@ fun buildLoginRoute(startUrl: String? = null): String {
     return "$LOGIN_ROUTE?$LOGIN_URL_ARGUMENT=${Uri.encode(resolvedUrl)}"
 }
 
-private const val DEFAULT_LOGIN_URL = "https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fmusic.youtube.com"
 private const val YOUTUBE_MUSIC_PACKAGE_NAME = "com.google.android.apps.youtube.music"
 private const val LOGIN_CONTEXT_RETRY_DELAY_MS = 1_000L
 private const val LOGIN_CONTEXT_EXTRACTION_ATTEMPTS = 10
@@ -108,6 +108,13 @@ fun LoginScreen(
                     YouTubeLoginWebViewClient(
                         cookieManager = cookieManager,
                         onCookiesCaptured = viewModel::onCookiesCaptured,
+                        onRendererGone = { goneWebView ->
+                            // The WebView cannot be used again; leaving the screen releases and destroys it.
+                            if (webView === goneWebView) {
+                                webView = null
+                                if (onNavigateBack != null) onNavigateBack() else navController.navigateUp()
+                            }
+                        },
                     )
                 settings.apply {
                     javaScriptEnabled = true
@@ -117,36 +124,38 @@ fun LoginScreen(
                     displayZoomControls = false
                 }
                 val loginWebView = this
+                // Any page the WebView shows can call this bridge, so a call only counts while a YouTube page is
+                // shown. The check runs on the main thread, where WebView.getUrl() may be called.
+                fun reportFromYouTubePage(report: () -> Unit) {
+                    loginWebView.post {
+                        if (webView === loginWebView && LoginUrlPolicy.mayReportLoginContext(loginWebView.url)) {
+                            report()
+                        }
+                    }
+                }
                 addJavascriptInterface(
                     object {
                         @JavascriptInterface
                         fun onRetrieveVisitorData(newVisitorData: String?) {
-                            loginWebView.post {
-                                viewModel.onVisitorDataExtracted(newVisitorData)
-                            }
+                            reportFromYouTubePage { viewModel.onVisitorDataExtracted(newVisitorData) }
                         }
 
                         @JavascriptInterface
                         fun onRetrieveDataSyncId(newDataSyncId: String?) {
-                            loginWebView.post {
-                                viewModel.onDataSyncIdExtracted(newDataSyncId)
-                            }
+                            reportFromYouTubePage { viewModel.onDataSyncIdExtracted(newDataSyncId) }
                         }
 
                         @JavascriptInterface
                         fun onRetrieveAccountIndex(newAccountIndex: String?) {
-                            loginWebView.post {
-                                viewModel.onAccountIndexExtracted(newAccountIndex)
-                            }
+                            reportFromYouTubePage { viewModel.onAccountIndexExtracted(newAccountIndex) }
                         }
-
                     },
                     "Android",
                 )
                 webView = this
                 resetAuthWebViewSession(context, this, clearCookies = true) {
                     if (webView === this) {
-                        loadUrl(startUrl?.takeIf { it.isNotBlank() } ?: DEFAULT_LOGIN_URL)
+                        loadUrl(LoginUrlPolicy.startUrl(startUrl))
                     }
                 }
             }
@@ -201,9 +210,19 @@ fun LoginScreen(
 private class YouTubeLoginWebViewClient(
     private val cookieManager: CookieManager,
     private val onCookiesCaptured: (String) -> Unit,
+    private val onRendererGone: (WebView) -> Unit,
 ) : WebViewClient() {
     private var extractionRunnable: Runnable? = null
     private var lastCapturedCookie: String? = null
+
+    override fun onRenderProcessGone(
+        view: WebView,
+        detail: RenderProcessGoneDetail,
+    ): Boolean {
+        release(view)
+        onRendererGone(view)
+        return true
+    }
 
     override fun shouldOverrideUrlLoading(
         view: WebView,
@@ -334,10 +353,7 @@ private fun String.isYouTubeMusicStoreListingUrl(): Boolean {
         uri.getQueryParameter("id") == YOUTUBE_MUSIC_PACKAGE_NAME
 }
 
-private fun String?.isYouTubeUrl(): Boolean {
-    val host = this?.let(Uri::parse)?.host?.lowercase() ?: return false
-    return host == "youtube.com" || host.endsWith(".youtube.com")
-}
+private fun String?.isYouTubeUrl(): Boolean = LoginUrlPolicy.isYouTubeHost(this?.let(Uri::parse)?.host)
 
 private fun mergeYouTubeCookies(
     cookieManager: CookieManager,
@@ -378,7 +394,7 @@ private fun mergeYouTubeCookies(
 private fun String?.toYouTubeCookieOrigin(): String? {
     val parsed = this?.let(Uri::parse) ?: return null
     val host = parsed.host?.lowercase() ?: return null
-    if (host != "youtube.com" && !host.endsWith(".youtube.com")) return null
+    if (!LoginUrlPolicy.isYouTubeHost(host)) return null
 
     val scheme =
         parsed.scheme

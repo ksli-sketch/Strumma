@@ -13,7 +13,6 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.datastore.preferences.core.edit
@@ -23,6 +22,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import dev.akumaki.strumma.BuildConfig
 import dev.akumaki.strumma.MainActivity
+import dev.akumaki.strumma.NotificationRoutes
 import dev.akumaki.strumma.R
 import dev.akumaki.strumma.constants.AutomaticUpdateCheckKey
 import dev.akumaki.strumma.constants.EnableUpdateNotificationKey
@@ -38,17 +38,15 @@ object UpdateNotificationManager {
     fun createNotificationChannel(context: Context) {
         if (!BuildConfig.UPDATER_AVAILABLE) return
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val name = context.getString(R.string.update_notification_channel_name)
-            val descriptionText = context.getString(R.string.update_notification_channel_desc)
-            val importance = NotificationManager.IMPORTANCE_DEFAULT
-            val channel =
-                NotificationChannel(CHANNEL_ID, name, importance).apply {
-                    description = descriptionText
-                }
-            val notificationManager = context.getSystemService(NotificationManager::class.java)
-            notificationManager?.createNotificationChannel(channel)
-        }
+        val name = context.getString(R.string.update_notification_channel_name)
+        val descriptionText = context.getString(R.string.update_notification_channel_desc)
+        val importance = NotificationManager.IMPORTANCE_DEFAULT
+        val channel =
+            NotificationChannel(CHANNEL_ID, name, importance).apply {
+                description = descriptionText
+            }
+        val notificationManager = context.getSystemService(NotificationManager::class.java)
+        notificationManager?.createNotificationChannel(channel)
     }
 
     fun schedulePeriodicUpdateCheck(context: Context) {
@@ -135,7 +133,7 @@ object UpdateNotificationManager {
         val openAppIntent =
             Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                putExtra("navigate_to", "settings/update")
+                putExtra(NotificationRoutes.EXTRA_ROUTE, NotificationRoutes.UPDATE)
             }
         val openAppPendingIntent =
             PendingIntent.getActivity(

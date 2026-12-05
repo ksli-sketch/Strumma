@@ -112,6 +112,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -191,6 +192,7 @@ fun MediaNotificationSettings(
     viewModel: MediaNotificationSettingsViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -203,7 +205,7 @@ fun MediaNotificationSettings(
     LaunchedEffect(viewModel, snackbarHostState) {
         viewModel.events.collect { event ->
             when (event) {
-                is MediaNotificationSettingsEvent.Message -> snackbarHostState.showSnackbar(context.getString(event.messageRes))
+                is MediaNotificationSettingsEvent.Message -> snackbarHostState.showSnackbar(resources.getString(event.messageRes))
             }
         }
     }

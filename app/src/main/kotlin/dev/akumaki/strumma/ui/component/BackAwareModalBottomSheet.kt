@@ -7,7 +7,6 @@
 
 package dev.akumaki.strumma.ui.component
 
-import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
@@ -33,6 +32,7 @@ import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigationevent.findViewTreeNavigationEventDispatcherOwner
 import kotlinx.coroutines.launch
 import dev.akumaki.strumma.ui.back.BackOwnershipPolicy
+import timber.log.Timber
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,8 +74,7 @@ fun BackAwareModalBottomSheet(
                 if (picked != null) {
                     picked
                 } else {
-                    Log.w(
-                        SheetBackTag,
+                    Timber.tag(SheetBackTag).w(
                         "No window-scoped NavigationEventDispatcherOwner for this sheet: back " +
                             "will land on the inherited screen dispatcher and never reach the sheet.",
                     )

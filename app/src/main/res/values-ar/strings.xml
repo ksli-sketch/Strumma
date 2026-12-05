@@ -789,7 +789,7 @@
     <string name="account_integrations_summary">Discord، Last.fm، Libre.fm، ListenBrainz</string>
     <string name="discord_login_description">ربط حساب Discord الخاص بك عبر OAuth لتمكين Strumma من نشر حالة الحضور (Rich Presence).</string>
     <string name="discord_open_authorization">فتح مصادقة Discord</string>
-    <string name="discord_waiting_for_authorization">في انتظار مصادقة Discord...</string>
+    <string name="discord_waiting_for_authorization">في انتظار مصادقة Discord…</string>
     <string name="discord_authorization_success">تم ربط حساب Discord</string>
     <string name="discord_authorization_failed">فشلت مصادقة Discord</string>
     <string name="discord_account_ready">Strumma جاهز لنشر حالة الحضور لجلسة الاستماع الخاصة بك.</string>
@@ -846,7 +846,6 @@
     <string name="loading_format">جاري تحميل التنسيق</string>
     <string name="buffer_health_label">حالة التخزين المؤقت</string>
     <string name="playback_speed_label">سرعة التشغيل</string>
-    <string name="state_label">الحالة</string>
     <string name="media_id_label">معرف الوسائط</string>
     <string name="status_active">نشط</string>
     <string name="status_inactive">غير نشط</string>

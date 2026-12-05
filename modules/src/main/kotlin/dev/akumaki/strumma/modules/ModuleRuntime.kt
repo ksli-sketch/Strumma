@@ -398,7 +398,6 @@ class ModuleRuntime(context: Context, private val http: ModuleHttpClient) {
                     try { withTimeoutOrNull(value.optLong("millis").coerceIn(0, 15_000)) { signal.await() } }
                     finally { timers.remove(id, signal) }
                 }
-                Unit
             }
             engine.function("__moduleClearTimer") { args -> args.firstOrNull()?.toString()?.let { timers.remove(it)?.complete(Unit) }; Unit }
             engine.function("__moduleAbort") { args -> args.firstOrNull()?.toString()?.let { http.abort("$namespace:$it") }; Unit }
@@ -502,9 +501,9 @@ class ModuleRuntime(context: Context, private val http: ModuleHttpClient) {
         return url
     }
 
-    private fun JSONObject.text(key: String): String = when (val value = opt(key)) {
-        is String, is Number -> value.toString()
-        else -> ""
+    private fun JSONObject.text(key: String): String {
+        val value = opt(key)
+        return if (value is String || value is Number) value.toString() else ""
     }
 
     private fun context(settings: Map<String, String>, track: ModuleTrack? = null, song: ModuleSong? = null): JSONObject = JSONObject()

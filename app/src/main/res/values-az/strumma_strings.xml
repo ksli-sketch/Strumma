@@ -64,7 +64,7 @@
     <string name="local_songs_latest_scan">Ən son skan</string>
     <string name="local_songs_scan_filters_title">Filtrləri skan et</string>
     <string name="local_songs_scan_filters_note">Cihaz növbəti dəfə skan edildikdə dəyişikliklər tətbiq olunacaq</string>
-    <string name="local_songs_scan_duration_title">Etdiyiniz dəyişikliklər bu cihazın növbəti skanı zamanı tətbiq olunacaq</string>
+    <string name="local_songs_scan_duration_title">Qısa mahnıları xaric et</string>
     <string name="local_songs_scan_duration_desc">Seçilmiş müddətdən daha qısa olan mahnıları keçin.</string>
     <string name="local_songs_scan_included_folders_title">Daxil edilmiş qovluqlar</string>
     <string name="local_songs_scan_included_folders_desc">Yalnız bu yollardan hər hansı birinə uyğun gələn qovluqlarda saxlanılan mahnıları skan edin.</string>

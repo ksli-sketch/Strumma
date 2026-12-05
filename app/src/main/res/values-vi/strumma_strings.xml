@@ -29,7 +29,6 @@
     <string name="share_as_image">Chia sẻ dưới dạng hình ảnh</string>
     <string name="max_selection_limit">Đã đạt đến giới hạn lựa chọn tối đa</string>
     <string name="share_selected">Chia sẻ mục đã chọn</string>
-    <string name="customize_colors">Tùy chỉnh màu sắc</string>
     <string name="more_options">Tùy chọn khác</string>
     <string name="remove_from_cache">Xóa khỏi bộ đệm</string>
     <string name="select">Chọn tất cả</string>
@@ -166,7 +165,6 @@
     <string name="theme_seed_tertiary">Tam cấp</string>
     <string name="theme_seed_neutral">Trung tính</string>
     <string name="theme_editor_title">Màu %1$s</string>
-    <string name="theme_editor_hex">Hex</string>
     <string name="theme_editor_hex_input">Giá trị Hex (#RRGGBB hoặc #AARRGGBB)</string>
     <string name="theme_presets_title">Cài đặt sẵn</string>
     <string name="copy">Sao chép</string>

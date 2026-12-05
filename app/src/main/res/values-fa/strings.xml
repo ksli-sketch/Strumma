@@ -7,7 +7,7 @@
     <string name="playlists">لیست‌های پخش</string>
     <plurals name="n_selected">
         <item quantity="one">%d انتخاب شده</item>
-        <item quantity="other">انتخاب شده</item>
+        <item quantity="other">%d انتخاب شده</item>
     </plurals>
     <string name="history">تاریخچه</string>
     <string name="stats">آمار</string>

@@ -7,7 +7,6 @@
 
 package dev.akumaki.strumma.ui.screens
 
-import android.net.Uri
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -539,7 +538,8 @@ fun NavGraphBuilder.navigationBuilder(
     ) { backStackEntry ->
         LoginScreen(
             navController,
-            startUrl = backStackEntry.arguments?.getString(LOGIN_URL_ARGUMENT)?.let(Uri::decode),
+            // Navigation has already decoded the argument once; decoding again would corrupt escaped characters.
+            startUrl = backStackEntry.arguments?.getString(LOGIN_URL_ARGUMENT),
         )
     }
 }

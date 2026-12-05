@@ -77,6 +77,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -90,7 +91,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.valentinilk.shimmer.shimmer
-import java.util.Locale
 import kotlinx.coroutines.flow.collect
 import dev.akumaki.strumma.LocalDatabase
 import dev.akumaki.strumma.LocalPlayerAwareWindowInsets
@@ -165,6 +165,7 @@ fun ArtistScreen(
     viewModel: ArtistViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val database = LocalDatabase.current
     val menuState = LocalMenuState.current
     val haptic = LocalHapticFeedback.current
@@ -217,12 +218,12 @@ fun ArtistScreen(
 
                 is ArtistEvent.CopyLink -> {
                     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.copy_link), event.link))
+                    clipboard.setPrimaryClip(ClipData.newPlainText(resources.getString(R.string.copy_link), event.link))
                     Toast.makeText(context, R.string.link_copied, Toast.LENGTH_SHORT).show()
                 }
 
                 is ArtistEvent.ShowMessage -> {
-                    snackbarHostState.showSnackbar(context.getString(event.messageRes))
+                    snackbarHostState.showSnackbar(resources.getString(event.messageRes))
                 }
             }
         }
@@ -363,9 +364,7 @@ fun ArtistScreen(
                     val monthlyListenersLabel = stringResource(R.string.monthly_listeners)
                     val subscribersLabel = stringResource(R.string.subscribers)
                     val contentLanguage = loadedArtistPageContentLanguage ?: YouTube.locale.hl
-                    val displayLanguage =
-                        LocalConfiguration.current.locales[0]?.toLanguageTag()
-                            ?: Locale.getDefault().toLanguageTag()
+                    val displayLanguage = LocalConfiguration.current.locales[0].toLanguageTag()
                     val artistStats =
                         remember(
                             showLocal,

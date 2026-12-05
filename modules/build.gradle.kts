@@ -19,4 +19,5 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.quickjs.kt)
     implementation(libs.jsoup)
+    testImplementation(libs.junit)
 }
