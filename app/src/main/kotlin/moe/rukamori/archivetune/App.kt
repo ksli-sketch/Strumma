@@ -27,12 +27,10 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import moe.rukamori.archivetune.appicon.RestoreLauncherEntryUseCase
 import moe.rukamori.archivetune.backup.PendingDatabaseRestore
@@ -40,8 +38,6 @@ import moe.rukamori.archivetune.canvas.StartCanvasPolicyUseCase
 import moe.rukamori.archivetune.constants.*
 import moe.rukamori.archivetune.downloads.DownloadedArtworkRepository
 import moe.rukamori.archivetune.extensions.*
-import moe.rukamori.archivetune.gatekeeper.GatekeeperResult
-import moe.rukamori.archivetune.gatekeeper.RunGatekeeperCheckUseCase
 import moe.rukamori.archivetune.innertube.PlaybackAuthState
 import moe.rukamori.archivetune.innertube.YouTube
 import moe.rukamori.archivetune.innertube.models.YouTubeLocale
@@ -83,8 +79,6 @@ import kotlin.system.exitProcess
 class App :
     Application(),
     SingletonImageLoader.Factory {
-    @Inject
-    lateinit var runGatekeeperCheckUseCase: RunGatekeeperCheckUseCase
 
     @Inject
     lateinit var downloadedArtworkRepository: DownloadedArtworkRepository
@@ -147,7 +141,6 @@ class App :
         } catch (_: Exception) {
         }
 
-        initializeGatekeeper()
         initializeCriticalSync()
         initializeDeferredAsync()
         initializeLauncherEntry()
@@ -163,20 +156,6 @@ class App :
             } catch (error: Exception) {
                 Timber.e(error, "Unable to restore launcher entry")
                 reportException(error)
-            }
-        }
-    }
-
-    private fun initializeGatekeeper() {
-        applicationScope.launch(Dispatchers.IO) {
-            while (isActive) {
-                val result = runGatekeeperCheckUseCase()
-                when (result) {
-                    GatekeeperResult.Allowed -> return@launch
-                    GatekeeperResult.Unavailable -> Unit
-                    is GatekeeperResult.Blocked -> if (!result.retryable) return@launch
-                }
-                delay(GATEKEEPER_RETRY_INTERVAL_MILLIS)
             }
         }
     }
@@ -460,8 +439,6 @@ class App :
     }
 
     companion object {
-        private const val GATEKEEPER_RETRY_INTERVAL_MILLIS = 30_000L
-
         lateinit var instance: App
             private set
 

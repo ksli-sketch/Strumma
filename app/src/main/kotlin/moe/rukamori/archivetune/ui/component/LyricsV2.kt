@@ -437,7 +437,7 @@ fun LyricsV2(
             Toast
                 .makeText(
                     context,
-                    context.getString(R.string.max_selection_limit, maxSelectionLimit),
+                    context.getString(R.string.max_selection_limit),
                     Toast.LENGTH_SHORT,
                 ).show()
             showMaxSelectionToast = false

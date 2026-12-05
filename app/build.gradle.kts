@@ -25,19 +25,6 @@ fun String.asBuildConfigString(): String =
             .replace("\t", "\\t")
     }\""
 
-val fallbackDataServerUrl = "archive-tune-admin-remote.vercel.app"
-val dataServerUrl =
-    rootProject
-        .file("DataServer.txt")
-        .takeIf { it.isFile }
-        ?.readText()
-        ?.trim()
-        ?.takeIf { it.startsWith("https://") || it.startsWith("http://") }
-        ?: fallbackDataServerUrl
-val apiBearerToken = System.getenv("API_BEARER_TOKEN")?.trim()
-    ?: localProperties.getProperty("API_BEARER_TOKEN")?.trim()
-    ?: ""
-
 val discordApplicationId =
     (
         localProperties.getProperty("DISCORD_APPLICATION_ID")
@@ -81,18 +68,14 @@ android {
             localProperties.getProperty("LASTFM_SECRET")
                 ?: System.getenv("LASTFM_SECRET")
                 ?: ""
-        buildConfigField("String", "LASTFM_API_KEY", "\"$lastfmApiKey\"")
-        buildConfigField("String", "LASTFM_SECRET", "\"$lastfmSecret\"")
+        buildConfigField("String", "LASTFM_API_KEY", lastfmApiKey.trim().asBuildConfigString())
+        buildConfigField("String", "LASTFM_SECRET", lastfmSecret.trim().asBuildConfigString())
 
         val togetherBearerToken =
             localProperties.getProperty("TOGETHER_BEARER_TOKEN")
                 ?: System.getenv("TOGETHER_BEARER_TOKEN")
                 ?: ""
-        buildConfigField("String", "TOGETHER_BEARER_TOKEN", "\"$togetherBearerToken\"")
-
-        buildConfigField("String", "DATA_SERVER_URL", dataServerUrl.asBuildConfigString())
-        buildConfigField("String", "API_BEARER_TOKEN", apiBearerToken.asBuildConfigString())
-        buildConfigField("boolean", "GATEKEEPER_ENABLED", "false")
+        buildConfigField("String", "TOGETHER_BEARER_TOKEN", togetherBearerToken.trim().asBuildConfigString())
 
         val nightlyBuildHash =
             (
@@ -100,7 +83,7 @@ android {
                     ?: System.getenv("NIGHTLY_BUILD_HASH")
                     ?: ""
                 ).trim()
-        buildConfigField("String", "NIGHTLY_BUILD_HASH", "\"$nightlyBuildHash\"")
+        buildConfigField("String", "NIGHTLY_BUILD_HASH", nightlyBuildHash.asBuildConfigString())
 
         val nightlyVersionName =
             providers.gradleProperty("nightlyVersionName").orNull?.trim().orEmpty()
@@ -235,7 +218,6 @@ android {
             )
         }
         debug {
-            buildConfigField("boolean", "GATEKEEPER_ENABLED", "false")
             applicationIdSuffix = ".debug"
             isDebuggable = true
         }

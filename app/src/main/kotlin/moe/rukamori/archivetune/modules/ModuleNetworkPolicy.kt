@@ -7,7 +7,6 @@
 
 package moe.rukamori.archivetune.modules
 
-import moe.rukamori.archivetune.innertube.NetworkGatekeeper
 import moe.rukamori.archivetune.innertube.YouTube
 import okhttp3.Credentials
 import okhttp3.Dns
@@ -25,7 +24,6 @@ internal object ModuleNetworkPolicy {
         .retryOnConnectionFailure(false)
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
-        .addInterceptor(NetworkGatekeeper)
         .dns(object : Dns {
             override fun lookup(hostname: String): List<InetAddress> = YouTube.dns.lookup(hostname)
         })

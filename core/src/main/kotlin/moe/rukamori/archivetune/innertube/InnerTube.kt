@@ -148,7 +148,6 @@ class InnerTube {
 
             engine {
                 config {
-                    addInterceptor(NetworkGatekeeper)
                     dns(this@InnerTube.dns)
                     if (this@InnerTube.proxy == null) {
                         proxy(Proxy.NO_PROXY)

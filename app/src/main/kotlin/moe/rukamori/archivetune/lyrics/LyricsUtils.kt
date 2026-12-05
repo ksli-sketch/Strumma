@@ -8,7 +8,10 @@
 package moe.rukamori.archivetune.lyrics
 
 import android.icu.text.Transliterator
+import android.os.Build
 import android.text.format.DateUtils
+import androidx.annotation.ChecksSdkIntAtLeast
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Immutable
 import com.atilika.kuromoji.ipadic.Tokenizer
 import kotlinx.coroutines.Dispatchers
@@ -60,10 +63,20 @@ object LyricsUtils {
             UnicodeScript.HANGUL,
             UnicodeScript.DEVANAGARI,
         )
-    private val genericRomanizationTransliterator =
-        ThreadLocal.withInitial {
-            Transliterator.getInstance(GENERIC_ROMANIZATION_TRANSFORM)
-        }
+    // android.icu.text.Transliterator is only available from API 29; minSdk is 26.
+    @get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.Q)
+    private val isIcuTransliterationAvailable: Boolean
+        get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+
+    @RequiresApi(Build.VERSION_CODES.Q)
+    private object IcuRomanizer {
+        private val transliterator: ThreadLocal<Transliterator> =
+            ThreadLocal.withInitial {
+                Transliterator.getInstance(GENERIC_ROMANIZATION_TRANSFORM)
+            }
+
+        fun transliterate(text: String): String? = transliterator.get()?.transliterate(text)
+    }
 
     private data class EnhancedLrcWord(
         val text: String,
@@ -1085,6 +1098,7 @@ object LyricsUtils {
         return when {
             preferences.romanizeJapanese && looksJapanese(text) -> true
             preferences.romanizeKorean && isKorean(text) -> true
+            !isIcuTransliterationAvailable -> false
             preferences.romanizeHindi && isHindi(text) -> true
             preferences.romanizeChinese && isChinese(text) -> true
             preferences.romanizeOther && hasOtherRomanizableScript(text) -> true
@@ -1200,10 +1214,12 @@ object LyricsUtils {
         return normalizeRomanizedText(word, romanized)
     }
 
-    private suspend fun romanizeWithIcu(text: String): String =
-        withContext(Dispatchers.Default) {
-            genericRomanizationTransliterator.get().transliterate(text)
+    private suspend fun romanizeWithIcu(text: String): String? {
+        if (!isIcuTransliterationAvailable) return null
+        return withContext(Dispatchers.Default) {
+            IcuRomanizer.transliterate(text)
         }
+    }
 
     private fun normalizeRomanizedText(
         original: String,

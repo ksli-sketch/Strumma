@@ -63,7 +63,8 @@ object Updater {
     private val releaseRepo: String
         get() = BuildConfig.RELEASE_GITHUB_REPO
 
-    private const val CommitHistoryBaseUrl = "https://api.github.com/repos/rukamori/ArchiveTune"
+    private val sourceRepository: GitHubRepository?
+        get() = GitHubRepository.parseOrNull(BuildConfig.GITHUB_OWNER, BuildConfig.GITHUB_REPO)
 
     private val stableReleaseBaseUrl: String
         get() = "https://github.com/$releaseOwner/$releaseRepo/releases"
@@ -75,6 +76,7 @@ object Updater {
     private val isUpdaterDistribution: Boolean
         get() =
             BuildConfig.UPDATER_AVAILABLE &&
+                GitHubRepository.parseOrNull(releaseOwner, releaseRepo) != null &&
                 when (BuildConfig.DISTRIBUTION) {
                     "gms", "foss" -> true
                     else -> false
@@ -395,13 +397,14 @@ object Updater {
         branch: String = "dev",
     ): Result<List<GitCommit>> =
         runCatchingCancellable {
-            if (!isUpdaterDistribution) {
+            val repository = sourceRepository
+            if (!isUpdaterDistribution || repository == null) {
                 return@runCatchingCancellable emptyList()
             }
 
             val response =
                 client
-                    .get("$CommitHistoryBaseUrl/commits?sha=$branch&per_page=$count")
+                    .get("${repository.apiUrl}/commits?sha=${Uri.encode(branch)}&per_page=$count")
                     .bodyAsText()
             val jsonArray = JSONArray(response)
             val commits = mutableListOf<GitCommit>()

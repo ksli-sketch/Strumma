@@ -1401,7 +1401,6 @@
     <string name="scheduled_backup_directory_saved">バックアップディレクトリが保存されました</string>
     <string name="scheduled_backup_load_failed">スケジュールされたバックアップ設定をロードできませんでした</string>
     <string name="scheduled_backup_update_failed">スケジュールされたバックアップ設定を保存できませんでした</string>
-    <string name="gatekeeper_connection_blocked">ArchiveTune Remote によって接続がブロックされました。このアプリは正式な ArchiveTune ビルドとして検証できませんでした。 https://github.com/rukamori/ArchiveTune または https://t.me/ArchiveTuneGC から公式ビルドをインストールします。</string>
     <string name="local_songs_metadata_unavailable">%1$d 曲をインポートしました。オンライン メタデータは利用できません。ファイルタグは保持されていました。</string>
     <string name="modules_session_verify">接続を確認する</string>
     <string name="modules_session_connected">モジュール接続が確認されました</string>

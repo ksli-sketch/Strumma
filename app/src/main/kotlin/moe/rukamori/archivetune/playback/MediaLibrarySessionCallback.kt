@@ -309,7 +309,7 @@ class MediaLibrarySessionCallback
                 else -> false
             }
             return Futures.immediateFuture(
-                SessionResult(if (handled) SessionResult.RESULT_SUCCESS else SessionResult.RESULT_ERROR_NOT_SUPPORTED),
+                SessionResult(if (handled) SessionResult.RESULT_SUCCESS else SessionError.ERROR_NOT_SUPPORTED),
             )
         }
 

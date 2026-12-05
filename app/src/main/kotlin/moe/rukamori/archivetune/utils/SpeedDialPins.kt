@@ -64,6 +64,7 @@ fun toggleSpeedDialPin(
     return if (exists) {
         pins.filterNot { it.type == pin.type && it.id == pin.id }
     } else {
-        (pins + pin).distinctBy { "${it.type.value}:${it.id}" }.take(maxItems)
+        // The new pin is appended last, so when the list is full the oldest pins make room for it.
+        (pins + pin).distinctBy { "${it.type.value}:${it.id}" }.takeLast(maxItems.coerceAtLeast(0))
     }
 }
