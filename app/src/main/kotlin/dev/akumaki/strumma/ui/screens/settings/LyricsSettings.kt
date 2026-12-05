@@ -55,6 +55,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -366,7 +367,7 @@ fun LyricsSettings(
                     )
 
                     Text(
-                        text = "${String.format("%.1f", tempLineSpacing)}x",
+                        text = "${String.format(LocalConfiguration.current.locales[0], "%.1f", tempLineSpacing)}x",
                         style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.padding(bottom = 16.dp),
                     )
@@ -449,7 +450,7 @@ fun LyricsSettings(
             item {
                 PreferenceEntry(
                     title = { Text(stringResource(R.string.lyrics_line_spacing)) },
-                    description = "${String.format("%.1f", lyricsLineSpacing)}x",
+                    description = "${String.format(LocalConfiguration.current.locales[0], "%.1f", lyricsLineSpacing)}x",
                     icon = { Icon(painterResource(R.drawable.text_fields), null) },
                     onClick = { showLyricsLineSpacingDialog = true },
                 )

@@ -31,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -40,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -107,6 +109,7 @@ fun YouTubePlaylistMenu(
     snackbarHostState: androidx.compose.material3.SnackbarHostState? = null,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val database = LocalDatabase.current
     val downloadUtil = LocalDownloadUtil.current
     val playerConnection = LocalPlayerConnection.current ?: return
@@ -156,11 +159,11 @@ fun YouTubePlaylistMenu(
             val message =
                 when {
                     songCount == 1 && playlistNames.size == 1 -> {
-                        context.getString(R.string.added_to_playlist, playlistNames.first())
+                        resources.getString(R.string.added_to_playlist, playlistNames.first())
                     }
 
                     songCount > 1 && playlistNames.size == 1 -> {
-                        context.getString(
+                        resources.getString(
                             R.string.added_n_songs_to_playlist,
                             songCount,
                             playlistNames.first(),
@@ -168,11 +171,11 @@ fun YouTubePlaylistMenu(
                     }
 
                     songCount == 1 -> {
-                        context.getString(R.string.added_to_n_playlists, playlistNames.size)
+                        resources.getString(R.string.added_to_n_playlists, playlistNames.size)
                     }
 
                     else -> {
-                        context.getString(R.string.added_n_songs_to_n_playlists, songCount, playlistNames.size)
+                        resources.getString(R.string.added_n_songs_to_n_playlists, songCount, playlistNames.size)
                     }
                 }
             Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
@@ -180,7 +183,7 @@ fun YouTubePlaylistMenu(
     )
 
     var downloadState by remember {
-        mutableStateOf(Download.STATE_STOPPED)
+        mutableIntStateOf(Download.STATE_STOPPED)
     }
     LaunchedEffect(songs) {
         if (songs.isEmpty()) return@LaunchedEffect
@@ -630,7 +633,7 @@ fun YouTubePlaylistMenu(
                                 val fetchedSongs = playlistPage?.songs.orEmpty()
 
                                 if (fetchedSongs.isEmpty() && newValue) {
-                                    showSyncMessage(context.getString(R.string.import_failed))
+                                    showSyncMessage(resources.getString(R.string.import_failed))
                                     return@launch
                                 }
 
@@ -664,7 +667,7 @@ fun YouTubePlaylistMenu(
                                 }
 
                                 if (newValue) {
-                                    showSyncMessage(context.getString(R.string.playlist_synced))
+                                    showSyncMessage(resources.getString(R.string.playlist_synced))
                                 }
                             } else {
                                 val existing = currentDbPlaylist.playlist
@@ -674,14 +677,14 @@ fun YouTubePlaylistMenu(
 
                                 if (newValue) {
                                     syncUtils.syncAutoSyncPlaylists()
-                                    showSyncMessage(context.getString(R.string.playlist_synced))
+                                    showSyncMessage(resources.getString(R.string.playlist_synced))
                                 }
                             }
                         } catch (cancellation: CancellationException) {
                             throw cancellation
                         } catch (e: Exception) {
                             Timber.e(e, "Failed to toggle YouTube sync for ${playlist.id}")
-                            showSyncMessage(context.getString(R.string.import_failed) + ": ${e.message ?: "Unknown error"}")
+                            showSyncMessage(resources.getString(R.string.import_failed) + ": ${e.message ?: "Unknown error"}")
                         }
                     }
                 },

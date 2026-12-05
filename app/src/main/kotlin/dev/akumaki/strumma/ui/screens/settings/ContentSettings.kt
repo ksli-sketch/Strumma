@@ -31,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -62,6 +63,7 @@ fun ContentSettings(
     viewModel: ContentSettingsViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val aiContentFilterState by viewModel.aiContentFilterState.collectAsStateWithLifecycle()
     val appLanguageState by viewModel.appLanguageState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -70,7 +72,7 @@ fun ContentSettings(
         viewModel.aiContentFilterEffects.collect { effect ->
             when (effect) {
                 is AiContentFilterSettingsEffect.ShowMessage -> {
-                    snackbarHostState.showSnackbar(context.getString(effect.messageResId))
+                    snackbarHostState.showSnackbar(resources.getString(effect.messageResId))
                 }
             }
         }

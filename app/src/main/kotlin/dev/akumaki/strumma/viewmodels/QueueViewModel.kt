@@ -262,6 +262,5 @@ class QueueViewModel @Inject constructor(
 
     override fun onCleared() {
         pendingRemoval?.let(edit::discard)
-        super.onCleared()
     }
 }

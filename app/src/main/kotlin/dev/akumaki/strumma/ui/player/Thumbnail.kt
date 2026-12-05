@@ -47,6 +47,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -63,6 +64,7 @@ import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -129,7 +131,7 @@ fun Thumbnail(
     applyStatusBarPadding: Boolean = true,
 ) {
     val playerConnection = LocalPlayerConnection.current ?: return
-    val context = LocalContext.current
+    val resources = LocalResources.current
 
     // States
     val mediaMetadata by playerConnection.mediaMetadata.collectAsState()
@@ -369,7 +371,7 @@ fun Thumbnail(
                     ) { page ->
                         val item = page.mediaItem
                         val incrementalSeekSkipEnabled by rememberPreference(SeekExtraSeconds, defaultValue = false)
-                        var skipMultiplier by remember { mutableStateOf(1) }
+                        var skipMultiplier by remember { mutableIntStateOf(1) }
                         var lastTapTime by remember { mutableLongStateOf(0L) }
                         val shouldUseCanvas = item.mediaId.isNotBlank() && item.mediaId == currentMediaItem?.mediaId
                         val canvasArtwork = canvas.takeIf { shouldUseCanvas }
@@ -409,12 +411,12 @@ fun Thumbnail(
                                                         (currentPosition - skipAmount).coerceAtLeast(0),
                                                     )
                                                     seekDirection =
-                                                        context.getString(R.string.seek_backward_dynamic, skipAmount / 1000)
+                                                        resources.getString(R.string.seek_backward_dynamic, skipAmount / 1000)
                                                 } else {
                                                     playerConnection.player.seekTo(
                                                         (currentPosition + skipAmount).coerceAtMost(duration),
                                                     )
-                                                    seekDirection = context.getString(R.string.seek_forward_dynamic, skipAmount / 1000)
+                                                    seekDirection = resources.getString(R.string.seek_forward_dynamic, skipAmount / 1000)
                                                 }
                                                 // If a user double-tap skip lands on a new media item, force a centralized Discord sync
                                                 playerConnection.service.forceDiscordSync("thumbnail_double_tap_skip")

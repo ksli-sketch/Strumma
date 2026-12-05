@@ -246,7 +246,7 @@
     <string name="unknown_sample_rate">未知采样率</string>
     <string name="content_length_label">内容长度</string>
     <string name="unknown_content_length">未知内容长度</string>
-    <string name="loading_format">加载格式......</string>
+    <string name="loading_format">加载格式……</string>
     <string name="buffer_health_label">缓冲健康</string>
     <string name="playback_speed_label">播放速度</string>
     <string name="media_id_label">媒体标签</string>
@@ -357,7 +357,7 @@
     <string name="scrobble_delay_minutes">Scrobble 延迟（秒数）</string>
     <string name="username">用户名</string>
     <string name="password">密码</string>
-    <string name="logging_in">正在登录...…</string>
+    <string name="logging_in">正在登录……</string>
     <string name="listenbrainz_scrobbling_description">启用提交正在播放和已完成的聆听记录到 ListenBrainz</string>
     <string name="translator_options">翻译器选项</string>
     <string name="logout_confirm_title">确认登出</string>
@@ -420,7 +420,7 @@
     <string name="auto_skip_next_on_error_desc">确保您的回放体验持续不断</string>
     <string name="stop_music_on_task_clear">关闭音乐，任务清除</string>
     <string name="equalizer">均衡器</string>
-    <string name="eq_waiting_for_audio_session">等待音频会话...…</string>
+    <string name="eq_waiting_for_audio_session">等待音频会话……</string>
     <string name="eq_open_system_equalizer">打开系统均衡器</string>
     <string name="eq_presets">预设</string>
     <string name="eq_flat">平坦</string>
@@ -461,7 +461,6 @@
     <string name="listenbrainz_scrobbling">ListenBrainz 记录</string>
     <string name="show_nerd_stats">详细统计信息</string>
     <string name="nerd_stats">调试信息</string>
-    <string name="state_label">状态</string>
     <string name="last_end">上次结束位置</string>
     <string name="added_n_songs_to_playlist">已將%1$d首歌曲添加到%2$s</string>
     <string name="added_to_n_playlists">已添加到 %d 个播放列表</string>

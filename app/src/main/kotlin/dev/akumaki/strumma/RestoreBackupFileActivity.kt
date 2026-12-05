@@ -35,12 +35,15 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -86,9 +89,13 @@ private sealed class BackupScreenState {
     data class Error(
         val message: String,
     ) : BackupScreenState()
-
-    data object Restoring : BackupScreenState()
 }
+
+private val BackupCategorySelectionSaver =
+    Saver<Set<BackupCategory>?, ArrayList<String>>(
+        save = { selection -> selection?.mapTo(ArrayList(), BackupCategory::name) },
+        restore = { names -> names.mapNotNullTo(mutableSetOf()) { name -> BackupCategory.entries.firstOrNull { it.name == name } } },
+    )
 
 @Composable
 private fun RestoreBackupFileScreen(
@@ -97,21 +104,44 @@ private fun RestoreBackupFileScreen(
     viewModel: BackupRestoreViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     var screenState by remember { mutableStateOf<BackupScreenState>(BackupScreenState.Validating) }
-    var selectedCategories by remember { mutableStateOf(BackupCategory.entries.toSet()) }
+    var selectedCategories by rememberSaveable(stateSaver = BackupCategorySelectionSaver) {
+        mutableStateOf<Set<BackupCategory>?>(null)
+    }
     var showRestoreDialog by remember { mutableStateOf(false) }
+    var restoreStarted by rememberSaveable { mutableStateOf(false) }
 
     val backupRestoreProgress by viewModel.backupRestoreProgress.collectAsStateWithLifecycle()
+    val restoreRunning by viewModel.isRestoring.collectAsStateWithLifecycle()
+    val phase = restoreScreenPhase(restoreStarted = restoreStarted, restoreRunning = restoreRunning)
 
     LaunchedEffect(uri) {
+        if (viewModel.isRestoring.value) return@LaunchedEffect
         val result = viewModel.validateBackup(context, uri)
         if (result.isValid) {
-            selectedCategories = result.availableCategories
+            selectedCategories = restoreSelection(selectedCategories, result.availableCategories)
             screenState = BackupScreenState.Ready(availableCategories = result.availableCategories)
             showRestoreDialog = true
         } else {
-            screenState = BackupScreenState.Error(result.errorMessage ?: context.getString(R.string.restore_corrupted))
+            screenState = BackupScreenState.Error(result.errorMessage ?: resources.getString(R.string.restore_corrupted))
         }
+    }
+
+    LaunchedEffect(phase) {
+        // The view model has already shown why the restore failed.
+        if (phase == RestoreScreenPhase.Finished) onNavigateBack()
+    }
+
+    if (phase != RestoreScreenPhase.Choosing) {
+        LoadingScreen(
+            isVisible = true,
+            value = backupRestoreProgress?.percent ?: 0,
+            title = backupRestoreProgress?.title,
+            stepText = backupRestoreProgress?.step,
+            indeterminate = backupRestoreProgress?.indeterminate ?: true,
+        )
+        return
     }
 
     when (val state = screenState) {
@@ -150,30 +180,22 @@ private fun RestoreBackupFileScreen(
 
         is BackupScreenState.Ready -> {
             if (showRestoreDialog) {
+                val selection = selectedCategories ?: state.availableCategories
                 RestoreOptionsDialog(
                     title = stringResource(R.string.restore_options_title),
                     confirmLabel = stringResource(R.string.action_restore),
                     availableCategories = state.availableCategories,
-                    selected = selectedCategories,
+                    selected = selection,
                     onSelectionChanged = { selectedCategories = it },
                     onConfirm = {
-                        showRestoreDialog = false
-                        screenState = BackupScreenState.Restoring
-                        viewModel.restore(context, uri, selectedCategories)
+                        if (viewModel.restore(context, uri, selection)) {
+                            showRestoreDialog = false
+                            restoreStarted = true
+                        }
                     },
                     onDismiss = onNavigateBack,
                 )
             }
-        }
-
-        is BackupScreenState.Restoring -> {
-            LoadingScreen(
-                isVisible = true,
-                value = backupRestoreProgress?.percent ?: 0,
-                title = backupRestoreProgress?.title,
-                stepText = backupRestoreProgress?.step,
-                indeterminate = backupRestoreProgress?.indeterminate ?: true,
-            )
         }
     }
 }

@@ -510,7 +510,6 @@
     <string name="loading_format">Đang tải định dạng</string>
     <string name="buffer_health_label">Buffer Health</string>
     <string name="playback_speed_label">Tốc độ phát</string>
-    <string name="state_label">Trạng thái</string>
     <string name="media_id_label">ID phương tiện</string>
     <string name="about">Giới thiệu</string>
     <string name="new_version_available">Phiên bản mới có sẵn</string>
@@ -688,7 +687,7 @@
     <string name="discord_url_source_artist">URL Nghệ sĩ</string>
     <string name="discord_url_source_custom">URL tùy chỉnh</string>
     <string name="discord_url_source_song">URL Bài hát</string>
-    <string name="discord_waiting_for_authorization">Đang chờ ủy quyền Discord...</string>
+    <string name="discord_waiting_for_authorization">Đang chờ ủy quyền Discord…</string>
     <string name="display">Màn hình</string>
     <string name="enable_unison_lyrics">Bật lời bài hát Unison</string>
     <string name="enable_youlyplus_lyrics">Bật lời bài hát YouLyPlus</string>
@@ -845,7 +844,6 @@
     <string name="widget_listening_time_minutes">%1$d phút</string>
     <string name="widget_listening_time_hours_minutes">%1$d giờ %2$d phút</string>
     <plurals name="widget_total_plays">
-        <item quantity="one">1 lần</item>
         <item quantity="other">%d lần</item>
     </plurals>
     <string name="widget_top_song_summary">Gần đây nhất: %1$s</string>

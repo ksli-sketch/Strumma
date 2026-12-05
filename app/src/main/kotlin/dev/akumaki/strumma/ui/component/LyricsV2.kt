@@ -23,7 +23,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -87,6 +86,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -214,6 +214,7 @@ fun LyricsV2(
     val playerConnection = LocalPlayerConnection.current ?: return
     val player = playerConnection.player
     val context = LocalContext.current
+    val resources = LocalResources.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
@@ -437,7 +438,7 @@ fun LyricsV2(
             Toast
                 .makeText(
                     context,
-                    context.getString(R.string.max_selection_limit),
+                    resources.getString(R.string.max_selection_limit),
                     Toast.LENGTH_SHORT,
                 ).show()
             showMaxSelectionToast = false
@@ -454,7 +455,7 @@ fun LyricsV2(
     }
 
     // ── Render ──
-    BoxWithConstraints(
+    Box(
         contentAlignment = Alignment.TopCenter,
         modifier =
             modifier
@@ -467,7 +468,7 @@ fun LyricsV2(
                     TextPlaceholder()
                 }
             }
-            return@BoxWithConstraints
+            return@Box
         }
 
         if (lyricsState !is LyricsRenderScreenState.Success) {
@@ -482,7 +483,7 @@ fun LyricsV2(
                     textAlign = TextAlign.Center,
                 )
             }
-            return@BoxWithConstraints
+            return@Box
         }
 
         if (entriesWithWords.isEmpty()) {
@@ -497,7 +498,7 @@ fun LyricsV2(
                     textAlign = TextAlign.Center,
                 )
             }
-            return@BoxWithConstraints
+            return@Box
         }
 
         LazyColumn(

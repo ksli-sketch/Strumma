@@ -107,6 +107,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -164,6 +165,7 @@ fun UpdateScreen(
     viewModel: UpdateSettingsViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val uriHandler = LocalUriHandler.current
     val coroutineScope = rememberCoroutineScope()
     val scrollBehavior = appBarScrollBehavior()
@@ -215,7 +217,7 @@ fun UpdateScreen(
 
     LaunchedEffect(updateSettingsErrorRes) {
         val messageRes = updateSettingsErrorRes ?: return@LaunchedEffect
-        snackbarHostState.showSnackbar(context.getString(messageRes))
+        snackbarHostState.showSnackbar(resources.getString(messageRes))
         onUpdateSettingsAction(UpdateSettingsAction.DismissError)
     }
 
@@ -233,12 +235,12 @@ fun UpdateScreen(
         } catch (exception: ActivityNotFoundException) {
             reportException(exception)
             coroutineScope.launch {
-                snackbarHostState.showSnackbar(context.getString(R.string.error_unknown))
+                snackbarHostState.showSnackbar(resources.getString(R.string.error_unknown))
             }
         } catch (exception: IllegalArgumentException) {
             reportException(exception)
             coroutineScope.launch {
-                snackbarHostState.showSnackbar(context.getString(R.string.error_unknown))
+                snackbarHostState.showSnackbar(resources.getString(R.string.error_unknown))
             }
         }
     }

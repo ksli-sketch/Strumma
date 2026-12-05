@@ -445,6 +445,7 @@ class MusicService :
     private var autoStartOnBluetoothEnabled = false
     private var bluetoothReceiverRegistered = false
     private var wakeLock: PowerManager.WakeLock? = null
+    private var wakeLockRenewJob: Job? = null
     private var wakelockEnabled = false
     private var audioDeviceCallbackRegistered = false
     private var audioRouteRecoveryJob: Job? = null
@@ -1198,11 +1199,7 @@ class MusicService :
         cancelIdleStop()
         isPlaybackServiceStarted = false
         runCatching {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                stopForeground(STOP_FOREGROUND_REMOVE)
-            } else {
-                stopForeground(true)
-            }
+            stopForeground(STOP_FOREGROUND_REMOVE)
         }
         mediaNotificationProvider.clearLatestNotification()
         stopSelf()
@@ -1244,23 +1241,21 @@ class MusicService :
         ensureScopesActive()
 
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                val nm = getSystemService(NotificationManager::class.java)
-                nm?.createNotificationChannel(
-                    NotificationChannel(
-                        CHANNEL_ID,
-                        getString(R.string.music_player),
-                        NotificationManager.IMPORTANCE_LOW,
-                    ),
-                )
-                nm?.createNotificationChannel(
-                    NotificationChannel(
-                        TOGETHER_NOTIFICATION_CHANNEL_ID,
-                        getString(R.string.music_together),
-                        NotificationManager.IMPORTANCE_DEFAULT,
-                    ),
-                )
-            }
+            val nm = getSystemService(NotificationManager::class.java)
+            nm?.createNotificationChannel(
+                NotificationChannel(
+                    CHANNEL_ID,
+                    getString(R.string.music_player),
+                    NotificationManager.IMPORTANCE_LOW,
+                ),
+            )
+            nm?.createNotificationChannel(
+                NotificationChannel(
+                    TOGETHER_NOTIFICATION_CHANNEL_ID,
+                    getString(R.string.music_together),
+                    NotificationManager.IMPORTANCE_DEFAULT,
+                ),
+            )
         } catch (e: Exception) {
             reportException(e)
         }
@@ -3228,13 +3223,12 @@ class MusicService :
                 return player.isDeviceMuted || player.deviceVolume <= 0
             }
         val isStreamMuted =
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
-                runCatching {
-                    audioManager.isStreamMute(AudioManager.STREAM_MUSIC)
-                }.getOrElse { error ->
-                    reportException(error)
-                    false
-                }
+            runCatching {
+                audioManager.isStreamMute(AudioManager.STREAM_MUSIC)
+            }.getOrElse { error ->
+                reportException(error)
+                false
+            }
 
         return isStreamMuted || streamVolume <= 0
     }
@@ -7552,6 +7546,8 @@ class MusicService :
         }
 
         if (events.containsAny(Player.EVENT_IS_PLAYING_CHANGED)) {
+            // Playback can pause without a state or play-when-ready change, for example while audio focus is lost.
+            updateWakeLock()
             // Scrobble: Track play/pause state
             if (player.currentMetadata?.isPodcast != true) {
                 scrobbleManager?.onPlayerStateChanged(player.isPlaying, player.currentMetadata, duration = player.duration)
@@ -8463,12 +8459,32 @@ class MusicService :
 
     private fun updateWakeLock() {
         val wl = wakeLock ?: return
-        val shouldHold = wakelockEnabled && player.isPlaying
-        if (shouldHold && !wl.isHeld) {
-            wl.acquire()
-        } else if (!shouldHold && wl.isHeld) {
-            wl.release()
+        if (PlaybackWakeLockPolicy.shouldHold(enabled = wakelockEnabled, isPlaying = player.isPlaying)) {
+            holdWakeLock(wl)
+        } else {
+            releaseWakeLock(wl)
         }
+    }
+
+    /** Held while playing; released by [releaseWakeLock] when playback stops or the setting is turned off. */
+    private fun holdWakeLock(wl: PowerManager.WakeLock) {
+        // The lock is not reference counted, so acquiring it again only restarts its timeout.
+        wl.acquire(PlaybackWakeLockPolicy.TIMEOUT_MS)
+        if (wakeLockRenewJob?.isActive != true) {
+            wakeLockRenewJob =
+                scope.launch {
+                    while (isActive) {
+                        delay(PlaybackWakeLockPolicy.RENEW_INTERVAL_MS)
+                        updateWakeLock()
+                    }
+                }
+        }
+    }
+
+    private fun releaseWakeLock(wl: PowerManager.WakeLock) {
+        wakeLockRenewJob?.cancel()
+        wakeLockRenewJob = null
+        if (wl.isHeld) wl.release()
     }
 
     private fun createPrimaryLoadControl(): DefaultLoadControl =
@@ -8967,6 +8983,8 @@ class MusicService :
             mediaSession.release()
         } catch (_: Exception) {
         }
+        wakeLockRenewJob?.cancel()
+        wakeLockRenewJob = null
         try {
             if (wakeLock?.isHeld == true) wakeLock?.release()
         } catch (_: Exception) {

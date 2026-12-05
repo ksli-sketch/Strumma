@@ -56,6 +56,9 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
+      - name: Run unit tests
+        run: ./gradlew --console=plain :app:testGmsMobileUniversalDebugUnitTest :core:test :modules:testDebugUnitTest
+
       - name: Build and Lint Mobile Universal Debug APK
         shell: bash
         run: |

@@ -92,7 +92,6 @@
     <string name="share_as_image">이미지로 공유</string>
     <string name="max_selection_limit">최대 선택 한도</string>
     <string name="share_selected">선택 항목 공유</string>
-    <string name="customize_colors">색상 맞춤 설정</string>
     <string name="lyrics_share_layout">레이아웃</string>
     <string name="lyrics_share_layout_square">정사각형</string>
     <string name="lyrics_share_layout_portrait">세로</string>
@@ -311,7 +310,6 @@
     <string name="theme_seed_tertiary">3차 색상</string>
     <string name="theme_seed_neutral">중성 색상</string>
     <string name="theme_editor_title">%1$s 색상</string>
-    <string name="theme_editor_hex">16진수 값 (Hex)</string>
     <string name="theme_editor_hex_input">16진수 값 입력 (#RRGGBB 또는 #AARRGGBB)</string>
     <string name="theme_presets_title">프리셋</string>
     <string name="copy">복사</string>

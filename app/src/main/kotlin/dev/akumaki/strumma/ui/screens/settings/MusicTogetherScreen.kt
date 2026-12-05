@@ -133,6 +133,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -192,6 +193,7 @@ fun MusicTogetherScreen(
     viewModel: MusicTogetherViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val playerConnection = LocalPlayerConnection.current
     val scrollBehavior = appBarScrollBehavior()
     val screenState by viewModel.state.collectAsStateWithLifecycle()
@@ -208,7 +210,7 @@ fun MusicTogetherScreen(
                 is MusicTogetherEffect.CopyText -> {
                     val clipboard = context.getSystemService(ClipboardManager::class.java)
                     clipboard?.setPrimaryClip(
-                        ClipData.newPlainText(context.getString(effect.labelResId), effect.value),
+                        ClipData.newPlainText(resources.getString(effect.labelResId), effect.value),
                     )
                 }
 

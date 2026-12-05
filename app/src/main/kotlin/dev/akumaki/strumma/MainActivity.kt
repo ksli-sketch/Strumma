@@ -868,7 +868,8 @@ class MainActivity : ComponentActivity() {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                             themeColor = DefaultThemeColor
                         } else {
-                            val wallpaperColor = extractWallpaperThemeColor(this@MainActivity)
+                            val wallpaperColor =
+                                withContext(Dispatchers.IO) { extractWallpaperThemeColor(this@MainActivity) }
                             themeColor = wallpaperColor ?: customThemeColor
                             dataStore.edit { prefs ->
                                 prefs[WallpaperExtractionFailedKey] = wallpaperColor == null
@@ -1262,7 +1263,7 @@ class MainActivity : ComponentActivity() {
                         }
                     }
 
-                    var yearInMusicSavedPlayerAnchor by rememberSaveable { mutableStateOf(-1) }
+                    var yearInMusicSavedPlayerAnchor by rememberSaveable { mutableIntStateOf(-1) }
 
                     val shouldHideStatusBars =
                         (isYearInMusicScreen && isYearInMusicStory) ||
@@ -1828,7 +1829,7 @@ class MainActivity : ComponentActivity() {
                                             // Therefore: measure once here, then apply the limit to the
                                             // CURRENT route's state via LaunchedEffect so every route gets
                                             // its limit on entry (not just the first-measured one).
-                                            var headerHeightPx by remember { mutableStateOf(0) }
+                                            var headerHeightPx by remember { mutableIntStateOf(0) }
                                             val libraryChipHeightPx = with(LocalDensity.current) { LibraryHeaderContentPadding.toPx() }
                                             LaunchedEffect(currentScrollBehavior, headerHeightPx, libraryChipHeightPx) {
                                                 if (headerHeightPx > 0) {
@@ -2717,12 +2718,15 @@ class MainActivity : ComponentActivity() {
         navController: NavHostController,
     ) {
         if (intent == null) return
-        intent.getStringExtra("navigate_to")?.takeIf { it.isNotBlank() }?.let { route ->
-            navController.navigate(route) {
-                launchSingleTop = true
+        if (intent.hasExtra(NotificationRoutes.EXTRA_ROUTE)) {
+            val route = NotificationRoutes.allowedRouteOrNull(intent.getStringExtra(NotificationRoutes.EXTRA_ROUTE))
+            intent.removeExtra(NotificationRoutes.EXTRA_ROUTE)
+            if (route != null) {
+                navController.navigate(route) {
+                    launchSingleTop = true
+                }
+                return
             }
-            intent.removeExtra("navigate_to")
-            return
         }
         val dataUri = intent.data
         if (isBackupUri(dataUri)) {
@@ -3003,19 +3007,10 @@ class MainActivity : ComponentActivity() {
             .onFailure { reportException(it) }
     }
 
-    @SuppressLint("ObsoleteSdkInt")
     private fun setSystemBarAppearance(isDark: Boolean) {
         WindowCompat.getInsetsController(window, window.decorView.rootView).apply {
             isAppearanceLightStatusBars = !isDark
             isAppearanceLightNavigationBars = !isDark
-        }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-            window.statusBarColor =
-                (if (isDark) Color.Transparent else Color.Black.copy(alpha = 0.2f)).toArgb()
-        }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            window.navigationBarColor =
-                (if (isDark) Color.Transparent else Color.Black.copy(alpha = 0.2f)).toArgb()
         }
     }
 

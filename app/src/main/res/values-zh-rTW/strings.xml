@@ -701,7 +701,6 @@
     <string name="loading_format">正在載入格式</string>
     <string name="buffer_health_label">緩衝區健康狀況</string>
     <string name="playback_speed_label">播放速度</string>
-    <string name="state_label">狀態</string>
     <string name="media_id_label">媒體 ID</string>
     <string name="status_active">活躍</string>
     <string name="status_inactive">不活躍</string>

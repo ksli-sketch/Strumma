@@ -162,7 +162,6 @@
     <string name="share_as_image">Bagekake sebagai gambar</string>
     <string name="max_selection_limit">Batas pilihan maksimal</string>
     <string name="share_selected">Bagekake yang dipilih</string>
-    <string name="customize_colors">Sesuaikan warna</string>
     <string name="lyrics_share_layout">Tata Letak</string>
     <string name="lyrics_share_layout_square">Persegi</string>
     <string name="lyrics_share_layout_portrait">Potret</string>
@@ -394,7 +393,6 @@
     <string name="theme_seed_tertiary">Tersier</string>
     <string name="theme_seed_neutral">Netral</string>
     <string name="theme_editor_title">%1$s Warna</string>
-    <string name="theme_editor_hex">Hex</string>
     <string name="theme_editor_hex_input">Nilai hex (#RRGGBB atau #AARRGGBB)</string>
     <string name="theme_presets_title">Preset</string>
     <string name="copy">Salin</string>

@@ -107,6 +107,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.res.painterResource
@@ -203,6 +204,7 @@ fun YearInMusicScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val activity = LocalActivity.current
     val configuration = LocalConfiguration.current
     val text = remember(context, configuration) { RecapText(context) }
@@ -251,7 +253,7 @@ fun YearInMusicScreen(
     LaunchedEffect(state.selection.actionMessage) {
         state.selection.actionMessage?.let {
             shareChooserOpen = false
-            snackbar.showSnackbar(context.getString(it))
+            snackbar.showSnackbar(resources.getString(it))
             viewModel.dismissMessage()
         }
     }
@@ -276,7 +278,7 @@ fun YearInMusicScreen(
                             clipData = ClipData.newRawUri(null, event.uri)
                             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         }
-                        context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_summary)))
+                        context.startActivity(Intent.createChooser(intent, resources.getString(R.string.share_summary)))
                     } catch (_: ActivityNotFoundException) {
                         shareChooserOpen = false
                         viewModel.shareLaunchFailed()

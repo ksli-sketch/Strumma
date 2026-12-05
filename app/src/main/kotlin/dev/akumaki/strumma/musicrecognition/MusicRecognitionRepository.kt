@@ -7,10 +7,13 @@
 
 package dev.akumaki.strumma.musicrecognition
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
+import androidx.core.content.ContextCompat
 import androidx.datastore.preferences.core.edit
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -80,6 +83,12 @@ class MusicRecognitionRepository
 
         suspend fun captureAudio(onCaptureProgress: (AudioCaptureProgress) -> Unit = {}): ShortArray =
             withContext(Dispatchers.IO) {
+                // Reported to the caller as a recording failure, as an uninitialised AudioRecord would be.
+                if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) !=
+                    PackageManager.PERMISSION_GRANTED
+                ) {
+                    throw SecurityException("The microphone permission is not granted")
+                }
                 val channel = AudioFormat.CHANNEL_IN_MONO
                 val encoding = AudioFormat.ENCODING_PCM_16BIT
                 val minimumBufferSize =

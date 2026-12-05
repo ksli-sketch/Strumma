@@ -12,7 +12,6 @@ package dev.akumaki.strumma.ui.screens.settings
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.provider.Settings
 import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
@@ -107,6 +106,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
@@ -180,7 +180,7 @@ fun AppUpdateScreen(
     }
     val installPermission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         viewModel.installPermissionResult(
-            Build.VERSION.SDK_INT < Build.VERSION_CODES.O || context.packageManager.canRequestPackageInstalls(),
+            context.packageManager.canRequestPackageInstalls(),
         )
     }
     LaunchedEffect(viewModel, lifecycleOwner, navController, context, uriHandler) {
@@ -203,7 +203,7 @@ fun AppUpdateScreen(
                                     viewModel.externalActionFinished()
                                 }
                                 is AppUpdateEvent.InstallApk -> {
-                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !context.packageManager.canRequestPackageInstalls()) {
+                                    if (!context.packageManager.canRequestPackageInstalls()) {
                                         installPermission.launch(
                                             Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}")),
                                         )
@@ -813,7 +813,7 @@ private fun UpdateVersionDetails(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val releaseDate = remember(release?.publishedAt, context.resources.configuration.locales.toLanguageTags()) {
+    val releaseDate = remember(release?.publishedAt, LocalConfiguration.current.locales.toLanguageTags()) {
         release?.publishedAt?.takeIf { it.isNotBlank() }?.let {
             try {
                 android.text.format.DateFormat.getMediumDateFormat(context).format(Date.from(Instant.parse(it)))

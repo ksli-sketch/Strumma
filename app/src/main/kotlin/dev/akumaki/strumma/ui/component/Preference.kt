@@ -80,6 +80,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
@@ -105,7 +106,6 @@ import dev.akumaki.strumma.R
 import dev.akumaki.strumma.constants.HISTORY_DURATION_DEFAULT
 import dev.akumaki.strumma.constants.HISTORY_DURATION_RANGE
 import dev.akumaki.strumma.ui.player.EditorialMorphShape
-import java.util.Locale
 import kotlin.math.roundToInt
 
 val LocalPreferenceInGroup = compositionLocalOf { false }
@@ -1204,7 +1204,7 @@ private fun crossfadeDurationText(halfSeconds: Int): String {
         if (halfSeconds % 2 == 0) {
             (halfSeconds / 2).toString()
         } else {
-            String.format(Locale.getDefault(), "%.1f", halfSeconds / 2f)
+            String.format(LocalConfiguration.current.locales[0], "%.1f", halfSeconds / 2f)
         }
     return stringResource(R.string.audio_crossfade_seconds, displayValue)
 }

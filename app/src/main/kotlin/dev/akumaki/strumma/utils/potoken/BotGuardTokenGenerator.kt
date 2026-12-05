@@ -7,6 +7,7 @@
 
 package dev.akumaki.strumma.utils.potoken
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.SystemClock
 import android.webkit.ConsoleMessage
@@ -100,6 +101,9 @@ object BotGuardTokenGenerator {
     private var permanentlyBroken = false
 
     private val mutex = Mutex()
+
+    // The engine's WebView is created from the application context (see appContext), so it holds no activity.
+    @SuppressLint("StaticFieldLeak")
     private var engine: BotGuardEngine? = null
     private var engineSessionId: String? = null
     private var engineNetwork: YoutubeiNetworkConfiguration? = null
@@ -700,6 +704,10 @@ object BotGuardTokenGenerator {
         }
 
         companion object {
+            // JavaScript is what this engine is for: it runs the bundled po_token.html page and the BotGuard
+            // interpreter fetched from Google over HTTPS. The WebView's own network loads are blocked and it is
+            // never shown, so it opens no other page.
+            @SuppressLint("SetJavaScriptEnabled")
             suspend fun create(context: Context): BotGuardEngine {
                 return withContext(Dispatchers.Main) {
                     suspendCancellableCoroutine { cont ->

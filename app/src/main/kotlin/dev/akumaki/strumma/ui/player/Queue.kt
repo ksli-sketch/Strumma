@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalView
@@ -81,7 +82,7 @@ fun Queue(
     viewModel: QueueViewModel,
     pureBlack: Boolean,
 ) {
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val menuState = LocalMenuState.current
     val bottomSheetPageState = LocalBottomSheetPageState.current
     val playerConnection = LocalPlayerConnection.current ?: return
@@ -121,17 +122,17 @@ fun Queue(
             viewModel.events.collectLatest { event ->
                 when (event) {
                     is QueueEvent.Message -> snackbar.showSnackbar(
-                        context.getString(event.resource, *event.arguments.toTypedArray()),
+                        resources.getString(event.resource, *event.arguments.toTypedArray()),
                     )
                     is QueueEvent.Removed -> {
                         var undo = false
                         try {
                             if (latestQueueVisible) {
-                                val message = if (event.count == 1) context.getString(R.string.removed_song_from_queue, event.title.orEmpty())
-                                    else context.getString(R.string.removed_n_songs_from_queue, event.count)
+                                val message = if (event.count == 1) resources.getString(R.string.removed_song_from_queue, event.title.orEmpty())
+                                    else resources.getString(R.string.removed_n_songs_from_queue, event.count)
                                 undo = snackbar.showSnackbar(
                                     message = message,
-                                    actionLabel = context.getString(R.string.undo),
+                                    actionLabel = resources.getString(R.string.undo),
                                     duration = SnackbarDuration.Long,
                                 ) == SnackbarResult.ActionPerformed
                             }

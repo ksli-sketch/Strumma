@@ -65,6 +65,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
@@ -121,6 +122,7 @@ fun HistoryScreen(
     viewModel: HistoryViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val focusManager = LocalFocusManager.current
     val menuState = LocalMenuState.current
     val haptic = LocalHapticFeedback.current
@@ -233,10 +235,10 @@ fun HistoryScreen(
         remember(context) {
             { dateAgo ->
                 when (dateAgo) {
-                    DateAgo.Today -> context.getString(R.string.today)
-                    DateAgo.Yesterday -> context.getString(R.string.yesterday)
-                    DateAgo.ThisWeek -> context.getString(R.string.this_week)
-                    DateAgo.LastWeek -> context.getString(R.string.last_week)
+                    DateAgo.Today -> resources.getString(R.string.today)
+                    DateAgo.Yesterday -> resources.getString(R.string.yesterday)
+                    DateAgo.ThisWeek -> resources.getString(R.string.this_week)
+                    DateAgo.LastWeek -> resources.getString(R.string.last_week)
                     is DateAgo.Other -> dateAgo.date.format(DateTimeFormatter.ofPattern("yyyy/MM"))
                 }
             }
@@ -316,7 +318,7 @@ fun HistoryScreen(
         if (items.isNotEmpty()) {
             playerConnection.playQueue(
                 ListQueue(
-                    title = context.getString(R.string.history),
+                    title = resources.getString(R.string.history),
                     items = items.shuffled(),
                 ),
             )
@@ -707,7 +709,7 @@ fun HistoryScreen(
                     if (selectedSongs.isNotEmpty()) {
                         playerConnection.playQueue(
                             ListQueue(
-                                title = context.getString(R.string.history),
+                                title = resources.getString(R.string.history),
                                 items = selectedSongs.map { it.song.toMediaItem() },
                             ),
                         )

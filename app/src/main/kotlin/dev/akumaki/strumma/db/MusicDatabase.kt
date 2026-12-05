@@ -10,7 +10,6 @@ package dev.akumaki.strumma.db
 import android.annotation.SuppressLint
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
-import android.util.Log
 import androidx.core.content.contentValuesOf
 import androidx.room.AutoMigration
 import androidx.room.Database
@@ -64,6 +63,7 @@ import java.time.ZoneOffset
 import java.util.Date
 import java.util.concurrent.Executor
 import kotlin.coroutines.resume
+import timber.log.Timber
 
 private const val TAG = "MusicDatabase"
 private const val CURRENT_VERSION = 41
@@ -221,17 +221,17 @@ abstract class InternalDatabase : RoomDatabase() {
                 db.openHelper.writableDatabase
             } catch (t: Throwable) {
                 if (!shouldResetDb(t)) throw t
-                Log.e(TAG, "Database open failed, attempting schema repair", t)
+                Timber.tag(TAG).e(t, "Database open failed, attempting schema repair")
                 runCatching { db.close() }
 
                 val repaired =
                     runCatching { SchemaTools.repairDatabaseFile(context = context, name = DB_NAME) }
-                        .onFailure { Log.e(TAG, "Schema repair failed, recreating database", it) }
+                        .onFailure { Timber.tag(TAG).e(it, "Schema repair failed, recreating database") }
                         .isSuccess
 
                 db = build()
                 runCatching { db.openHelper.writableDatabase }.getOrElse { openError ->
-                    Log.e(TAG, "Database still failed to open after schema repair=$repaired, recreating database", openError)
+                    Timber.tag(TAG).e(openError, "Database still failed to open after schema repair=$repaired, recreating database")
                     runCatching { db.close() }
                     runCatching { context.deleteDatabase(DB_NAME) }
                     db = build()
@@ -259,7 +259,7 @@ private class DatabaseCallback : RoomDatabase.Callback() {
                 cleanupDuplicatePlaylistsOnOpen(db)
                 ensurePlaylistBrowseIdIndex(db)
             } catch (e: Exception) {
-                Log.e(TAG, "Failed to set PRAGMA settings", e)
+                Timber.tag(TAG).e(e, "Failed to set PRAGMA settings")
             }
         }
     }
@@ -312,7 +312,7 @@ private class DatabaseCallback : RoomDatabase.Callback() {
             """,
             )
         } catch (e: Exception) {
-            Log.w(TAG, "Duplicate playlist cleanup skipped", e)
+            Timber.tag(TAG).w(e, "Duplicate playlist cleanup skipped")
         }
     }
 
@@ -320,7 +320,7 @@ private class DatabaseCallback : RoomDatabase.Callback() {
         try {
             db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_playlist_browseId ON playlist (browseId) WHERE browseId IS NOT NULL")
         } catch (e: Exception) {
-            Log.w(TAG, "Failed to create browseId index", e)
+            Timber.tag(TAG).w(e, "Failed to create browseId index")
         }
     }
 }
@@ -341,15 +341,15 @@ private class UniversalMigration(
     override fun migrate(db: SupportSQLiteDatabase) {
         val from = startVersion
         val to = endVersion
-        Log.i(TAG, "Running universal migration from $from to $to")
+        Timber.tag(TAG).i("Running universal migration from $from to $to")
 
         val expectedDb = Room.inMemoryDatabaseBuilder(context, InternalDatabase::class.java).build()
         try {
             val expected = expectedDb.openHelper.writableDatabase
             SchemaTools.reconcileDatabase(db = db, expectedDb = expected)
-            Log.i(TAG, "Migration completed successfully")
+            Timber.tag(TAG).i("Migration completed successfully")
         } catch (e: Exception) {
-            Log.e(TAG, "Migration failed", e)
+            Timber.tag(TAG).e(e, "Migration failed")
             throw e
         } finally {
             expectedDb.close()

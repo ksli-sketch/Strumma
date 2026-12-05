@@ -107,7 +107,6 @@ class YearInMusicViewModel @Inject constructor(
 
     override fun onCleared() {
         actions.releaseMute()
-        super.onCleared()
     }
 
     fun initialize(year: Int?) {

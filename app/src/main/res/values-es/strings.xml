@@ -89,7 +89,7 @@
     <string name="remove_from_history">Quitar del historial</string>
     <string name="remove_from_playlist">Quitar de la lista de reproducción</string>
     <string name="remove_from_queue">Quitar de cola</string>
-    <string name="search_online">Buscar en linea</string>
+    <string name="search_online">Buscar en línea</string>
     <string name="tempo_and_pitch">Velocidad y tono</string>
     <string name="tempo">Velocidad</string>
     <string name="pitch">Tono</string>
@@ -468,7 +468,6 @@
     <string name="loading_format">Cargando formato</string>
     <string name="buffer_health_label">Salud del búfer</string>
     <string name="playback_speed_label">Velocidad de reproducción</string>
-    <string name="state_label">Estado</string>
     <string name="media_id_label">Identificador de Medios</string>
     <string name="status_active">ACTIVO</string>
     <string name="status_inactive">INACTIVO</string>
@@ -524,7 +523,7 @@
     <string name="together_allow_guests_control">Los invitados pueden controlar la reproducción</string>
     <string name="together_require_approval">Requiere aprobación</string>
     <string name="together_lan">LAN</string>
-    <string name="together_online">En linea</string>
+    <string name="together_online">En línea</string>
     <string name="together_join_link">Enlace</string>
     <string name="together_join_code">Código</string>
     <string name="together_join_link_hint">Pega un enlace para unirte o un código</string>
@@ -535,8 +534,8 @@
     <string name="session_code">Código de sesión</string>
     <string name="add_current_song">Añadir canción actual</string>
     <string name="dismiss">Descartar</string>
-    <string name="invalid_link">Enlace invalido</string>
-    <string name="invalid_code">Código invalido</string>
+    <string name="invalid_link">Enlace inválido</string>
+    <string name="invalid_code">Código inválido</string>
     <string name="not_allowed">No permitido</string>
     <string name="network_unavailable">Red no disponible</string>
     <string name="together_online_not_configured">Las sesiones en línea no están configuradas</string>
@@ -721,7 +720,7 @@
     <string name="account_integrations_summary">Discord, Last.fm, Libre.fm, ListenBrainz</string>
     <string name="discord_login_description">Conecta tu cuenta de Discord mediante OAuth para que Strumma pueda publicar información de presencia enriquecida.</string>
     <string name="discord_open_authorization">Conéctate a Discord</string>
-    <string name="discord_waiting_for_authorization">Esperando la autorización de Discord...</string>
+    <string name="discord_waiting_for_authorization">Esperando la autorización de Discord…</string>
     <string name="discord_authorization_success">Cuenta de Discord conectada</string>
     <string name="discord_authorization_failed">Falló la autenticación en Discord</string>
     <string name="discord_account_ready">Strumma está listo para publicar tu Rich Presence (estado) de tu sesión de escucha.</string>

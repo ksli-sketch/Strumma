@@ -7,8 +7,11 @@
 
 package dev.akumaki.strumma.ui.theme
 
+import android.Manifest
+import android.annotation.SuppressLint
 import android.app.WallpaperManager
 import android.content.Context
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import android.os.Build
@@ -37,6 +40,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.palette.graphics.Palette
 import com.materialkolor.PaletteStyle
 import com.materialkolor.dynamicColorScheme
@@ -468,9 +472,28 @@ fun Bitmap.extractGradientColors(): List<Color> {
         .sortedByDescending { it.luminance() }
 }
 
+/**
+ * The theme colour taken from the system wallpaper, used on Android 8 to 11 (Android 12 and higher use dynamic
+ * colour). It reads the wallpaper, so call it off the main thread. Returns null when no colour can be read.
+ */
 fun extractWallpaperThemeColor(context: Context): Color? {
-    return try {
-        val wallpaperManager = WallpaperManager.getInstance(context)
+    val wallpaperManager = WallpaperManager.getInstance(context)
+    val canReadWallpaperImage =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1 ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) ==
+            PackageManager.PERMISSION_GRANTED
+    return when (wallpaperColorSource(Build.VERSION.SDK_INT, canReadWallpaperImage)) {
+        WallpaperColorSource.Image -> wallpaperImageThemeColor(wallpaperManager) ?: platformWallpaperThemeColor(wallpaperManager)
+        WallpaperColorSource.PlatformColors -> platformWallpaperThemeColor(wallpaperManager)
+    }
+}
+
+// Called only when wallpaperColorSource() chose the image: before Android 8.1, where reading it needs no permission,
+// or on Android 8.1 to 12L with READ_EXTERNAL_STORAGE granted. Lint names only the permissions Android 13 and later
+// require, where this is not called.
+@SuppressLint("MissingPermission")
+private fun wallpaperImageThemeColor(wallpaperManager: WallpaperManager): Color? =
+    try {
         val drawable = wallpaperManager.drawable ?: return null
         val bitmap =
             if (drawable is BitmapDrawable) {
@@ -488,7 +511,21 @@ fun extractWallpaperThemeColor(context: Context): Color? {
                 bmp
             }
         bitmap.extractThemeColor()
-    } catch (e: Exception) {
+    } catch (_: SecurityException) {
+        null
+    } catch (_: Exception) {
+        null
+    }
+
+private fun platformWallpaperThemeColor(wallpaperManager: WallpaperManager): Color? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1) return null
+    return try {
+        wallpaperManager
+            .getWallpaperColors(WallpaperManager.FLAG_SYSTEM)
+            ?.primaryColor
+            ?.toArgb()
+            ?.let { argb -> Color(argb) }
+    } catch (_: Exception) {
         null
     }
 }

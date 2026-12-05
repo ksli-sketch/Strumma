@@ -11,8 +11,12 @@
     <string name="account">الحساب</string>
     <string name="quick_picks">اختيارات سريعة</string>
     <plurals name="n_selected">
-        <item quantity="one">ولا عنصر متحدد</item>
-        <item quantity="other">عنصر واحد متحدد</item>
+        <item quantity="zero">ولا عنصر متحدد</item>
+        <item quantity="one">عنصر واحد متحدد</item>
+        <item quantity="two">عنصرين متحددين</item>
+        <item quantity="few">%d عناصر متحددة</item>
+        <item quantity="many">%d عنصر متحدد</item>
+        <item quantity="other">%d عنصر متحدد</item>
     </plurals>
     <string name="speed_dial">تشغيل سريع</string>
     <string name="forgotten_favorites">المفضلات اللي نسيتها</string>
@@ -87,16 +91,28 @@
     <string name="duplicates_description_single">الأغنية دي موجودة أصلاً في البلاي ليست بتاعتك</string>
     <string name="duplicates_description_multiple">في %d أغاني موجودة أصلاً في البلاي ليست بتاعتك</string>
     <plurals name="n_song">
-        <item quantity="one">ولا أغنية</item>
-        <item quantity="other">أغنية واحدة</item>
+        <item quantity="zero">ولا أغنية</item>
+        <item quantity="one">أغنية واحدة</item>
+        <item quantity="two">أغنيتين</item>
+        <item quantity="few">%d أغاني</item>
+        <item quantity="many">%d أغنية</item>
+        <item quantity="other">%d أغنية</item>
     </plurals>
     <plurals name="n_artist">
-        <item quantity="one">ولا فنان</item>
-        <item quantity="other">فنان واحد</item>
+        <item quantity="zero">ولا فنان</item>
+        <item quantity="one">فنان واحد</item>
+        <item quantity="two">فنانين اتنين</item>
+        <item quantity="few">%d فنانين</item>
+        <item quantity="many">%d فنان</item>
+        <item quantity="other">%d فنان</item>
     </plurals>
     <plurals name="n_album">
-        <item quantity="one">ولا ألبوم</item>
-        <item quantity="other">ألبوم واحد</item>
+        <item quantity="zero">ولا ألبوم</item>
+        <item quantity="one">ألبوم واحد</item>
+        <item quantity="two">ألبومين</item>
+        <item quantity="few">%d ألبومات</item>
+        <item quantity="many">%d ألبوم</item>
+        <item quantity="other">%d ألبوم</item>
     </plurals>
     <string name="loading_format">التنسيق بيحمل</string>
     <string name="cancel_button">إلغاء</string>
@@ -200,8 +216,12 @@
     <string name="widget_listening_time_minutes">%1$d دقيقة</string>
     <string name="widget_listening_time_hours_minutes">%1$d س %2$d د</string>
     <plurals name="widget_total_plays">
-        <item quantity="one">ولا مرة اتشغلت</item>
-        <item quantity="other">اتشغلت مرة واحدة</item>
+        <item quantity="zero">ولا مرة اتشغلت</item>
+        <item quantity="one">اتشغلت مرة واحدة</item>
+        <item quantity="two">اتشغلت مرتين</item>
+        <item quantity="few">اتشغلت %d مرات</item>
+        <item quantity="many">اتشغلت %d مرة</item>
+        <item quantity="other">اتشغلت %d مرة</item>
     </plurals>
     <string name="widget_top_song_summary">أكتر حاجة سمعتها من قريب: %1$s</string>
     <string name="widget_no_recent_songs">مفيش أغانٍ سمعتها قريب لسه</string>
@@ -279,20 +299,36 @@
     <string name="unsupported_language">لغة مش مدعومة: %1$s</string>
     <string name="source">المصدر</string>
     <plurals name="n_playlist">
-        <item quantity="one">ولا بلاي ليست</item>
-        <item quantity="other">بلاي ليست واحدة</item>
+        <item quantity="zero">ولا بلاي ليست</item>
+        <item quantity="one">بلاي ليست واحدة</item>
+        <item quantity="two">بلاي ليستين</item>
+        <item quantity="few">%d بلاي ليستات</item>
+        <item quantity="many">%d بلاي ليست</item>
+        <item quantity="other">%d بلاي ليست</item>
     </plurals>
     <plurals name="n_week">
-        <item quantity="one">ولا أسبوع</item>
-        <item quantity="other">أسبوع واحد</item>
+        <item quantity="zero">ولا أسبوع</item>
+        <item quantity="one">أسبوع واحد</item>
+        <item quantity="two">أسبوعين</item>
+        <item quantity="few">%d أسابيع</item>
+        <item quantity="many">%d أسبوع</item>
+        <item quantity="other">%d أسبوع</item>
     </plurals>
     <plurals name="n_month">
-        <item quantity="one">ولا شهر</item>
-        <item quantity="other">شهر واحد</item>
+        <item quantity="zero">ولا شهر</item>
+        <item quantity="one">شهر واحد</item>
+        <item quantity="two">شهرين</item>
+        <item quantity="few">%d شهور</item>
+        <item quantity="many">%d شهر</item>
+        <item quantity="other">%d شهر</item>
     </plurals>
     <plurals name="n_year">
-        <item quantity="one">ولا سنة</item>
-        <item quantity="other">سنة واحدة</item>
+        <item quantity="zero">ولا سنة</item>
+        <item quantity="one">سنة واحدة</item>
+        <item quantity="two">سنتين</item>
+        <item quantity="few">%d سنين</item>
+        <item quantity="many">%d سنة</item>
+        <item quantity="other">%d سنة</item>
     </plurals>
     <string name="added_to_playlist">اتضافت لـ %s</string>
     <string name="added_n_songs_to_playlist">اتضاف %1$d أغنية لـ %2$s</string>
@@ -304,8 +340,12 @@
     <string name="lyrics_word_sync">مزامنة الكلمات</string>
     <string name="sleep_timer">تايمر النوم</string>
     <plurals name="minute">
-        <item quantity="one">ولا دقيقة</item>
-        <item quantity="other">دقيقة واحدة</item>
+        <item quantity="zero">ولا دقيقة</item>
+        <item quantity="one">دقيقة واحدة</item>
+        <item quantity="two">دقيقتين</item>
+        <item quantity="few">%d دقايق</item>
+        <item quantity="many">%d دقيقة</item>
+        <item quantity="other">%d دقيقة</item>
     </plurals>
     <string name="error_no_internet">مفيش اتصال بالإنترنت</string>
     <string name="error_unknown">حصل خطأ مش معروف</string>
@@ -334,8 +374,12 @@
     <string name="app_icon_identifier">معرف %1$s</string>
     <string name="app_icon_community_notice">أيقونات المجتمع بيعملها المستخدمين وممكن تتغير مع الوقت.</string>
     <plurals name="app_icon_count">
-        <item quantity="one">ولا أيقونة</item>
-        <item quantity="other">أيقونة واحدة</item>
+        <item quantity="zero">ولا أيقونة</item>
+        <item quantity="one">أيقونة واحدة</item>
+        <item quantity="two">أيقونتين</item>
+        <item quantity="few">%d أيقونات</item>
+        <item quantity="many">%d أيقونة</item>
+        <item quantity="other">%d أيقونة</item>
     </plurals>
     <string name="app_icon_empty">مفيش أي أيقونات متاحة للتطبيق</string>
     <string name="app_icon_load_failed">معرفناش نحمل أيقونات التطبيق</string>
@@ -740,7 +784,6 @@
     <string name="unknown_content_length">طول محتوى مش معروف</string>
     <string name="buffer_health_label">حالة التخزين المؤقت</string>
     <string name="playback_speed_label">سرعة التشغيل</string>
-    <string name="state_label">الحالة</string>
     <string name="media_id_label">معرف الوسائط</string>
     <string name="status_active">نشط</string>
     <string name="status_inactive">مش نشط</string>

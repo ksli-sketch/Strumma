@@ -29,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -108,6 +109,7 @@ public fun PlaylistMenu(
     onRemoveCover: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val database = LocalDatabase.current
     val downloadUtil = LocalDownloadUtil.current
     val playerConnection = LocalPlayerConnection.current ?: return
@@ -188,7 +190,7 @@ public fun PlaylistMenu(
                         Toast
                             .makeText(
                                 context,
-                                context.getString(
+                                resources.getString(
                                     if (context.isUserLoggedIn()) {
                                         R.string.sync_disabled
                                     } else {
@@ -238,7 +240,7 @@ public fun PlaylistMenu(
                     Toast
                         .makeText(
                             context,
-                            context.getString(R.string.playlist_synced),
+                            resources.getString(R.string.playlist_synced),
                             Toast.LENGTH_SHORT,
                         ).show()
                     onDismiss()
@@ -252,7 +254,7 @@ public fun PlaylistMenu(
                     Toast
                         .makeText(
                             context,
-                            context.getString(R.string.playlist_sync_failed, e.syncErrorDetail(context)),
+                            resources.getString(R.string.playlist_sync_failed, e.syncErrorDetail(context)),
                             Toast.LENGTH_SHORT,
                         ).show()
                 }

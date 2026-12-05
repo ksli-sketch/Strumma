@@ -114,6 +114,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -1136,6 +1137,7 @@ private fun ThemeSeedPalette.toThemePalette(): ThemePalette =
 @Composable
 fun PalettePickerScreen(navController: NavController) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     val animationsDisabled = LocalAnimationsDisabled.current
@@ -1199,7 +1201,7 @@ fun PalettePickerScreen(navController: NavController) {
                     val name = ThemeSeedPaletteCodec.extractNameFromJsonOrNull(text)
                     setDynamicThemeEnabled(false)
                     onCustomThemeColorChange(ThemeSeedPaletteCodec.encodeForPreference(imported, name))
-                    Toast.makeText(context, context.getString(R.string.theme_import_success), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, resources.getString(R.string.theme_import_success), Toast.LENGTH_SHORT).show()
                     navController.navigate("settings/appearance/theme_creator")
                 } else {
                     snackbarHostState.announce(scope, importFailedMessage)
@@ -1730,6 +1732,7 @@ private fun PaletteToolbar(
 @Composable
 fun ThemeCreatorScreen(navController: NavController) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboard.current
     val snackbarHostState = remember { SnackbarHostState() }
@@ -1843,7 +1846,7 @@ fun ThemeCreatorScreen(navController: NavController) {
         hex: String,
     ) {
         scope.launch {
-            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(context.getString(role.labelRes), hex)))
+            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(resources.getString(role.labelRes), hex)))
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                 snackbarHostState.announce(scope, copiedMessage)
             }

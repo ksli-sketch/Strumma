@@ -122,6 +122,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -173,13 +174,14 @@ fun DownloadLibraryScreen(
     val state by viewModel.screenState.collectAsStateWithLifecycle()
     val playerConnection = LocalPlayerConnection.current
     val context = LocalContext.current
+    val resources = LocalResources.current
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(viewModel, playerConnection) {
         viewModel.events.collect { event ->
             when (event) {
                 is DownloadLibraryEvent.Message -> {
-                    launch { snackbarHostState.showSnackbar(context.getString(event.messageRes)) }
+                    launch { snackbarHostState.showSnackbar(resources.getString(event.messageRes)) }
                 }
 
                 is DownloadLibraryEvent.Navigate -> {
@@ -199,14 +201,14 @@ fun DownloadLibraryScreen(
                 is DownloadLibraryEvent.PlayNext -> {
                     playerConnection?.let { connection ->
                         connection.playNext(event.items.map { metadata -> metadata.toMediaItem() })
-                        launch { snackbarHostState.showSnackbar(context.getString(R.string.download_playing_next)) }
+                        launch { snackbarHostState.showSnackbar(resources.getString(R.string.download_playing_next)) }
                     }
                 }
 
                 is DownloadLibraryEvent.AddToQueue -> {
                     playerConnection?.let { connection ->
                         connection.addToQueue(event.items.map { metadata -> metadata.toMediaItem() })
-                        launch { snackbarHostState.showSnackbar(context.getString(R.string.download_added_to_queue)) }
+                        launch { snackbarHostState.showSnackbar(resources.getString(R.string.download_added_to_queue)) }
                     }
                 }
             }

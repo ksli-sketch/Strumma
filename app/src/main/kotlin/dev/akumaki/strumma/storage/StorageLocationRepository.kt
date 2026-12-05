@@ -7,6 +7,7 @@
 
 package dev.akumaki.strumma.storage
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Immutable
@@ -35,6 +36,7 @@ import kotlinx.coroutines.withContext
 import dev.akumaki.strumma.constants.GitHubContributorsEtagKey
 import dev.akumaki.strumma.constants.GitHubContributorsJsonKey
 import dev.akumaki.strumma.constants.GitHubContributorsLastCheckedAtKey
+import dev.akumaki.strumma.constants.GitHubContributorsRepositoryKey
 import dev.akumaki.strumma.constants.GitHubTranslationContributorsJsonKey
 import dev.akumaki.strumma.constants.GitHubTranslationContributorsLastCheckedAtKey
 import dev.akumaki.strumma.constants.StorageFolderDisplayNameKey
@@ -331,7 +333,9 @@ class StorageLocationRepository
                 StorageFolderUpdateResult.Success
             }
 
-        private fun Preferences.selectionFor(options: StorageLocationOptions): StorageFolderSelection {
+        // availableBytes is only shown to the user; no write is sized against it.
+    @SuppressLint("UsableSpace")
+    private fun Preferences.selectionFor(options: StorageLocationOptions): StorageFolderSelection {
             val configuredId = this[StorageFolderIdKey]?.takeIf(String::isNotBlank)
             val selectedOption =
                 options.firstOrNull { option -> option.id == configuredId }
@@ -498,6 +502,7 @@ class StorageLocationRepository
                     preferences.remove(GitHubContributorsEtagKey)
                     preferences.remove(GitHubContributorsJsonKey)
                     preferences.remove(GitHubContributorsLastCheckedAtKey)
+                    preferences.remove(GitHubContributorsRepositoryKey)
                     preferences.remove(GitHubTranslationContributorsJsonKey)
                     preferences.remove(GitHubTranslationContributorsLastCheckedAtKey)
                 }
@@ -964,6 +969,8 @@ private fun StorageFolderKind.toCacheKind(): StorageCacheKind =
         StorageFolderKind.CANVAS_CACHE -> StorageCacheKind.CANVAS
     }
 
+// availableBytes is only shown to the user; no write is sized against it.
+@SuppressLint("UsableSpace")
 private fun File.toStorageLocationOption(
     id: String,
     kind: StorageLocationKind,

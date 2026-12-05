@@ -29,7 +29,6 @@
     <string name="share_as_image">以图片形式分享</string>
     <string name="max_selection_limit">最大选择限制</string>
     <string name="share_selected">分享已选中</string>
-    <string name="customize_colors">自定义颜色</string>
     <string name="more_options">更多选项</string>
     <string name="remove_from_cache">从缓存中删除</string>
     <string name="select">全部选择</string>
@@ -148,7 +147,6 @@
     <string name="theme_seed_secondary">主题基准辅色</string>
     <string name="theme_seed_tertiary">主题三级色</string>
     <string name="theme_seed_neutral">中性</string>
-    <string name="theme_editor_hex">Hex</string>
     <string name="theme_editor_hex_input">Hex值（#RRGGBB 或 #AARRGGBB）</string>
     <string name="theme_presets_title">预设</string>
     <string name="backup_in_progress">备份正在进行中</string>
@@ -362,7 +360,7 @@
     <string name="aod_control_filled">填充</string>
     <string name="aod_control_tonal">色调</string>
     <string name="aod_control_minimal">极简</string>
-    <string name="playlist_sync_progress_step">%1$d\\%2$d 首歌曲</string>
+    <string name="playlist_sync_progress_step">%1$d/%2$d 首歌曲</string>
     <string name="lyrics_share_background_dim_value">%1$d%%</string>
     <string name="lyrics_share_resolution_value">%1$d x %2$d</string>
     <string name="playlist_sync_failed">歌单同步失败：%1$s</string>

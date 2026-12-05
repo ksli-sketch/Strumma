@@ -6,8 +6,8 @@
     <string name="albums">البومات</string>
     <string name="playlists">مجموعہ گیت</string>
     <plurals name="n_selected">
-        <item quantity="one">مُقَرَّر شُدَہ</item>
-        <item quantity="other">d% مُقَرَّر شُدَہ</item>
+        <item quantity="one">%d مُقَرَّر شُدَہ</item>
+        <item quantity="other">%d مُقَرَّر شُدَہ</item>
     </plurals>
     <string name="history">سرگزشت</string>
     <string name="stats">اَعْداد و شُمار</string>
@@ -598,7 +598,7 @@
     <string name="account_integrations_summary">ڈسکورڈ، Last.fm، Libre.fm،ListenBrainz</string>
     <string name="discord_login_description">‫اپنے Discord اکاؤنٹ کو OAuth کے ذریعے سے وصل میں لائیں تاکہ Strumma رچ پریزنس (Rich Presence) کو شائع کر سکے۔</string>
     <string name="discord_open_authorization">ڈسکورڈ سے اجازت لیں</string>
-    <string name="discord_waiting_for_authorization">ڈسکورڈ کی اجازت ملنے کا انتظار کر رہا ہے...</string>
+    <string name="discord_waiting_for_authorization">ڈسکورڈ کی اجازت ملنے کا انتظار کر رہا ہے…</string>
     <string name="discord_authorization_success">ڈسکورڈ اکاؤنٹ وصل ہوا</string>
     <string name="discord_authorization_failed">ڈسکورڈ سے اجازت ملنا ناکام</string>
     <string name="discord_account_ready">‫Strumma آپکی سننے کی محفل کو رچ پریزنس کے ذریعے شائع کرنے کے لئے تیار ہے۔</string>
@@ -739,7 +739,6 @@
     <string name="loading_format">ترتیب بندی لادی جا رہی ہے</string>
     <string name="buffer_health_label">بفر کی طبیعت</string>
     <string name="playback_speed_label">نشر کی رفتار</string>
-    <string name="state_label">اسلوب</string>
     <string name="media_id_label">ذرائع ابلاغ کی شناخت</string>
     <string name="status_active">منسلک</string>
     <string name="status_inactive">غیر منسلک</string>

@@ -292,8 +292,6 @@ object PaxsenixLyrics {
                         }
                     }.joinToString(", ")
                     .takeIf(String::isNotEmpty)
-
-            else -> null
         }
     }
 

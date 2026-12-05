@@ -125,6 +125,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -195,6 +196,7 @@ fun LocalSongScreen(
     viewModel: LocalSongsViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val haptic = LocalHapticFeedback.current
     val menuState = LocalMenuState.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -434,7 +436,7 @@ fun LocalSongScreen(
                         onPlayNext = { songs ->
                             playerConnection.playNext(songs.map { it.toMediaItem() })
                             val message =
-                                context.resources.getQuantityString(R.plurals.local_library_queued_next, songs.size, songs.size)
+                                resources.getQuantityString(R.plurals.local_library_queued_next, songs.size, songs.size)
                             scope.launch {
                                 snackbarHostState.currentSnackbarData?.dismiss()
                                 snackbarHostState.showSnackbar(message)
@@ -443,7 +445,7 @@ fun LocalSongScreen(
                         onAddToQueue = { songs ->
                             playerConnection.addToQueue(songs.map { it.toMediaItem() })
                             val message =
-                                context.resources.getQuantityString(R.plurals.local_library_added_to_queue, songs.size, songs.size)
+                                resources.getQuantityString(R.plurals.local_library_added_to_queue, songs.size, songs.size)
                             scope.launch {
                                 snackbarHostState.currentSnackbarData?.dismiss()
                                 snackbarHostState.showSnackbar(message)

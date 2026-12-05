@@ -502,7 +502,6 @@
     <string name="loading_format">Завантаження формату…</string>
     <string name="buffer_health_label">Обсяг буферу</string>
     <string name="playback_speed_label">Швидкість відтворення</string>
-    <string name="state_label">Стан</string>
     <string name="media_id_label">ID медіа</string>
     <string name="status_active">АКТИВНО</string>
     <string name="status_inactive">НЕАКТИВНО</string>

@@ -445,7 +445,7 @@
     <string name="discord_integration">Integrasi Discord</string>
     <string name="discord_login_description">Hubungkan akun Discord Kowe dengan OAuth agar Strumma dapat mempublikasikan Rich Presence melalui Social SDK resmi Discord.</string>
     <string name="discord_open_authorization">Sambungkan ke Discord</string>
-    <string name="discord_waiting_for_authorization">Menunggu otorisasi Discord...</string>
+    <string name="discord_waiting_for_authorization">Menunggu otorisasi Discord…</string>
     <string name="discord_authorization_success">Akun Discord terhubung</string>
     <string name="discord_authorization_failed">Otorisasi Discord gagal</string>
     <string name="discord_account_ready">Strumma siap mempublikasikan Rich Presence untuk sesi mendengarkan Kowe.</string>
@@ -555,7 +555,6 @@
     <string name="loading_format">Ngisi format…</string>
     <string name="buffer_health_label">Kesehatan Buffer</string>
     <string name="playback_speed_label">Kecepatan Pemutaran</string>
-    <string name="state_label">Status</string>
     <string name="media_id_label">ID media</string>
     <string name="status_active">AKTIF</string>
     <string name="status_inactive">TIDAK AKTIF</string>
@@ -643,7 +642,7 @@
     <string name="leave">Pergi</string>
     <string name="join">Bergabunglah</string>
     <string name="loading">Ngisi</string>
-    <string name="connecting">Menghubungkan...</string>
+    <string name="connecting">Menghubungkan…</string>
     <string name="copy_link">Salin tautan</string>
     <string name="together_host_section">Tuan rumah</string>
     <string name="together_join_section">Bergabunglah</string>

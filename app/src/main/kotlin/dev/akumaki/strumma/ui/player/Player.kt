@@ -115,6 +115,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -321,6 +322,7 @@ fun BottomSheetPlayer(
     exitLeftFocusRequester: FocusRequester? = null,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val menuState = LocalMenuState.current
 
     val bottomSheetPageState = LocalBottomSheetPageState.current
@@ -386,7 +388,7 @@ fun BottomSheetPlayer(
     val (backdropBlurAmount) = rememberPreference(BackdropBlurAmountKey, defaultValue = 60)
     val (showCodecOnPlayer) = rememberPreference(ShowCodecOnPlayerKey, false)
     val (incrementalSeekSkipEnabled) = rememberPreference(dev.akumaki.strumma.constants.SeekExtraSeconds, defaultValue = false)
-    var keyboardSkipMultiplier by remember { mutableStateOf(1) }
+    var keyboardSkipMultiplier by remember { mutableIntStateOf(1) }
     var lastKeyboardTapTime by remember { mutableLongStateOf(0L) }
 
     val playerButtonsStyle by rememberEnumPreference(
@@ -916,9 +918,9 @@ fun BottomSheetPlayer(
         onAddComplete = { songCount, playlistNames ->
             val message =
                 if (songCount == 1 && playlistNames.size == 1) {
-                    context.getString(R.string.added_to_playlist, playlistNames.first())
+                    resources.getString(R.string.added_to_playlist, playlistNames.first())
                 } else {
-                    context.getString(R.string.added_to_n_playlists, playlistNames.size)
+                    resources.getString(R.string.added_to_n_playlists, playlistNames.size)
                 }
             Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
             showChoosePlaylistDialog = false

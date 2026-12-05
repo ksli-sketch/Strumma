@@ -95,6 +95,7 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -162,6 +163,7 @@ fun EqualizerDialog(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val snackbarHostState = remember { SnackbarHostState() }
     val importLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -177,8 +179,8 @@ fun EqualizerDialog(
             when (effect) {
                 is EqualizerEffect.ShowMessage -> {
                     val message =
-                        effect.quantity?.let { context.getString(effect.messageResId, it) }
-                            ?: context.getString(effect.messageResId)
+                        effect.quantity?.let { resources.getString(effect.messageResId, it) }
+                            ?: resources.getString(effect.messageResId)
                     snackbarHostState.showSnackbar(message)
                 }
 

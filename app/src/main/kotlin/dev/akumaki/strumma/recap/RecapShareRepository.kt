@@ -20,6 +20,7 @@ import android.net.Uri
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.graphics.withSave
 import coil3.imageLoader
@@ -177,7 +178,7 @@ private class RecapPoster(
         }
         paint.color = secondary
         canvas.drawRect(72f, 1790f, 1008f, 1792f, paint)
-        val logo = checkNotNull(context.getDrawable(R.drawable.small_icon)).mutate()
+        val logo = checkNotNull(ContextCompat.getDrawable(context, R.drawable.small_icon)).mutate()
         logo.setTint(foreground)
         logo.setBounds(72, 1828, 119, 1875)
         logo.draw(canvas)
@@ -236,7 +237,7 @@ private class RecapPoster(
                 drawBitmap(image, null, RectF(bounds.centerX() - width / 2, bounds.centerY() - height / 2,
                     bounds.centerX() + width / 2, bounds.centerY() + height / 2), paint)
             } else {
-                val icon = checkNotNull(context.getDrawable(R.drawable.small_icon)).mutate()
+                val icon = checkNotNull(ContextCompat.getDrawable(context, R.drawable.small_icon)).mutate()
                 icon.setTint(secondary)
                 val inset = bounds.width() * 0.3f
                 icon.setBounds((bounds.left + inset).toInt(), (bounds.top + inset).toInt(),

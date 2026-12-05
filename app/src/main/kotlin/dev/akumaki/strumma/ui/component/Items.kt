@@ -63,9 +63,11 @@ import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.MutableFloatState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -786,7 +788,7 @@ fun AlbumListItem(
         }
 
         var downloadState by remember {
-            mutableStateOf(Download.STATE_STOPPED)
+            mutableIntStateOf(Download.STATE_STOPPED)
         }
 
         LaunchedEffect(songs) {
@@ -860,7 +862,7 @@ fun AlbumGridItem(
             database.albumSongs(album.id).collect { songs = it }
         }
 
-        var downloadState by remember { mutableStateOf(Download.STATE_STOPPED) }
+        var downloadState by remember { mutableIntStateOf(Download.STATE_STOPPED) }
 
         LaunchedEffect(songs) {
             if (songs.isEmpty()) return@LaunchedEffect
@@ -2208,13 +2210,13 @@ fun SwipeToSongBox(
     val ctx = LocalContext.current
     val player = LocalPlayerConnection.current
     val scope = rememberCoroutineScope()
-    val offset = remember { mutableStateOf(0f) }
+    val offset = remember { mutableFloatStateOf(0f) }
     val threshold = 300f
     val resolvedContentBackgroundColor = contentBackgroundColor ?: MaterialTheme.colorScheme.surface
 
     val dragState =
         rememberDraggableState { delta ->
-            offset.value = (offset.value + delta).coerceIn(-threshold, threshold)
+            offset.floatValue = (offset.floatValue + delta).coerceIn(-threshold, threshold)
         }
 
     Box(
@@ -2226,13 +2228,13 @@ fun SwipeToSongBox(
                     state = dragState,
                     onDragStopped = {
                         when {
-                            offset.value >= threshold -> {
+                            offset.floatValue >= threshold -> {
                                 player?.playNext(listOf(mediaItem))
                                 Toast.makeText(ctx, R.string.play_next, Toast.LENGTH_SHORT).show()
                                 reset(offset, scope)
                             }
 
-                            offset.value <= -threshold -> {
+                            offset.floatValue <= -threshold -> {
                                 player?.addToQueue(listOf(mediaItem))
                                 Toast.makeText(ctx, R.string.add_to_queue, Toast.LENGTH_SHORT).show()
                                 reset(offset, scope)
@@ -2245,9 +2247,9 @@ fun SwipeToSongBox(
                     },
                 ),
     ) {
-        if (offset.value != 0f) {
+        if (offset.floatValue != 0f) {
             val (iconRes, bg, tint, align) =
-                if (offset.value > 0) {
+                if (offset.floatValue > 0) {
                     Quadruple(
                         R.drawable.playlist_play,
                         MaterialTheme.colorScheme.secondary,
@@ -2288,7 +2290,7 @@ fun SwipeToSongBox(
         Box(
             modifier =
                 Modifier
-                    .offset { IntOffset(offset.value.roundToInt(), 0) }
+                    .offset { IntOffset(offset.floatValue.roundToInt(), 0) }
                     .fillMaxWidth()
                     .background(resolvedContentBackgroundColor),
             content = content,
@@ -2298,15 +2300,15 @@ fun SwipeToSongBox(
 
 // Helper to animate reset of swipe offset
 private fun reset(
-    offset: MutableState<Float>,
+    offset: MutableFloatState,
     scope: CoroutineScope,
 ) {
     scope.launch {
         animate(
-            initialValue = offset.value,
+            initialValue = offset.floatValue,
             targetValue = 0f,
             animationSpec = tween(durationMillis = 300),
-        ) { value, _ -> offset.value = value }
+        ) { value, _ -> offset.floatValue = value }
     }
 }
 

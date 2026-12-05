@@ -58,6 +58,6 @@
     <string name="local_songs_empty_title">சாதனத்தில் பாடல்கள் எதுவும் கிடைக்கவில்லை</string>
     <string name="local_songs_empty_desc">மேல் பட்டியில் இருந்து அமைப்புகளைத் திறந்து, இந்தச் சாதனத்தில் உள்ள ஆஃப்லைன் ஆடியோவைக் கண்டறிய சாதனத்தை ஸ்கேன் செய்யவும்.</string>
     <string name="local_songs_scan_failed">இந்தச் சாதனத்தை ஸ்கேன் செய்து முடிக்க முடியவில்லை.</string>
-    <string name="local_songs_scan_summary">கடைசி ஸ்கேன்: %1$d பாடல்கள் கண்டறியப்பட்டன, \\%2$d நீக்கப்பட்டன</string>
+    <string name="local_songs_scan_summary">கடைசி ஸ்கேன்: %1$d பாடல்கள் கண்டறியப்பட்டன, %2$d நீக்கப்பட்டன</string>
     <string name="local_songs_scan_title">உள்ளூர் பாடல்களை ஸ்கேன் செய்</string>
 </resources>
