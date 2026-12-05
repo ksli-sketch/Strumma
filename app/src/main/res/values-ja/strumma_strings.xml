@@ -476,7 +476,6 @@
     <string name="quick_picks_display_mode">クイックピック表示モード</string>
     <string name="quick_picks_display_mode_card">カード</string>
     <string name="quick_picks_display_mode_list">リスト</string>
-    <string name="discord">不和</string>
     <string name="advanced_login">トークンを使用してログインする</string>
     <string name="token_hidden">タップしてトークンを表示</string>
     <string name="token_shown">もう一度タップしてコピーまたは編集します</string>
@@ -892,9 +891,6 @@
     <string name="about_position_lrcred">同期歌詞プロバイダー・ワードタイム TTML 歌詞 API</string>
     <string name="about_content_desc_github">GitHub</string>
     <string name="about_content_desc_website">ウェブサイト</string>
-    <string name="about_content_desc_discord">不和</string>
-    <string name="about_content_desc_telegram">電報</string>
-    <string name="about_content_desc_donate">寄付する</string>
     <string name="about_section_links">リンク</string>
     <string name="about_section_project">プロジェクト</string>
     <string name="about_translations">翻訳</string>

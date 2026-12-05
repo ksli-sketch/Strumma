@@ -252,7 +252,6 @@
     <string name="quick_picks_display_mode">Mode tampilan Pilihan Cepat</string>
     <string name="quick_picks_display_mode_card">Kartu</string>
     <string name="quick_picks_display_mode_list">Daftar</string>
-    <string name="discord">Discord</string>
     <string name="advanced_login">Mlebu dengan token</string>
     <string name="token_hidden">Ketuk untuk menampilkan token</string>
     <string name="token_shown">Ketuk lagi untuk menyalin atau mengedit</string>
@@ -459,5 +458,4 @@
     <string name="ai_api_connected">API terhubung</string>
     <string name="ai_api_test_failed">Uji API gagal</string>
     <string name="ai_translation_menu">Terjemahan AI</string>
-    <string name="about_content_desc_donate">Donasi</string>
 </resources>

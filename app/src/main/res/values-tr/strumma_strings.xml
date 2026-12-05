@@ -95,7 +95,6 @@
     <string name="resume_autoscroll">Otomatik Kaydırmayı Devam Ettir</string>
     <string name="lyrics_romanize_japanese">Japonca şarkı sözlerini romanlaştır</string>
     <string name="lyrics_romanize_korean">Korece şarkı sözlerini romanlaştırın</string>
-    <string name="discord">Discord</string>
     <string name="advanced_login">Token ile giriş yap</string>
     <string name="token_hidden">Jeton göstermek için dokunun</string>
     <string name="token_shown">Kopyalamak veya düzenlemek için tekrar dokunun</string>
@@ -603,9 +602,6 @@
     <string name="about_position_zion_huang">InnerTune\'un Geliştiricisi · Metrolist, Strumma ve diğer çatallamaların temeli</string>
     <string name="about_content_desc_github">Github</string>
     <string name="about_content_desc_website">Website</string>
-    <string name="about_content_desc_discord">Discord</string>
-    <string name="about_content_desc_telegram">Telegram</string>
-    <string name="about_content_desc_donate">Bağış yapın</string>
     <string name="aod_mode">Her zaman açık ekran modu</string>
     <string name="playlist_source_local">Yerel</string>
     <string name="playlist_source_online">Çevrimiçi</string>
