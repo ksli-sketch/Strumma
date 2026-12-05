@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "moe.rukamori.archivetune.modules"
+    namespace = "dev.akumaki.strumma.modules"
     compileSdk = 37
     defaultConfig { minSdk = 26 }
     compileOptions {

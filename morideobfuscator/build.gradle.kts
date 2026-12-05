@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "moe.rukamori.archivetune.morideobfuscator"
+    namespace = "dev.akumaki.strumma.morideobfuscator"
     compileSdk = 37
 
     defaultConfig {

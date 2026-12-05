@@ -15,7 +15,7 @@ jobs:
           submodules: true
           fetch-depth: 0
 
-      - name: Set up Python 3.11
+      - name: Set up Python 3.15
         uses: actions/setup-python@v7
         with:
           python-version: '3.15'
@@ -23,7 +23,10 @@ jobs:
       - name: Generate translation contributor credits
         run: python scripts/generate_translation_contributors.py
 
-      - name: Set up JDK 21
+      - name: Test helper scripts
+        run: python -m unittest discover -s scripts/tests
+
+      - name: Set up JDK 27
         uses: actions/setup-java@v6
         with:
           java-version: 27
@@ -63,6 +66,3 @@ jobs:
           PULL_REQUEST: "true"
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
-          API_BEARER_TOKEN: ${{ secrets.API_BEARER_TOKEN }}
-          CANVAS_BEARER_TOKEN: ${{ secrets.CANVAS_BEARER_TOKEN }}
-          EXTRACTOR_BEARER: ${{ secrets.EXTRACTOR_BEARER }}

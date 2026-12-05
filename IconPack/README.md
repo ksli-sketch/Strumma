@@ -1,87 +1,49 @@
-<div align="center">
+# Strumma alternative launcher icons
 
-# 🎨 ArchiveTune Icon Pack
+This folder holds the alternative launcher icons that users can pick in
+**Settings → Appearance → App icon**. The build turns them into launcher
+resources; nothing here is loaded at runtime.
 
-**A curated collection of beautiful, community-crafted icons for [ArchiveTune](https://github.com/koiverse)**
+| Id | Name | Preview |
+| --- | --- | --- |
+| `strumma-midnight` | Midnight | ![Midnight](previews/strumma-midnight.png) |
+| `strumma-daylight` | Daylight | ![Daylight](previews/strumma-daylight.png) |
+| `strumma-neon` | Neon | ![Neon](previews/strumma-neon.png) |
+| `strumma-mono` | Mono | ![Mono](previews/strumma-mono.png) |
 
-[![Icons](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Frukamori%2FArchiveTuneIconPack%2Fmain%2Fmetadata.json&query=%24.length&label=Icons&color=blueviolet&style=for-the-badge)](#icon-gallery)
-[![Contributors](https://img.shields.io/badge/Contributors-4-orange?style=for-the-badge)](#contributors)
-[![License](https://img.shields.io/badge/License-Community-green?style=for-the-badge)](#license)
+All four icons are variants of the Strumma logo, created by Akumaki.
 
-</div>
+## Layout
 
----
+| Path | Purpose |
+| --- | --- |
+| `metadata.json` | One entry per icon. Read by the `generate<Variant>IconPack` Gradle task in `buildSrc`. |
+| `svg/` | Source artwork, one SVG per icon, referenced by the entry's `Source`. |
+| `previews/` | PNG previews used by this README only. |
+| `LICENSE` | License text inherited from the ArchiveTune icon pack this folder replaced. It is kept unchanged as that license requires; none of the ArchiveTune icon pack artwork remains in this folder. |
 
-## 📖 About
+## Adding an icon
 
-**ArchiveTune Icon Pack** is an open, community-driven collection of custom icons designed for ArchiveTune. Every icon in this pack is crafted by a talented member of the community — each one unique, expressive, and made with care.
+1. Put the artwork in `svg/<id>.svg`. Use a 108 × 108 view box, the size of an
+   Android adaptive icon, and keep the important shapes inside the central
+   72 × 72 safe zone.
+2. Add an entry to `metadata.json`:
 
-Whether you're looking for a sleek aesthetic, a festive vibe, or a bold neon style, there's something here for everyone. Have your own design? **Contributions are welcome!**
+   ```json
+   {
+     "Id": "my-icon",
+     "Name": "My icon",
+     "Author": "Your name",
+     "Source": "my-icon.svg",
+     "BackgroundMode": "integrated"
+   }
+   ```
 
----
-
-## 🤝 Contributing
-
-We'd love to feature your icons in this pack:
-
-1. **Fork** this repository.
-2. Add each source icon as `submissions/<name>.svg`. SVG is the only accepted
-   submission format, and each file must be no larger than 700KB.
-3. Open a pull request with your submission and include the following metadata in your PR description:
-```json
-{
-  "icons": [
-    {
-      "name": "icon name",
-      "author": "your name",
-      "file": "submissions/svgname.svg",
-      "link": "fork url"
-    }
-  ]
-}
-```
-> [!TIP]
-> if you submit an multiple icon add metadata to each icon:
-```json
-{
-  "icons": [
-    {
-      "name": "icon name",
-      "author": "your name",
-      "file": "submissions/svgname.svg",
-      "link": "fork url"
-    },
-    {
-      "name": "your name",
-      "author": "your name",
-      "file": "submissions/svgname.svg",
-      "link": "fork url"
-    }
-  ]
-}
-```
-
-> [!TIP]
-> If your files is png or jpg, you must convert it using https://www.visioncortex.org/vtracer/
-
-Please ensure every icon is your original work or is properly licensed for
-community redistribution.
-
----
-
-## 📄 License
-
-All icons in this pack are contributed by community members. Rights belong to their respective authors. By submitting an icon, you grant the ArchiveTune community permission to use and distribute it as part of this pack.
-
-By submitting an icon, you confirm that you own or are authorized to
-license the submitted work, and you agree to license it under the
-Creative Commons Attribution-ShareAlike 4.0 International license
-(CC BY-SA 4.0).
-
----
-
-<div align="center">
-
-Made with ❤️ by the **ArchiveTune Community**
-
-</div>
+   `Id`, `Name`, `Author` and `Source` are required. `Id` must be unique and
+   must not be `default`. `BackgroundMode` is optional: `integrated` when the
+   SVG paints its own full-bleed background, `transparent` when it does not;
+   without it the build detects which applies. The optional `BackgroundColor`
+   (a literal hex colour such as `#101820`) overrides the background colour the
+   build would otherwise choose.
+3. Build the app. The task fails with a message that names the entry if the
+   metadata or the SVG cannot be converted.

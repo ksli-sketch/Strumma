@@ -25,14 +25,35 @@ fun String.asBuildConfigString(): String =
             .replace("\t", "\\t")
     }\""
 
-val discordApplicationId =
+/** Reads an optional build setting from the environment first, then from local.properties. */
+fun configValue(key: String): String =
     (
-        localProperties.getProperty("DISCORD_APPLICATION_ID")
-            ?: System.getenv("DISCORD_APPLICATION_ID")
-            ?: "1165706613961789445"
-        ).trim()
-val discordApplicationIdLong = discordApplicationId.toLongOrNull() ?: 1165706613961789445L
-val discordRedirectScheme = "discord-$discordApplicationId"
+        System.getenv(key)?.trim()?.takeIf { it.isNotEmpty() }
+            ?: localProperties.getProperty(key)?.trim()
+    ).orEmpty()
+
+// Online services that need infrastructure outside the app stay off unless configured.
+// See CONTRIBUTING.md for every key.
+val discordApplicationId = configValue("DISCORD_APPLICATION_ID")
+require(discordApplicationId.isEmpty() || (discordApplicationId.toLongOrNull() ?: 0L) > 0L) {
+    "DISCORD_APPLICATION_ID must be the numeric ID of a Discord application."
+}
+val discordApplicationIdLong = discordApplicationId.toLongOrNull() ?: 0L
+val discordRedirectScheme =
+    if (discordApplicationId.isEmpty()) "strumma-discord-disabled" else "discord-$discordApplicationId"
+
+val githubOwner = configValue("GITHUB_OWNER")
+val githubRepo = configValue("GITHUB_REPO")
+val releaseGithubOwner = configValue("RELEASE_GITHUB_OWNER").ifEmpty { githubOwner }
+val releaseGithubRepo = configValue("RELEASE_GITHUB_REPO").ifEmpty { githubRepo }
+val updaterAvailable = releaseGithubOwner.isNotEmpty() && releaseGithubRepo.isNotEmpty()
+val togetherServerUrl = configValue("TOGETHER_SERVER_URL")
+val newsBaseUrl = configValue("NEWS_BASE_URL")
+for ((key, value) in listOf("TOGETHER_SERVER_URL" to togetherServerUrl, "NEWS_BASE_URL" to newsBaseUrl)) {
+    require(value.isEmpty() || value.startsWith("https://", ignoreCase = true)) {
+        "$key must be an https:// URL: the app's network security config does not allow cleartext HTTP."
+    }
+}
 val releaseKeystoreFile = file("keystore/release.keystore")
 val releaseStorePassword =
     System.getenv("STORE_PASSWORD")?.takeIf { it.isNotBlank() }
@@ -45,13 +66,13 @@ val hasReleaseSigningConfig =
         releaseKeyAlias != null &&
         releaseKeyPassword != null
 android {
-    namespace = "moe.rukamori.archivetune"
+    namespace = "dev.akumaki.strumma"
     compileSdk = 37
     ndkVersion = "30.0.16248370"
     compileSdkMinor = 2
 
     defaultConfig {
-    applicationId = "moe.rukamori.archivetune"
+        applicationId = "dev.akumaki.strumma"
         minSdk = 26
         targetSdk = 37
         versionCode = 144
@@ -91,30 +112,14 @@ android {
             versionName = nightlyVersionName
         }
         buildConfigField("String", "DISTRIBUTION", "\"gms\"")
-        buildConfigField("boolean", "UPDATER_AVAILABLE", "true")
-
-        val githubOwner =
-            System.getenv("GITHUB_OWNER")?.trim()
-                ?: localProperties.getProperty("GITHUB_OWNER")?.trim()
-                ?: "rukamori"
-        val githubRepo =
-            System.getenv("GITHUB_REPO")?.trim()
-                ?: localProperties.getProperty("GITHUB_REPO")?.trim()
-                ?: "ArchiveTune"
+        buildConfigField("boolean", "UPDATER_AVAILABLE", updaterAvailable.toString())
         buildConfigField("String", "GITHUB_OWNER", githubOwner.asBuildConfigString())
         buildConfigField("String", "GITHUB_REPO", githubRepo.asBuildConfigString())
-
-        val releaseGithubOwner =
-            System.getenv("RELEASE_GITHUB_OWNER")?.trim()
-                ?: localProperties.getProperty("RELEASE_GITHUB_OWNER")?.trim()
-                ?: githubOwner
-        val releaseGithubRepo =
-            System.getenv("RELEASE_GITHUB_REPO")?.trim()
-                ?: localProperties.getProperty("RELEASE_GITHUB_REPO")?.trim()
-                ?: githubRepo
         buildConfigField("String", "RELEASE_GITHUB_OWNER", releaseGithubOwner.asBuildConfigString())
         buildConfigField("String", "RELEASE_GITHUB_REPO", releaseGithubRepo.asBuildConfigString())
-        
+        buildConfigField("String", "TOGETHER_SERVER_URL", togetherServerUrl.asBuildConfigString())
+        buildConfigField("String", "NEWS_BASE_URL", newsBaseUrl.asBuildConfigString())
+
         externalNativeBuild {
             cmake {
                 cFlags("-ffile-prefix-map=${rootProject.projectDir}=.")
@@ -137,19 +142,19 @@ android {
             dimension = "distribution"
             isDefault = true
             buildConfigField("String", "DISTRIBUTION", "\"gms\"")
-            buildConfigField("boolean", "UPDATER_AVAILABLE", "true")
-            buildConfigField("String", "DISCORD_APPLICATION_ID", "\"$discordApplicationId\"")
+            buildConfigField("boolean", "UPDATER_AVAILABLE", updaterAvailable.toString())
+            buildConfigField("String", "DISCORD_APPLICATION_ID", discordApplicationId.asBuildConfigString())
             buildConfigField("long", "DISCORD_APPLICATION_ID_LONG", "${discordApplicationIdLong}L")
-            buildConfigField("String", "DISCORD_REDIRECT_SCHEME", "\"$discordRedirectScheme\"")
+            buildConfigField("String", "DISCORD_REDIRECT_SCHEME", discordRedirectScheme.asBuildConfigString())
             manifestPlaceholders["discordRedirectScheme"] = discordRedirectScheme
         }
         create("foss") {
             dimension = "distribution"
             buildConfigField("String", "DISTRIBUTION", "\"foss\"")
-            buildConfigField("boolean", "UPDATER_AVAILABLE", "true")
-            buildConfigField("String", "DISCORD_APPLICATION_ID", "\"$discordApplicationId\"")
+            buildConfigField("boolean", "UPDATER_AVAILABLE", updaterAvailable.toString())
+            buildConfigField("String", "DISCORD_APPLICATION_ID", discordApplicationId.asBuildConfigString())
             buildConfigField("long", "DISCORD_APPLICATION_ID_LONG", "${discordApplicationIdLong}L")
-            buildConfigField("String", "DISCORD_REDIRECT_SCHEME", "\"$discordRedirectScheme\"")
+            buildConfigField("String", "DISCORD_REDIRECT_SCHEME", discordRedirectScheme.asBuildConfigString())
             manifestPlaceholders["discordRedirectScheme"] = discordRedirectScheme
         }
         create("mobile") {
@@ -411,7 +416,7 @@ androidComponents {
                 metadataFile.set(rootProject.layout.projectDirectory.file("IconPack/metadata.json"))
                 svgDirectory.set(rootProject.layout.projectDirectory.dir("IconPack/svg"))
                 applicationId.set(variant.applicationId)
-                targetActivityClassName.set("moe.rukamori.archivetune.MainActivity")
+                targetActivityClassName.set("dev.akumaki.strumma.MainActivity")
                 resourceOutputDirectory.set(
                     layout.buildDirectory.dir("generated/iconPack/${variant.name}/res"),
                 )

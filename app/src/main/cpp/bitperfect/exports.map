@@ -1,5 +1,5 @@
 {
     global:
-        Java_moe_rukamori_archivetune_playback_bitperfect_*;
+        Java_dev_akumaki_strumma_playback_bitperfect_*;
     local: *;
 };

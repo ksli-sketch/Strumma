@@ -63,7 +63,7 @@ jobs:
           submodules: true
           fetch-depth: 0
 
-      - name: Set up Python 3.11
+      - name: Set up Python 3.15
         uses: actions/setup-python@v7
         with:
           python-version: '3.15'
@@ -83,7 +83,7 @@ jobs:
           fi
           echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - name: Set up JDK 21
+      - name: Set up JDK 27
         uses: actions/setup-java@v6
         with:
           java-version: '27'
@@ -102,10 +102,12 @@ jobs:
         env:
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
           LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
-          API_BEARER_TOKEN: ${{ secrets.API_BEARER_TOKEN }}
           TOGETHER_BEARER_TOKEN: ${{ secrets.TOGETHER_BEARER_TOKEN }}
-          CANVAS_BEARER_TOKEN: ${{ secrets.CANVAS_BEARER_TOKEN }}
-          EXTRACTOR_BEARER: ${{ secrets.EXTRACTOR_BEARER }}
+          GITHUB_OWNER: ${{ github.repository_owner }}
+          GITHUB_REPO: ${{ github.event.repository.name }}
+          DISCORD_APPLICATION_ID: ${{ vars.DISCORD_APPLICATION_ID }}
+          TOGETHER_SERVER_URL: ${{ vars.TOGETHER_SERVER_URL }}
+          NEWS_BASE_URL: ${{ vars.NEWS_BASE_URL }}
         run: |
           set -euo pipefail
 
@@ -209,7 +211,7 @@ jobs:
           submodules: true
           fetch-depth: 0
 
-      - name: Set up Python 3.11
+      - name: Set up Python 3.15
         uses: actions/setup-python@v7
         with:
           python-version: '3.15'
@@ -217,7 +219,7 @@ jobs:
       - name: Generate translation contributor credits
         run: python scripts/generate_translation_contributors.py
 
-      - name: Set up JDK 21
+      - name: Set up JDK 27
         uses: actions/setup-java@v6
         with:
           java-version: '27'
@@ -269,10 +271,12 @@ jobs:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           LASTFM_API_KEY: ${{ matrix.distribution != 'foss' && secrets.LASTFM_API_KEY || '' }}
           LASTFM_SECRET: ${{ matrix.distribution != 'foss' && secrets.LASTFM_SECRET || '' }}
-          API_BEARER_TOKEN: ${{ matrix.distribution != 'foss' && secrets.API_BEARER_TOKEN || '' }}
           TOGETHER_BEARER_TOKEN: ${{ matrix.distribution != 'foss' && secrets.TOGETHER_BEARER_TOKEN || '' }}
-          CANVAS_BEARER_TOKEN: ${{ matrix.distribution != 'foss' && secrets.CANVAS_BEARER_TOKEN || '' }}
-          EXTRACTOR_BEARER: ${{ matrix.distribution != 'foss' && secrets.EXTRACTOR_BEARER || '' }}
+          TOGETHER_SERVER_URL: ${{ matrix.distribution != 'foss' && vars.TOGETHER_SERVER_URL || '' }}
+          GITHUB_OWNER: ${{ github.repository_owner }}
+          GITHUB_REPO: ${{ github.event.repository.name }}
+          DISCORD_APPLICATION_ID: ${{ vars.DISCORD_APPLICATION_ID }}
+          NEWS_BASE_URL: ${{ vars.NEWS_BASE_URL }}
 
       - name: Resolve release output directory
         id: release_dir

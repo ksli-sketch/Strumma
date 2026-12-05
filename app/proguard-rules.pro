@@ -1,16 +1,5 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
+# Project-specific R8 rules. The configuration files applied are chosen by the
 # proguardFiles setting in build.gradle.kts.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
-
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
 
 -dontobfuscate
 -keepattributes SourceFile,LineNumberTable
@@ -105,11 +94,11 @@
 
 ## Queue Persistence Rules
 # Keep queue-related classes to prevent serialization issues in release builds
--keep class moe.rukamori.archivetune.models.PersistQueue { *; }
--keep class moe.rukamori.archivetune.models.PersistPlayerState { *; }
--keep class moe.rukamori.archivetune.models.QueueData { *; }
--keep class moe.rukamori.archivetune.models.QueueType { *; }
--keep class moe.rukamori.archivetune.playback.queues.** { *; }
+-keep class dev.akumaki.strumma.models.PersistQueue { *; }
+-keep class dev.akumaki.strumma.models.PersistPlayerState { *; }
+-keep class dev.akumaki.strumma.models.QueueData { *; }
+-keep class dev.akumaki.strumma.models.QueueType { *; }
+-keep class dev.akumaki.strumma.playback.queues.** { *; }
 
 # Keep serialization methods for queue persistence
 -keepclassmembers class * implements java.io.Serializable {

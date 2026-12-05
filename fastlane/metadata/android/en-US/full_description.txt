@@ -21,7 +21,7 @@ Listen to <b>YouTube Music</b> and music stored on your device, with live synced
 <li>Track your listening statistics</li>
 <li>Scrobble music to Last.fm</li>
 <li>Sync your listening history with ListenBrainz</li>
-<li>Show your currently playing music through Discord Rich Presence</li>
+<li>Show your currently playing music through Discord Rich Presence (in builds configured with a Discord application)</li>
 <li>Add music controls and information to your home screen with widgets</li>
 <li>Enjoy a Material 3 interface with dynamic album-art colors</li>
 <li>Responsive layouts for phones, tablets, and different screen sizes</li>

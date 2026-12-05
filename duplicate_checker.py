@@ -37,7 +37,7 @@ IGNORED_SECTIONS = frozenset(
         "affected area",
         "android version",
         "android version / rom",
-        "archivetune version",
+        "strumma version",
         "bug submission checklist",
         "category",
         "device model",

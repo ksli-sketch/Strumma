@@ -1,12 +1,12 @@
-# ArchiveTune Module Authoring
+# Strumma Module Authoring
 
 This guide defines the native `.arch` package format and module API version 1.
-It applies to ArchiveTune builds containing `ModulePackageReader`, older releases
+It applies to Strumma builds containing `ModulePackageReader`, older releases
 do not acquire ZIP package support by renaming a file. The package and API version
 numbers are independent of your provider's own version.
 
 A module supplies alternative audio, lyrics, track details, or canvas video for an
-existing song. ArchiveTune keeps the song's identity, displayed metadata, library
+existing song. Strumma keeps the song's identity, displayed metadata, library
 entry, and queue position. Modules do not add a source picker, music search
 destination, or browsing screen.
 
@@ -74,7 +74,7 @@ installed provider or a claim about a particular service.
 
 ```json
 {
-  "format": "archivetune.module",
+  "format": "strumma.module",
   "formatVersion": 1,
   "apiVersion": 1,
   "entry": "provider.js",
@@ -86,7 +86,7 @@ installed provider or a claim about a particular service.
     "author": "Your project name",
     "description": "Resolves audio from the service implemented by this provider.",
     "homepage": "https://example.org/my-provider",
-    "repository": "https://github.com/example/my-provider",
+    "repository": "https://example.org/my-provider/source",
     "license": "MIT",
     "type": ["audio_provider"],
     "requiredRuntimeFeatures": ["fetch@1", "settings@1", "streamResolution@1"],
@@ -121,7 +121,7 @@ the credential setting when your service does not need one.
 
 | Field | Contract |
 | --- | --- |
-| `format` | Exactly `"archivetune.module"`. |
+| `format` | `"strumma.module"`. Packages built for the format Strumma was derived from, which declare `"archivetune.module"`, are also accepted. |
 | `formatVersion` | Integer `1`. Other versions are rejected before JavaScript runs. |
 | `apiVersion` | Integer `1`. Other versions are rejected before JavaScript runs. |
 | `entry` | Exactly `"provider.js"`. |
@@ -138,7 +138,7 @@ the credential setting when your service does not need one.
 | `module.homepage` / `module.repository` | Optional absolute HTTP(S) project/source URLs, at most 2,048 characters. Displayed as links in review/details. |
 | `module.license` | Optional license identifier/text, at most 256 characters. Describes the provider, not the audio. |
 | `module.type` | Optional category string or array of strings, informational. Does not enable new app destinations or host permissions. |
-| `module.minAppVersion` | Optional minimum ArchiveTune version as `major.minor.patch`, with 1–6 digits per part. Installation and resolution reject newer requirements. The installed app's numeric release prefix is compared, build suffixes are ignored. |
+| `module.minAppVersion` | Optional minimum Strumma version as `major.minor.patch`, with 1–6 digits per part. Installation and resolution reject newer requirements. The installed app's numeric release prefix is compared, build suffixes are ignored. |
 | `module.requiredRuntimeFeatures` | Optional string or array of required feature IDs. Unknown IDs are rejected. |
 | `module.icon` | Optional literal `"icon.png"`, referencing the packaged PNG. Omit the field and file for a module without an icon. |
 | `iconSha256` | Required at package root when an icon is declared, SHA-256 of the exact PNG bytes. Added by the packager. |
@@ -269,7 +269,7 @@ accepted as a typed default after `defaultValue` and `value`. The installer
 normalizes either authoring shape into the same keyed runtime settings object.
 
 The module owns its quality vocabulary, values, default, and any fallback
-policy. ArchiveTune does not translate those values through its YouTube quality
+policy. Strumma does not translate those values through its YouTube quality
 enum. If the exact key `quality` is declared, its configured value is also passed
 as the second argument of `getTrackStreamUrl`. Null is passed as `undefined` in
 that argument. Other quality-related fields remain available through context.
@@ -311,7 +311,7 @@ Signature: `searchTracks(query, limit, context)`.
 - `query` is a title/primary-artist query created from the existing song.
 - `limit` is currently `10`. Respect it, the host parses at most 100 results.
 - `context.settings` contains typed values.
-- `context.song` describes the ArchiveTune song being resolved, see
+- `context.song` describes the Strumma song being resolved, see
   [Song context](#song-context). Provider track context is not supplied to search.
 
 Return an array of track objects, or an object containing `tracks: [...]`. An
@@ -330,7 +330,7 @@ disguising them as an empty search.
 | `explicit` | Optional JSON boolean, omit it when unknown. |
 | `isrc` | Optional recording identifier. It is retained in track context, do not rely on it bypassing matching. |
 
-Title and artist metadata are necessary for matching. ArchiveTune rejects weak
+Title and artist metadata are necessary for matching. Strumma rejects weak
 title/artist agreement, conflicting recording markers, known explicit-content
 conflicts, and incompatible duration. Preserve live/remix/remaster/cover and
 similar recording information. Do not relabel a different recording to force a
@@ -344,20 +344,20 @@ Signature: `getTrackStreamUrl(trackId, quality, context)`.
 `trackId` is the selected provider ID. `context.track` contains the selected
 provider candidate: `id`, `title`, `artist`, `artists`, and known album, duration,
 explicit, and ISRC fields. `context.metadata` and `context.item` are aliases of
-that same object. `context.song` is the ArchiveTune song that this candidate was
+that same object. `context.song` is the Strumma song that this candidate was
 matched against, see [Song context](#song-context). Neither is a YouTube account
 or authentication context.
 
 ### Song context
 
 Both `searchTracks` and `getTrackStreamUrl` receive `context.song`, the metadata
-ArchiveTune holds for the song being resolved. It is read-only and describes
+Strumma holds for the song being resolved. It is read-only and describes
 the song in the user's queue or library, not your provider's result. Every key is
 always present. Unknown values are `null`, never guessed or empty placeholders.
 
 | Field | Meaning |
 | --- | --- |
-| `id` | ArchiveTune song ID. For online songs this is the YouTube Music video ID. |
+| `id` | Strumma song ID. For online songs this is the YouTube Music video ID. |
 | `title` | Displayed song title. |
 | `artist` | Artist names joined with `, `. |
 | `artists` | Array of artist-name strings, in credit order. |
@@ -368,13 +368,13 @@ always present. Unknown values are `null`, never guessed or empty placeholders.
 | `explicit` | `true` when the source marks the song explicit, otherwise `null`. `false` is never asserted because the source does not reliably report it. |
 | `year` | Release year. |
 | `trackNumber` / `discNumber` | Position on the album. |
-| `thumbnailUrl` | Artwork URL as stored by ArchiveTune. |
+| `thumbnailUrl` | Artwork URL as stored by Strumma. |
 | `query` | The exact search string passed as `query`. |
 
 ISRC, lyrics, and personal library data such as likes, play counts, or download
-state are not included. ArchiveTune does not hold verified ISRCs for its songs.
+state are not included. Strumma does not hold verified ISRCs for its songs.
 Use this context to build provider-specific lookups, such as an album search or
-duration filter. ArchiveTune's own matcher still decides which candidate is
+duration filter. Strumma's own matcher still decides which candidate is
 accepted. When a stream is refreshed after expiry, `context.song` is filled again
 from the library. It is `null` only when the song is no longer known there.
 
@@ -433,7 +433,7 @@ particular quality.
 By default, an error while a module stream is playing is final: playback stops,
 or skips to the next song when **Auto skip to next song when error occurs** is on, and the error dialog
 names your module. Export and declare `onPlaybackError` to decide what happens
-instead. Older ArchiveTune builds reject the unknown capability during
+instead. Older Strumma builds reject the unknown capability during
 installation, so the handler is never silently ignored.
 
 Signature: `onPlaybackError(error, context)`. `context` has the same `settings`,
@@ -488,7 +488,7 @@ receive the same object in `download`'s `options.playbackError`.
 A module can supply lyrics, track details, and canvas video in addition to audio,
 or instead of it. Export the method and declare it in `module.capabilities`. A
 module without `searchTracks` and `getTrackStreamUrl` is never asked for audio and
-is not listed among the consulted sources when playback fails. Older ArchiveTune
+is not listed among the consulted sources when playback fails. Older Strumma
 builds reject the unknown capability names during installation.
 
 These methods run only while **Use modules** and your module are enabled. They
@@ -515,7 +515,7 @@ alternatives:
 | `author` | Optional credit for the lyrics, at most 256 characters. |
 | `sourceUrl` | Optional HTTP(S) page for the lyrics. |
 
-ArchiveTune checks that the text matches the declared format, and rejects the
+Strumma checks that the text matches the declared format, and rejects the
 result with `LYRICS_FORMAT_MISMATCH` when it does not:
 
 - `ttml`: a TTML document with a root `<tt>` element in the
@@ -539,7 +539,7 @@ result with `LYRICS_FORMAT_MISMATCH` when it does not:
 ```
 
 Enabled lyrics modules are asked before the built-in lyrics providers, in module
-priority order, and each call is limited to 8 seconds. ArchiveTune keeps its usual
+priority order, and each call is limited to 8 seconds. Strumma keeps its usual
 selection: word-synchronized lyrics are preferred over line-synchronized lyrics,
 which are preferred over plain text, and earlier providers win ties. Lyrics are
 credited to your module's name, followed by `author` when supplied. Every returned
@@ -584,7 +584,7 @@ At least one video URL is required. The regular player uses `videoUrl` or
 `animated`, and the vertical full-screen player uses `videoUrlVertical` or
 `animatedVertical`, so a canvas without the matching orientation is skipped there.
 Canvas requests carry no custom headers or
-cookies, so URLs must be directly accessible. ArchiveTune rejects a canvas whose
+cookies, so URLs must be directly accessible. Strumma rejects a canvas whose
 `title` and primary `artist` do not match the requested song. With the extension
 runtime, every URL must be allowed by `permissions.network`.
 
@@ -607,7 +607,7 @@ limited to 20 seconds.
 | `setTimeout`, `clearTimeout` | One-shot timers, at most 128 active, delay bounded to 15 seconds. Timers are cleared after a method finishes. No interval API. |
 | `AbortController` | Request cancellation through the fetch `signal` option. No automatic context signal is supplied. |
 | `console` | log/info/warn/error/debug exist but do not publish logs. Use app diagnostics to investigate host failures. |
-| `appAttestation` | Hardware-backed proof that requests come from ArchiveTune. Requires the `appAttestation@1` feature, see [App attestation](#app-attestation). |
+| `appAttestation` | Hardware-backed proof that requests come from Strumma. Requires the `appAttestation@1` feature, see [App attestation](#app-attestation). |
 
 Fetch does not throw solely because a server returns HTTP 4xx/5xx, check
 `response.ok` before parsing. Redirects are followed by the HTTP client, which
@@ -632,8 +632,8 @@ engines, it is an application implementation detail.
 ## App attestation
 
 App attestation is optional. It lets your service accept requests only from a
-genuine ArchiveTune build and refuse forks, repackaged copies, scripts, and
-other apps that load your module. ArchiveTune does not decide who is refused.
+genuine Strumma build and refuse forks, repackaged copies, scripts, and
+other apps that load your module. Strumma does not decide who is refused.
 Your server verifies the evidence described here and applies its own policy.
 
 A module opts in by listing `appAttestation@1` in `module.requiredRuntimeFeatures`.
@@ -645,8 +645,7 @@ and module details show users an **App verification** notice.
 
 ### What the proof establishes
 
-The evidence is an [Android Key Attestation](https://developer.android.com/privacy-and-security/security-key-attestation)
-certificate chain. Each module installation has its own EC P-256 signing key in the
+The evidence is an Android Key Attestation certificate chain. Each module installation has its own EC P-256 signing key in the
 Android Keystore. The chain is signed by the device's secure hardware, and
 its attestation extension records the following:
 
@@ -660,7 +659,7 @@ its attestation extension records the following:
 
 The private key never leaves the keystore and the module's JavaScript cannot
 read it. Other apps cannot use it, and neither can other modules in the same
-ArchiveTune install. Signed requests therefore come from this module running
+Strumma install. Signed requests therefore come from this module running
 inside the attested app.
 
 ### Flow
@@ -675,7 +674,7 @@ inside the attested app.
      "format": "android-key-attestation",
      "version": 1,
      "moduleId": "org.example.my-provider",
-     "packageName": "moe.rukamori.archivetune",
+     "packageName": "dev.akumaki.strumma",
      "keyId": "base64url(SHA-256(leaf SubjectPublicKeyInfo DER))",
      "certificateChain": ["base64 DER leaf", "...", "base64 DER root"]
    }
@@ -699,7 +698,7 @@ attest (`ATTESTATION_INSPECTION`). Removing the module deletes its key.
 The keystore challenge is not your raw nonce. It is:
 
 ```text
-SHA-256(UTF-8("ARCHIVETUNE-MODULE-ATTESTATION-V1\n" + moduleId + "\n" + nonce))
+SHA-256(UTF-8("STRUMMA-MODULE-ATTESTATION-V1\n" + moduleId + "\n" + nonce))
 ```
 
 `moduleId` is your manifest `module.id`. Recompute this value and compare it with
@@ -714,16 +713,16 @@ header of the same name set by the script:
 
 | Header | Value |
 | --- | --- |
-| `X-ArchiveTune-Attestation-Module` | `module.id` |
-| `X-ArchiveTune-Attestation-Key` | `keyId` from registration |
-| `X-ArchiveTune-Attestation-Timestamp` | Unix time in milliseconds |
-| `X-ArchiveTune-Attestation-Nonce` | 32 lowercase hexadecimal characters, unique per request |
-| `X-ArchiveTune-Attestation-Signature` | base64url, unpadded, DER ECDSA signature (`SHA256withECDSA`) |
+| `X-Strumma-Attestation-Module` | `module.id` |
+| `X-Strumma-Attestation-Key` | `keyId` from registration |
+| `X-Strumma-Attestation-Timestamp` | Unix time in milliseconds |
+| `X-Strumma-Attestation-Nonce` | 32 lowercase hexadecimal characters, unique per request |
+| `X-Strumma-Attestation-Signature` | base64url, unpadded, DER ECDSA signature (`SHA256withECDSA`) |
 
 The signature covers these eight lines, joined by `\n` with no trailing newline:
 
 ```text
-ARCHIVETUNE-MODULE-REQUEST-V1
+STRUMMA-MODULE-REQUEST-V1
 <module id>
 <HTTP method, uppercase>
 <scheme>://<host>[:<port>]      lowercase, port only when not the scheme default
@@ -738,19 +737,19 @@ never holds the key.
 
 ### Server verification
 
-Verify the chain on your server, never inside the module. The official
-[attestation verification library](https://github.com/android/keyattestation)
-handles chain validation, revocation, and expiry edge cases. At registration, reject the request unless:
+Verify the chain on your server, never inside the module. Google's official
+Android key attestation verification library handles chain validation,
+revocation, and expiry edge cases. At registration, reject the request unless:
 
 1. Every certificate signs the next, and the root is a Google hardware attestation
-   root from <https://android.googleapis.com/attestation/root>.
-2. No certificate serial appears in <https://android.googleapis.com/attestation/status>.
+   root, as published in the Android key attestation documentation.
+2. No certificate serial appears in Google's attestation revocation status list.
 3. `attestationSecurityLevel` is `TrustedEnvironment` or `StrongBox`.
 4. `attestationChallenge` equals the derived challenge for a nonce you issued,
    that has not expired and has not been used before. Consume the nonce.
-5. `attestationApplicationId` contains package `moe.rukamori.archivetune` and the
-   SHA-256 digest of the official ArchiveTune release signing certificate you
-   accept. Debug builds use `moe.rukamori.archivetune.debug` and a debug key. Do
+5. `attestationApplicationId` contains package `dev.akumaki.strumma` and the
+   SHA-256 digest of the official Strumma release signing certificate you
+   accept. Debug builds use `dev.akumaki.strumma.debug` and a debug key. Do
    not accept them in production.
 6. Optionally, the root of trust reports a locked bootloader and `Verified` boot state, and the patch level meets your minimum.
 
@@ -777,119 +776,29 @@ failure the host throws an error with one of the diagnostic codes listed under
 
 ## Package and install
 
-Python 3.9 or newer with its standard library is sufficient for the supplied
-packager. Cloning ArchiveTune is optional: download the standalone script with
-`curl` and run it against your own provider directory.
-
-On Linux, macOS, or another POSIX shell:
+`scripts/package_module.py` in the Strumma source tree packages a provider
+directory. It needs Python 3.9 or newer and only its standard library, so the
+single file can be copied out of the repository and run on its own.
 
 ```sh
-curl --fail --silent --show-error --location --output package_module.py \
-  https://raw.githubusercontent.com/rukamori/ArchiveTuneModules/main/scripts/package_module.py &&
-python3 package_module.py "./my-provider" "./my-provider.arch"
+python3 scripts/package_module.py ./my-provider ./my-provider.arch
 ```
 
-On Windows PowerShell, use `curl.exe` to select the curl executable rather than
-the Windows PowerShell alias:
+On Windows, `py -3` can replace `python3`.
 
-```powershell
-curl.exe --fail --silent --show-error --location --output package_module.py "https://raw.githubusercontent.com/rukamori/ArchiveTuneModules/main/scripts/package_module.py"
-if ($LASTEXITCODE -eq 0) {
-    py -3 .\package_module.py ".\my-provider" ".\my-provider.arch"
-}
-```
+The input directory must contain your authoring `manifest.json` and the
+implemented `provider.js`, plus `icon.png` when `module.icon` is declared. The
+script checks the envelope fields the app validates before any JavaScript runs
+(`format`, `formatVersion`, `apiVersion`, `entry`, `module.id`, `module.name`,
+`module.version`, the icon declaration and the size limits), writes `sha256` and,
+for a declared icon, `iconSha256` into the packaged manifest, and replaces the
+destination file atomically. The destination directory must already exist. Your
+source `manifest.json` is not modified. Exit codes are `0` on success, `1` for
+validation or I/O errors and `2` for invalid arguments.
 
-Replace the two provider paths with your input directory and desired output
-file. The commands save `package_module.py` in the current directory and run it
-only after curl succeeds. They download the packager, not a provider or the full
-ArchiveTune repository. On Windows, `python` can replace `py -3` when that is how
-Python 3.9 or newer is installed.
-
-### Interactive terminal studio
-
-Run the downloaded script without arguments to open the terminal interface:
-
-```text
-python package_module.py
-```
-
-On Windows, `py -3 package_module.py` also works. To start at a particular
-workspace, use `python package_module.py ./my-provider --interactive`. This
-mode requires an interactive terminal, so download the script before launching
-it instead of piping its contents into Python's standard input.
-
-The studio provides these actions:
-
-| Action | Behavior |
-| --- | --- |
-| Review and validate | Displays provider identity, compatibility requirements, input files, hashes, typed settings, option descriptions, excluded files, and field-specific findings. |
-| Edit metadata | Edits runtime selection, identity, display name, version, author, description, project links, license, categories, labels, capabilities, runtime requirements, and optional icon declaration. |
-| Edit settings / quality | Replaces a declaration using a JSON value or `@path/to/value.json`. The extension profile also exposes permissions and signed-session configuration. Settings previews mask sensitive defaults. Use `-` to remove a declaration. |
-| Save manifest | Validates manifest declarations and explicitly saves the draft atomically. This action does not require the provider script or icon to exist yet, packaging checks those files separately. A file changed by another editor requires confirmation before replacement. |
-| Package .arch | Validates the current draft and actual files, asks for an output path, confirms writes/replacements, and produces a package report. |
-| Inspect an .arch file | Checks archive entries, size limits, manifest declarations, script encoding, icon headers/dimensions, and stored checksums without extracting files or executing JavaScript. |
-| Export last report | Writes the last validation, package, or inspection report to a separate JSON file. Exporting does not revalidate subsequent draft changes. |
-| Change workspace / Exit | Confirms before discarding unsaved manifest changes. |
-
-If an existing workspace has no manifest, the studio can create an authoring
-draft with a stable ID, name, initial version, and the two mandatory capability
-declarations. It does not generate `provider.js`, invent an endpoint, or supply
-an audio provider. Implement the methods yourself before packaging.
-
-Editing keeps a draft in memory. Saving the manifest and packaging it are
-separate actions: packaging uses the current draft but does not silently save
-those edits to the source manifest. Script and icon files are never edited by
-the studio. They are read again when the user requests validation or packaging.
-
-### Scripted validation, inspection, and reports
-
-The original two-path packaging command remains supported. In scripted mode,
-an existing destination package is replaced atomically without prompting.
-
-```text
-python package_module.py ./my-provider --check
-python package_module.py --inspect ./my-provider.arch
-python package_module.py ./my-provider --check --app-version 15.1.0
-python package_module.py ./my-provider ./my-provider.arch --report ./package-report.json
-python package_module.py --inspect ./my-provider.arch --json
-```
-
-Use your target ArchiveTune version with `--app-version`. Without it, the tool
-validates the minimum-version declaration but does not claim that a particular
-app build satisfies it. Unknown required runtime features are rejected using
-this script's supported-feature list.
-
-`--check` writes no package. `--inspect` reads an existing package without
-changing it. `--json` sends a machine-readable report to standard output,
-`--report FILE.json` also saves the report to a separate file. Required input
-files and the package cannot be used as report destinations. Report files are
-replaced atomically. Argument errors go to standard error and are not JSON.
-
-Reports include entry byte counts and SHA-256 values, package size and SHA-256
-when applicable, compression savings for created packages, typed setting
-summaries and choices, findings with paths, and installation steps. Sensitive
-defaults are masked using declared secrecy/password types and credential-like
-keys, nested credential-like default keys are also redacted. Redaction is not
-a substitute for excluding personal credentials from a distributed manifest.
-
-Each report explicitly records runtime verification as not performed. These
-checks do not execute JavaScript, verify callable exports, contact the provider,
-decode audio, or prove that playback/downloads work. A script can pass local
-validation and still fail installation or resolution in the app.
-
-Exit codes are `0` for a successful operation, `1` for validation or I/O errors,
-`2` for invalid command arguments, and `130` for interactive cancellation or
-interruption. If a package was written successfully but saving its report fails,
-the package remains on disk and the command exits with an error. Cancellation
-preserves completed writes and discards uncommitted in-memory edits.
-
-The input directory must contain your manifest and implemented entry script. The
-destination directory must already exist. The command writes the required files
-and declared optional icon into the archive, calculates their checksums, checks size limits, and
-atomically replaces the destination file if it exists. It validates declarations
-and package inputs but does not execute your script or validate the service
-integration. The application remains the
-authority for manifest, settings, and exported-capability validation.
+The script does not execute your provider or validate its service integration.
+The application remains the authority for manifest, settings and capability
+validation, so a package that passes locally can still be rejected on import.
 
 If using another ZIP tool, calculate SHA-256 over the exact `provider.js` bytes,
 write it into `manifest.json` as lowercase `sha256`, and ZIP the files themselves,
@@ -958,8 +867,8 @@ The reader limits catalog depth to four, documents to 32, and entries to 1,000,
 it deduplicates repeated URLs to stop cycles. A direct JSON catalog URL is the
 most predictable publishing target.
 
-A GitHub repository URL is also accepted as a catalog URL, for example
-`https://github.com/rukamori/ArchiveTuneModules`. The reader looks for
+A GitHub repository URL is also accepted as a catalog URL, in the form
+`https://github.com/<owner>/<repository>`. The reader looks for
 `registry.json`, `index.json`, `catalog.json`, then `source.json` at the root
 of the default branch through `raw.githubusercontent.com`. A `/tree/<ref>/<folder>`
 URL searches that branch and folder instead, and a `/blob/<ref>/<file>` URL reads
@@ -997,7 +906,7 @@ and redacted codes, arbitrary provider exception messages are not displayed.
 | `ARCH_MANIFEST`, `ARCH_IDENTITY`, `ARCH_LABELS`, `ARCH_SETTINGS`, `ARCH_CAPABILITIES` | Manifest types, required identity, typed defaults, numeric bounds, known capability names. |
 | `ARCH_SETTING_TYPE` | Replace an unknown setting type with a supported declaration. |
 | `ARCH_ICON`, `ARCH_ICON_CHECKSUM` | Declare `icon.png` explicitly, include only that image, and repackage after editing it. Invalid PNG size, dimensions, or encoding are also rejected. |
-| `ARCH_APP_VERSION`, `ARCH_RUNTIME_FEATURE` | The installed ArchiveTune build must satisfy the declared minimum version and every required host feature. |
+| `ARCH_APP_VERSION`, `ARCH_RUNTIME_FEATURE` | The installed Strumma build must satisfy the declared minimum version and every required host feature. |
 | `ARCH_QUALITY_OPTIONS` | Remove duplicate quality declarations, check unique typed IDs and that the default matches an option. |
 | `ARCH_UNSUPPORTED_…` | Remove declarations for host behavior this runtime does not implement, descriptive metadata does not activate those APIs. |
 | `EXT_RUNTIME_FEATURE_…`, `EXT_PLAYBACK_PROVIDER` | The extension needs an unavailable host feature or lacks the playback-provider contract. Metadata-only extensions cannot supply automatic audio. |
@@ -1027,7 +936,7 @@ do not attach account tokens or signed stream URLs publicly.
 
 This runtime loads single-file JavaScript extensions that use
 `registerExtension(...)` and a separate `manifest.json`.
-It adapts playback providers to ArchiveTune's existing automatic audio
+It adapts playback providers to Strumma's existing automatic audio
 resolution. It does not add music search, home feeds, URL handlers, or new
 browsing destinations to the application.
 
@@ -1055,7 +964,7 @@ also fit the PNG size bound. Unsafe paths, duplicate entries, invalid metadata,
 and unknown required runtime features reject the staged import.
 
 An imported extension's `minAppVersion` refers to its originating host. It is retained as
-extension data, not compared numerically with ArchiveTune's version. Required
+extension data, not compared numerically with Strumma's version. Required
 runtime features determine host compatibility. This implementation recognizes
 `signedSession@3`, `sessionGrant@1`, `downloadSegments@1`,
 `preparedContext@1`, `appAttestation@1`, and `songContext@1`, `apiV3@1` is not implemented.
@@ -1065,19 +974,19 @@ runtime features determine host compatibility. This implementation recognizes
 Use the existing `.arch` envelope, checksums, `provider.js`, stable module ID,
 and capability-name array. Add the top-level field `"runtime": "extension"` and
 write `registerExtension(...)` in the entry script. The declared capabilities
-describe the resulting ArchiveTune provider: `searchTracks`,
+describe the resulting Strumma provider: `searchTracks`,
 `getTrackStreamUrl`, and any registered optional album/artist/playlist methods.
 The adapter supplies `getTrackStreamUrl` from the extension's `download` method.
 
-Select the runtime in the packager's **Edit metadata** action. **Edit settings /
-quality** then exposes `permissions` and `signedSession` declarations as well.
-The default `archivetune` runtime retains the `module.exports` contract and
+Set `"runtime": "extension"` in `manifest.json`; `permissions` and
+`signedSession` declarations then go in the `module` object.
+The default `strumma` runtime retains the `module.exports` contract and
 does not acquire these APIs. `.arch` minimum-version checks still refer to
-ArchiveTune even when the extension runtime is selected.
+Strumma even when the extension runtime is selected.
 
 ### Execution and host bindings
 
-| API or contract | ArchiveTune behavior |
+| API or contract | Strumma behavior |
 | --- | --- |
 | `registerExtension(object)` | Exactly one registration with callable track-search and download methods is required. |
 | `initialize(settings)` | Receives flat, typed setting values. Initialization runs when that engine's configuration changes, a returned `false` fails the operation. |
@@ -1092,7 +1001,7 @@ ArchiveTune even when the extension runtime is selected.
 | `http.clearCookies()` | Clears that installation's cookie jar. Cookies are isolated from application and YouTube accounts. |
 | `storage.get/set/remove/clear/keys` | Per-installation typed values, limited to 1 MiB and encrypted with an Android Keystore key. Requires `permissions.storage`. Import inspection uses disposable memory storage and permits no network requests. |
 | `utils` | SHA-256/SHA-1/MD5 digests, UTF-8 Base64, JSON helpers, UUIDs, app version/user agent, bounded sleep, remaining resolution time, and cancellation state. `randomUserAgent()` uses the application's user agent. |
-| `matching.compareStrings/compareDuration` | Normalized token similarity and duration proximity helpers. ArchiveTune's independent recording matcher remains the acceptance boundary. |
+| `matching.compareStrings/compareDuration` | Normalized token similarity and duration proximity helpers. Strumma's independent recording matcher remains the acceptance boundary. |
 | `session` | Host-owned signed requests, authentication status, and session clearing. Browser grants are completed through the application's callback, not by handing a session secret to JavaScript. |
 
 The existing URL, headers, encoding, typed-array, timer, and cancellation
@@ -1116,7 +1025,7 @@ Signed-session manifests must declare `signedSession.schemeLabel` using the
 protocol identifier supplied by their service. The host uses that value exactly,
 it does not substitute the application name or supply a default scheme label.
 If verification is required, it opens the service's HTTPS challenge with an
-ArchiveTune callback. The return must contain exactly one matching unexpired
+Strumma callback. The return must contain exactly one matching unexpired
 state and a grant or code. The host exchanges the grant and stores the session
 secret encrypted. Requests use the declared HMAC-SHA256 scheme, rolling time
 window, nonce, timestamp, and body digest. Expiring sessions use the declared
@@ -1137,7 +1046,7 @@ are rejected, timing information is not guessed from a list of URLs. Requires
 manifest, segment, and key requests.
 
 Tidal's standalone-file export can convert FLAC carried in MP4 into a `.flac`
-file. ArchiveTune's playback and offline downloads use Media3's container
+file. Strumma's playback and offline downloads use Media3's container
 extraction and cache instead: the compressed audio stays in its original
 container, with no conversion of the audio samples. The adapter stops before
 file tagging and standalone-file conversion. It does not expose arbitrary
@@ -1172,10 +1081,10 @@ target app/device before publishing compatibility claims.
   stream, and confirm that it returns `default` once your own recovery is exhausted.
 - Verify playback and applicable downloads against your real service.
 - Publish source, service requirements, supported qualities, version history,
-  and the ArchiveTune build/API versions you actually checked. Do not claim
+  and the Strumma build/API versions you actually checked. Do not claim
   compatibility based only on successful packaging or initialization.
 
-The implementation references are [package validation](modules/src/main/kotlin/moe/rukamori/archivetune/modules/ModulePackageReader.kt),
-[runtime and result normalization](modules/src/main/kotlin/moe/rukamori/archivetune/modules/ModuleRuntime.kt),
+The implementation references are [package validation](modules/src/main/kotlin/dev/akumaki/strumma/modules/ModulePackageReader.kt),
+[runtime and result normalization](modules/src/main/kotlin/dev/akumaki/strumma/modules/ModuleRuntime.kt),
 [host bindings](modules/src/main/assets/module-host.js), and
-[model/setting contracts](modules/src/main/kotlin/moe/rukamori/archivetune/modules/ModuleModels.kt).
+[model/setting contracts](modules/src/main/kotlin/dev/akumaki/strumma/modules/ModuleModels.kt).

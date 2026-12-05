@@ -1,0 +1,38 @@
+Strumma
+Copyright (C) 2026 Akumaki
+
+Strumma is a modified version of ArchiveTune.
+ArchiveTune Copyright (C) Rukamori and the ArchiveTune contributors.
+
+Akumaki modified this work in 2026. The changes include, among others:
+renaming the application, its package and its identifiers to Strumma;
+a new logo and launcher icons; removing the upstream network gatekeeper,
+upstream-hosted services, donation prompts and community links; making
+update checks, Discord Rich Presence, Listen Together and news
+configurable at build time; and bug fixes listed in the version history.
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see the LICENSE file.
+
+Source files that carry an "ArchiveTune (2026) / (C) Rukamori" header
+keep that notice as required by sections 4 and 5 of the license.
+
+Third-party components keep their own copyright notices and licenses,
+including the bundled JavaScript dependencies listed in
+morideobfuscator/javascript/package-lock.json. IconPack/LICENSE is the
+license of the ArchiveTune icon pack and is kept unchanged; the icons now
+in IconPack are original Strumma artwork by Akumaki.
+
+Strumma is not an official ArchiveTune release and is not endorsed by
+the ArchiveTune maintainers. The ArchiveTune name and logo are not used
+as branding for Strumma.

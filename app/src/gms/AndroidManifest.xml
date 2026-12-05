@@ -21,7 +21,7 @@
             android:name=".musicrecognition.MusicRecognitionCaptureActivity"
             android:excludeFromRecents="true"
             android:exported="false"
-            android:theme="@style/Theme.ArchiveTune.Transparent" />
+            android:theme="@style/Theme.Strumma.Transparent" />
 
         <service
             android:name=".musicrecognition.FloatingMusicRecognitionService"
@@ -31,7 +31,7 @@
 
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
-            android:value="moe.rukamori.archivetune.cast.ArchiveTuneCastOptionsProvider" />
+            android:value="dev.akumaki.strumma.cast.StrummaCastOptionsProvider" />
     </application>
 
 </manifest>
