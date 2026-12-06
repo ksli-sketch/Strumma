@@ -26,6 +26,9 @@ jobs:
       - name: Test helper scripts
         run: python -m unittest discover -s scripts/tests
 
+      - name: Check that a new release raises versionCode
+        run: python scripts/check_version_bump.py
+
       - name: Set up JDK 27
         uses: actions/setup-java@v6
         with:
@@ -57,7 +60,7 @@ jobs:
           fi
 
       - name: Run unit tests
-        run: ./gradlew --console=plain :app:testGmsMobileUniversalDebugUnitTest :core:test :modules:testDebugUnitTest
+        run: ./gradlew --console=plain :app:testGmsMobileUniversalDebugUnitTest :core:test :modules:testDebugUnitTest :lyrics:betterlyrics:test
 
       - name: Build and Lint Mobile Universal Debug APK
         shell: bash

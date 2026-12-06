@@ -3,7 +3,7 @@ name: Build APKs
 on:
   workflow_dispatch:
   push:
-    branches: [ 'main', 'dev' ]
+    branches: [ 'main' ]
     paths-ignore:
       - 'README.md'
       - 'fastlane/**'
@@ -87,7 +87,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
         with:
           cache-cleanup: on-success
-          cache-read-only: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev' }}
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
           
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -112,17 +112,6 @@ jobs:
           echo "gradle_task=assemble${DISTRIBUTION_CAP}${DEVICE_CAP}${ABI_CAP}Release" >> "$GITHUB_OUTPUT"
           echo "apk_name=app-${DISTRIBUTION}-${DEVICE}-${ABI}-release.apk" >> "$GITHUB_OUTPUT"
 
-      - name: Resolve build hash
-        id: build_hash
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ "${GITHUB_REF}" = "refs/heads/dev" ]; then
-            echo "value=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
-          else
-            echo "value=" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Build Release APK
         shell: bash
         run: |
@@ -146,7 +135,6 @@ jobs:
           DISCORD_APPLICATION_ID: ${{ vars.DISCORD_APPLICATION_ID }}
           TOGETHER_SERVER_URL: ${{ vars.TOGETHER_SERVER_URL }}
           NEWS_BASE_URL: ${{ vars.NEWS_BASE_URL }}
-          NIGHTLY_BUILD_HASH: ${{ steps.build_hash.outputs.value }}
 
       - name: Resolve release output directory
         id: release_dir
@@ -210,7 +198,7 @@ jobs:
         shell: bash
         env:
           RELEASE_DIR: ${{ steps.release_dir.outputs.release_dir }}
-          BUILD_TOOLS_VERSION: 35.0.0
+          BUILD_TOOLS_VERSION: 37.0.0
           KEYSTORE_B64: ${{ secrets.KEYSTORE }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           STORE_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -304,15 +292,3 @@ jobs:
           name: ${{ steps.variant.outputs.apk_name }}
           path: ${{ steps.release_dir.outputs.release_dir }}/out/${{ steps.variant.outputs.apk_name }}
           if-no-files-found: error
-
-  notifyUser:
-    name: Notify referenced issues
-    if: github.ref == 'refs/heads/dev' && github.actor != 'dependabot[bot]' && github.actor != 'renovate[bot]'
-    needs:
-      - build
-    uses: ./.github/workflows/notify_user.yml
-    permissions:
-      issues: write
-      pull-requests: write
-      contents: read
-    secrets: inherit

@@ -1,6 +1,6 @@
 # Strumma Privacy Notice
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ## Scope
 
@@ -67,13 +67,18 @@ The app declares the following Android permissions in the current manifest.
 | `RECORD_AUDIO`, `FOREGROUND_SERVICE_MICROPHONE` | Support music-recognition features (removed from the automotive build) |
 | `MODIFY_AUDIO_SETTINGS` | Apply audio effects such as the equalizer |
 | `BLUETOOTH_CONNECT`, and `BLUETOOTH` on Android 11 and below | Integrate with Bluetooth audio devices and playback controls |
-| `NEARBY_WIFI_DEVICES` (declared as not used for location), `ACCESS_LOCAL_NETWORK` | Find and connect to devices on the local network, such as for local Together sessions |
 | `VIBRATE` | Haptic feedback |
 | `RECEIVE_BOOT_COMPLETED` | Restore playback-related behavior after a device restart when supported by the app |
 | `WAKE_LOCK` | Keep playback-related work running when needed |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `FOREGROUND_SERVICE_DATA_SYNC` | Support background playback, downloads, and related foreground work |
 
-The Google Play services build (`gms`) also declares `REQUEST_INSTALL_PACKAGES` (installing app updates you download), `BLUETOOTH_SCAN`, `ACCESS_WIFI_STATE` and `CHANGE_WIFI_MULTICAST_STATE` (discovering cast devices), and `SYSTEM_ALERT_WINDOW` (the floating music-recognition button).
+The Google Play services build (`gms`) also declares:
+
+- `REQUEST_INSTALL_PACKAGES`: installing app updates you download.
+- `BLUETOOTH_SCAN` and `NEARBY_WIFI_DEVICES` (both declared as not used for location), `ACCESS_WIFI_STATE`, `CHANGE_WIFI_MULTICAST_STATE` and `ACCESS_LOCAL_NETWORK`: discovering Cast devices. When you open the Cast device picker, the app asks for `NEARBY_WIFI_DEVICES` on Android 13 to 16 and for `ACCESS_LOCAL_NETWORK` on Android 17 and later.
+- `SYSTEM_ALERT_WINDOW`: the floating music-recognition button.
+
+The automotive build removes all of these.
 
 If you deny a permission, the related feature may stop working or provide reduced functionality.
 
