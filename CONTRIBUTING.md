@@ -110,6 +110,8 @@ Releases are built and published by the "Bump to new version" workflow (`.github
 
 `scripts/check_version_bump.py` runs the same `versionCode` check on every pull request, so a forgotten `versionCode` shows up before the merge.
 
+Every pull request runs the **Pull request checks** job (`.github/workflows/build_pull_request.yml`): the helper-script tests, the `versionCode` check, the unit tests, a debug build and lint. Make it a required status check for `main`.
+
 Release notes are generated from the commit titles since the previous tag. Titles that start with `feat:`, `fix:`, `perf:`, `refactor:`, `docs:`, `build:` or `ci:` are sorted into sections; the rest are listed under "Other changes". You can edit the notes on the release page afterwards.
 
 The workflows need these repository secrets:
