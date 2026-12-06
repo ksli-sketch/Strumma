@@ -20,10 +20,11 @@ import io.ktor.websocket.WebSocketSession
 import io.ktor.websocket.close
 import io.ktor.websocket.readText
 import io.ktor.websocket.send
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.channels.ClosedReceiveChannelException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
@@ -70,6 +71,8 @@ class TogetherServer(
     private val hostDisplayName: String,
     initialSettings: TogetherRoomSettings,
     private val hostParticipantId: String = "host",
+    // How long a new connection has to send its hello before it is closed.
+    private val helloTimeoutMillis: Long = TogetherFrameLimits.HelloTimeoutMillis,
 ) {
     private val mutex = Mutex()
     private var settings: TogetherRoomSettings = initialSettings
@@ -100,7 +103,11 @@ class TogetherServer(
             if (engine != null) return
             engine =
                 embeddedServer(CIO, port = port, host = "0.0.0.0") {
-                    install(WebSockets)
+                    install(WebSockets) {
+                        // Anyone on the network can connect, and a frame is buffered at the size its header declares.
+                        // Until the session key is checked, only a frame the size of a hello is accepted.
+                        maxFrameSize = TogetherFrameLimits.BeforeJoin
+                    }
                     routing {
                         webSocket("/together") {
                             handleClient()
@@ -284,8 +291,11 @@ class TogetherServer(
     private suspend fun WebSocketSession.handleClient() {
         val helloText =
             try {
-                incoming.receive() as? Frame.Text
-            } catch (_: ClosedReceiveChannelException) {
+                withTimeoutOrNull(helloTimeoutMillis) { incoming.receive() } as? Frame.Text
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // The connection closed, or its first frame was larger than a hello can be.
                 null
             }
 
@@ -297,7 +307,7 @@ class TogetherServer(
             }.getOrNull()
 
         if (hello == null) {
-            close(CloseReason(CloseReason.Codes.CANNOT_ACCEPT, "Handshake required"))
+            runCatching { close(CloseReason(CloseReason.Codes.CANNOT_ACCEPT, "Handshake required")) }
             return
         }
 
@@ -322,6 +332,9 @@ class TogetherServer(
             close(CloseReason(CloseReason.Codes.CANNOT_ACCEPT, "Invalid session"))
             return
         }
+
+        // The guest holds the session key, so it may now send room states, which list the whole queue.
+        maxFrameSize = TogetherFrameLimits.AfterJoin
 
         val participantId = UUID.randomUUID().toString()
         val isPending = mutex.withLock { settings.requireHostApprovalToJoin }

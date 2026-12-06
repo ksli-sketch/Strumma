@@ -388,6 +388,8 @@ dependencies {
     implementation(libs.webkit)
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
+    // Listen Together LAN guests; already in the APK through the lyrics providers.
+    implementation(libs.ktor.client.cio)
     implementation(libs.ktor.serialization.json)
     implementation(libs.ktor.client.websockets)
     implementation(libs.ktor.server.core)

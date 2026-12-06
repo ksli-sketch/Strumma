@@ -50,7 +50,7 @@ Strumma does not silently forward your data to unrelated services. It only conta
 | ListenBrainz | Playback history or scrobble metadata and your ListenBrainz token | When ListenBrainz sync is enabled |
 | Discord Rich Presence | Current track, artist, album, images, configured URLs or labels for presence cards, and Discord OAuth tokens required by the official Social SDK | When the build has a Discord application configured and you enable Rich Presence |
 | GitHub | Update-check, commit-history, and contributor-list requests to the repository named in the build, and cached release metadata used to show new versions | When the build names a repository and the app checks for updates or you open the About or Updates screens |
-| Together | Display name, client ID, session code or keys, playback state, queue metadata, and room actions | When you host or join a Together session; online sessions also need a server configured in the build |
+| Together | Display name, client ID, session code or keys, playback state, queue metadata, and room actions | When you host or join a Together session; local sessions stay on your local network, and online sessions also need a server configured in the build |
 | News | A request for the news list and for the item you open | When the build names a news server and you open News |
 
 ## Android Permissions
@@ -114,6 +114,7 @@ You can control a significant amount of privacy-related behavior from the app an
 ## Security Notes and Limitations
 
 - The app's network security configuration does not permit cleartext HTTP, so network features use HTTPS. Servers configured at build time must use `https://` URLs.
+- Listen Together on a local network is the one exception. The host and its guests talk over unencrypted WebSockets (`ws://`), so other devices on the same network could read the session key, display names, and queue. Guests only connect to local-network IPv4 addresses (private, link-local, shared, or loopback ranges), never to hosts on the internet, and the host closes connections that do not present the session key.
 - The current Android manifest also enables Android audio playback capture. Under Android platform rules, compatible system features or authorized apps may be able to capture app audio playback.
 - This repository does not clearly document encryption at rest for the app database, preferences, or cache files, so this notice does not promise local encryption.
 - This notice is limited to what can be supported from the current repository contents. Third-party services and any Together or news server configured in a build may have their own logging, retention, and security practices.

@@ -43,13 +43,37 @@ object TogetherLink {
         if (trimmed.isBlank()) return null
 
         val asUri = runCatching { URI(trimmed) }.getOrNull()
-        if (asUri != null) {
-            decodeDeepLink(asUri)?.let { return it }
-            decodeWsUrl(asUri)?.let { return it }
-        }
+        val joinInfo = asUri?.let { decodeDeepLink(it) ?: decodeWsUrl(it) } ?: decodeCompact(trimmed)
+        // A LAN session is plain ws:// and opening a link joins it straight away, so the host has to be on the local
+        // network. Hosts only ever share their local IPv4 address.
+        return joinInfo?.takeIf { isLocalNetworkAddress(it.host) }
+    }
 
-        decodeCompact(trimmed)?.let { return it }
-        return null
+    /**
+     * Whether [host] is an IPv4 address on a local network: private (10/8, 172.16/12, 192.168/16), link-local
+     * (169.254/16), shared address space used by hotspots and VPNs (100.64/10) or loopback (127/8).
+     * Host names and every other address are refused.
+     */
+    fun isLocalNetworkAddress(host: String): Boolean {
+        val parts = host.split('.')
+        if (parts.size != 4) return false
+        val octets =
+            parts.map { part ->
+                // Digits only and no leading zeros, which some parsers read as octal.
+                if (part.isEmpty() || part.length > 3 || part.any { it !in '0'..'9' }) return false
+                if (part.length > 1 && part[0] == '0') return false
+                part.toInt().takeIf { it <= 255 } ?: return false
+            }
+        val first = octets[0]
+        val second = octets[1]
+        return when (first) {
+            10, 127 -> true
+            172 -> second in 16..31
+            192 -> second == 168
+            169 -> second == 254
+            100 -> second in 64..127
+            else -> false
+        }
     }
 
     private fun decodeDeepLink(uri: URI): TogetherJoinInfo? {
