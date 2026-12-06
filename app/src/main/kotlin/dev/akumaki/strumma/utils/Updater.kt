@@ -128,16 +128,23 @@ object Updater {
         }
     }
 
+    /**
+     * The release to offer as the latest one. Drafts are never offered. A release counts as stable only when GitHub
+     * does not mark it as a pre-release and its version has no pre-release part (such as `-beta.1`); pre-releases are
+     * offered only when there is no stable release. [AppUpdateUseCase][dev.akumaki.strumma.updates.AppUpdateUseCase]
+     * and [newerStableReleaseCount] judge releases the same way, so every update prompt names the same version.
+     */
     internal fun findLatestRelease(releases: List<ReleaseInfo>): ReleaseInfo? {
-        if (releases.isEmpty()) return null
+        val published = releases.filterNot { it.isDraft }
+        if (published.isEmpty()) return null
         val parsed =
-            releases.mapNotNull { release ->
+            published.mapNotNull { release ->
                 parseReleaseSemVerOrNull(release)?.let { version -> version to release }
             }
 
-        if (parsed.isEmpty()) return releases.firstOrNull()
+        if (parsed.isEmpty()) return published.firstOrNull()
 
-        val stable = parsed.filter { it.first.preRelease.isEmpty() }
+        val stable = parsed.filter { (version, release) -> version.preRelease.isEmpty() && !release.isPrerelease }
         val candidates = stable.ifEmpty { parsed }
         return candidates.maxWithOrNull(compareBy({ it.first }, { it.second.publishedAt }))?.second
     }
@@ -303,10 +310,7 @@ object Updater {
             latest
         }
 
-    suspend fun getCommitHistory(
-        count: Int = 20,
-        branch: String = "dev",
-    ): Result<List<GitCommit>> =
+    suspend fun getCommitHistory(count: Int = 20): Result<List<GitCommit>> =
         runCatchingCancellable {
             val repository = sourceRepository
             if (!isUpdaterDistribution || repository == null) {
@@ -315,7 +319,7 @@ object Updater {
 
             val response =
                 client
-                    .get("${repository.apiUrl}/commits?sha=${Uri.encode(branch)}&per_page=$count")
+                    .get(repository.recentCommitsApiUrl(count))
                     .bodyAsText()
             val jsonArray = JSONArray(response)
             val commits = mutableListOf<GitCommit>()

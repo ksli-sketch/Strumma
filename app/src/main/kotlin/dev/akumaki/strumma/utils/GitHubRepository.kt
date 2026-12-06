@@ -25,6 +25,12 @@ data class GitHubRepository(
         path: String,
     ): String = "https://raw.githubusercontent.com/$owner/$name/$branch/${path.trimStart('/')}"
 
+    /**
+     * The newest [count] commits. No branch is named, so GitHub lists the repository's default branch, whatever a
+     * fork calls it.
+     */
+    fun recentCommitsApiUrl(count: Int): String = "$apiUrl/commits?per_page=$count"
+
     companion object {
         private val OwnerPattern = Regex("^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
         private val NamePattern = Regex("^[A-Za-z0-9._-]{1,100}$")
