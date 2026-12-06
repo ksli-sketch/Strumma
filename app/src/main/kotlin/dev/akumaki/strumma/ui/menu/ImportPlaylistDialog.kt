@@ -163,7 +163,7 @@ fun ImportPlaylistDialog(
                         }
                     } catch (e: Exception) {
                         e.printStackTrace()
-                        showMessage(resources.getString(R.string.import_failed) + ": ${e.message ?: "Unknown error"}")
+                        showMessage(resources.getString(R.string.import_failed) + ": ${e.message ?: resources.getString(R.string.error_unknown)}")
                         withContext(Dispatchers.Main) {
                             resetState()
                             onDismiss()
@@ -264,7 +264,7 @@ fun ImportPlaylistDialog(
                                 }
                             } catch (e: Exception) {
                                 e.printStackTrace()
-                                showMessage(resources.getString(R.string.import_failed) + ": ${e.message ?: "Unknown error"}")
+                                showMessage(resources.getString(R.string.import_failed) + ": ${e.message ?: resources.getString(R.string.error_unknown)}")
                                 withContext(Dispatchers.Main) {
                                     resetState()
                                     onDismiss()
@@ -313,7 +313,7 @@ fun ImportPlaylistDialog(
                                 }
                             } catch (e: Exception) {
                                 e.printStackTrace()
-                                showMessage(resources.getString(R.string.import_failed) + ": ${e.message ?: "Unknown error"}")
+                                showMessage(resources.getString(R.string.import_failed) + ": ${e.message ?: resources.getString(R.string.error_unknown)}")
                                 withContext(Dispatchers.Main) {
                                     resetState()
                                     onDismiss()

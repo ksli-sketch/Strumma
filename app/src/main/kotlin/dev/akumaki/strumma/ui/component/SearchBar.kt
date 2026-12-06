@@ -71,6 +71,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -84,6 +85,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.util.lerp
+import dev.akumaki.strumma.R
 import dev.akumaki.strumma.constants.AppBarHeight
 import kotlin.math.max
 
@@ -273,6 +275,8 @@ private fun SearchBarInputField(
 ) {
     val coercedQuery = remember(query) { query.coerceTextRanges() }
     val focused = interactionSource.collectIsFocusedAsState().value
+    val searchDescription = stringResource(R.string.search)
+    val suggestionsAvailableDescription = stringResource(R.string.search_suggestions_available)
     val textColor =
         LocalTextStyle.current.color.takeOrElse {
             if (focused) colors.focusedTextColor else colors.unfocusedTextColor
@@ -314,9 +318,9 @@ private fun SearchBarInputField(
                             }
                         }
                     }.semantics {
-                        contentDescription = "Search"
+                        contentDescription = searchDescription
                         if (active) {
-                            stateDescription = "Suggestions available"
+                            stateDescription = suggestionsAvailableDescription
                         }
                     }.onKeyEvent {
                         if (it.key == Key.Enter) {
