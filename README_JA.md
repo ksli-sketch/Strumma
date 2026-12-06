@@ -15,6 +15,7 @@
   </p>
 
   <p>
+    <a href="#download"><b>ダウンロード</b></a> •
     <a href="#features"><b>機能</b></a> •
     <a href="#screenshots"><b>スクリーンショット</b></a> •
     <a href="#building"><b>ビルド</b></a> •
@@ -35,16 +36,47 @@ Strumma は **Akumaki** が制作しています。Rukamori および ArchiveTun
 
 ---
 
+## 📥 ダウンロード
+
+<a id="download"></a>
+
+お使いの端末に合った APK を[最新リリース](https://github.com/ksli-sketch/Strumma/releases/latest)からダウンロードしてください。Android 8.0 以降が必要です。
+
+| 端末 | ファイル |
+| --- | --- |
+| ほとんどのスマートフォンとタブレット | `app-gms-mobile-arm64-release.apk` |
+| どれを選べばよいかわからない場合 | `app-gms-mobile-universal-release.apk` |
+| Google Play 開発者サービスのない端末 | `app-foss-mobile-universal-release.apk` |
+| Android TV | `app-gms-tv-universal-release.apk` |
+| 古い 32 ビット端末 | `app-gms-mobile-armeabi-release.apk` |
+| x86 端末とエミュレーター | `app-gms-mobile-x86_64-release.apk` または `app-gms-mobile-x86-release.apk` |
+
+Google Play 開発者サービスを使わないビルドはキャストに対応しておらず、アプリ内でアップデートをダウンロードしません。
+
+Strumma は独自のアプリ ID（`dev.akumaki.strumma`）を持つため、ArchiveTune を置き換えず、別のアプリとしてインストールされます。
+
+**アップデート:** アプリはこのリポジトリの新しいリリースを確認します。インストール済みのバージョンが 2 リリース以上古くなると、続けて使う前にアップデートを求められます。
+
+**ダウンロードの検証:** すべてのリリース APK は同じ鍵で署名されています。署名証明書の SHA-256 フィンガープリントは次のとおりです。
+
+```
+B0:57:8E:E5:C0:12:A3:C3:48:56:2B:5F:03:DF:CA:A8:08:55:DD:B4:89:7A:8A:FF:06:20:53:C1:72:63:6B:2D
+```
+
+ファイルを確認するには、Android SDK のビルドツールに含まれる `apksigner verify --print-certs <ファイル名>.apk` を実行してください。同じ値がコロンなしの小文字で `certificate SHA-256 digest` として表示されます。
+
+---
+
 ## 📸 スクリーンショット
 
 <div align="center" id="screenshots">
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_2.jpg" alt="ライブ歌詞" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_4.jpg" alt="リスニング統計" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_5.jpg" alt="アーティスト" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_6.jpg" alt="アルバム" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_7.jpg" alt="プレイヤー" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_9.jpg" alt="設定" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_1.jpg" alt="「My top 50」プレイリスト" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_2.jpg" alt="プレイヤー" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_3.jpg" alt="YouTube Music のプレイリスト" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_4.jpg" alt="アーティスト" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_5.jpg" alt="リスニング統計" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_6.jpg" alt="ローマ字表記付きのライブ歌詞" width="30%" />
 
 </div>
 

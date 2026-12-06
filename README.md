@@ -15,6 +15,7 @@
   </p>
 
   <p>
+    <a href="#download"><b>Download</b></a> •
     <a href="#features"><b>Features</b></a> •
     <a href="#screenshots"><b>Screenshots</b></a> •
     <a href="#building"><b>Building</b></a> •
@@ -35,16 +36,47 @@ Strumma is created by **Akumaki**. It is a modified version of ArchiveTune, © R
 
 ---
 
+## 📥 Download
+
+<a id="download"></a>
+
+Download the APK for your device from the [latest release](https://github.com/ksli-sketch/Strumma/releases/latest). Strumma needs Android 8.0 or newer.
+
+| Device | File |
+| --- | --- |
+| Most phones and tablets | `app-gms-mobile-arm64-release.apk` |
+| Not sure | `app-gms-mobile-universal-release.apk` |
+| Without Google Play services | `app-foss-mobile-universal-release.apk` |
+| Android TV | `app-gms-tv-universal-release.apk` |
+| Older 32-bit devices | `app-gms-mobile-armeabi-release.apk` |
+| x86 devices and emulators | `app-gms-mobile-x86_64-release.apk` or `app-gms-mobile-x86-release.apk` |
+
+The build without Google Play services has no Cast support and doesn't download updates inside the app.
+
+Strumma has its own app ID (`dev.akumaki.strumma`), so it installs as a separate app and doesn't replace ArchiveTune.
+
+**Updates:** the app checks this repository for new releases. When your version is two or more releases behind, it asks you to update before you continue.
+
+**Verify the download:** every release APK is signed with the same key. The SHA-256 fingerprint of its signing certificate is:
+
+```
+B0:57:8E:E5:C0:12:A3:C3:48:56:2B:5F:03:DF:CA:A8:08:55:DD:B4:89:7A:8A:FF:06:20:53:C1:72:63:6B:2D
+```
+
+To check a file, run `apksigner verify --print-certs <file>.apk` from the Android SDK build tools. It prints the same value in lowercase, without colons, as `certificate SHA-256 digest`.
+
+---
+
 ## 📸 Screenshots
 
 <div align="center" id="screenshots">
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_2.jpg" alt="Live lyrics" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_4.jpg" alt="Listening statistics" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_5.jpg" alt="Artist" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_6.jpg" alt="Album" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_7.jpg" alt="Player" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_9.jpg" alt="Settings" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_1.jpg" alt="My top 50 playlist" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_2.jpg" alt="Player" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_3.jpg" alt="YouTube Music playlist" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_4.jpg" alt="Artist" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_5.jpg" alt="Listening statistics" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_6.jpg" alt="Live lyrics with romanization" width="30%" />
 
 </div>
 
