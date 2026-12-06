@@ -57,7 +57,7 @@ The app has three flavor dimensions: distribution (`gms`, `foss`), device (`mobi
 | --- | --- |
 | `./gradlew :app:assembleGmsMobileUniversalDebug` | Debug APK for phones, all ABIs |
 | `./gradlew :app:assembleFossMobileArm64Release` | Release APK without Google Play services, arm64 only |
-| `./gradlew :app:testGmsMobileUniversalDebugUnitTest :core:test` | Unit tests |
+| `./gradlew :app:testGmsMobileUniversalDebugUnitTest :core:test :modules:testDebugUnitTest :lyrics:betterlyrics:test` | Unit tests |
 | `./gradlew :app:lintGmsMobileUniversalDebug` | Android lint |
 | `python3 -m unittest discover -s scripts/tests` | Tests for the Python helper scripts |
 
@@ -99,6 +99,30 @@ The alternative launcher icons are generated at build time from `IconPack/svg` a
 2. Add a unit test for every bug you fix where the code can be tested on the JVM.
 3. Keep the copyright header at the top of every Kotlin file you edit. New files carry the Strumma header.
 4. Describe what changed and why in the pull request.
+
+## Releasing
+
+Releases are built and published by the "Bump to new version" workflow (`.github/workflows/release.yml`).
+
+1. In `app/build.gradle.kts`, raise `versionCode` by one and set `versionName` to the new version, for example `16.1.1`.
+2. Merge the change to `main`. The workflow starts when a push to `main` changes `app/build.gradle.kts`, and publishes a release only when no `v<versionName>` tag exists yet. To start it by hand, open the workflow in the Actions tab and choose **Run workflow**.
+3. The workflow checks that `versionCode` is higher than in the latest `v*` tag, builds the universal APK twice to confirm the build is reproducible, signs the seven APKs and publishes them as release `v<versionName>`.
+
+`scripts/check_version_bump.py` runs the same `versionCode` check on every pull request, so a forgotten `versionCode` shows up before the merge.
+
+Release notes are generated from the commit titles since the previous tag. Titles that start with `feat:`, `fix:`, `perf:`, `refactor:`, `docs:`, `build:` or `ci:` are sorted into sections; the rest are listed under "Other changes". You can edit the notes on the release page afterwards.
+
+The workflows need these repository secrets:
+
+| Secret | Contents |
+| --- | --- |
+| `KEYSTORE` | The release keystore, base64-encoded |
+| `KEY_ALIAS` | The key's alias in the keystore |
+| `KEYSTORE_PASSWORD` | The keystore password |
+| `KEY_PASSWORD` | The key password. PKCS12 keystores use the keystore password instead, and the workflow ignores this value for them. |
+| `RELEASE_PAT` | A fine-grained personal access token for this repository with read and write access to Contents. The release workflow uses it to push translation credits and create the release. It stops working when the token expires. |
+
+Keep a backup of the keystore and its passwords outside the repository. Updates must be signed with the same key, so if it is lost, users have to uninstall the app to install a release signed with a new key.
 
 ## Troubleshooting
 

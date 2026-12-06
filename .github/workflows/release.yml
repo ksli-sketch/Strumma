@@ -45,6 +45,10 @@ jobs:
             echo "version_changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Check that the release raises versionCode
+        if: steps.check_version.outputs.version_changed == 'true'
+        run: python3 scripts/check_version_bump.py
+
       - name: Debug output
         run: |
           echo "version_changed: ${{ steps.check_version.outputs.version_changed }}"
@@ -481,7 +485,7 @@ jobs:
           configurationJson: |
             {
               "template": "# Changelog\n\n#{{CHANGELOG}}\n\n<details>\n<summary>Other changes</summary>\n\n#{{UNCATEGORIZED}}\n</details>\n",
-              "pr_template": "- #{{TITLE}} — by @#{{AUTHOR}}",
+              "pr_template": "- #{{TITLE}}",
               "categories": [
                 { "title": "## Features", "labels": ["feat", "feature"] },
                 { "title": "## Fixes", "labels": ["fix", "bug"] },

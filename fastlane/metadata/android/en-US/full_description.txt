@@ -1,4 +1,4 @@
-A cute and modern music player for YouTube Music and local music.
+Your music, beautifully played. Strumma is a private, customizable player for YouTube Music and the music stored on your device.
 
 Listen to <b>YouTube Music</b> and music stored on your device, with live synced lyrics, music recognition, dynamic themes, listening statistics, extensive customization, Discord Rich Presence, widgets, and more.
 
