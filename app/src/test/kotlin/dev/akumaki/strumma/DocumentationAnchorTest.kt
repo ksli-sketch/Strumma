@@ -62,6 +62,23 @@ class DocumentationAnchorTest {
         assertTrue("Links to missing sections:\n" + broken.joinToString("\n"), broken.isEmpty())
     }
 
+    @Test
+    fun inPageLinksResolveToAnchorsInTheSameDocument() {
+        val documents = root.listFiles().orEmpty().filter { it.isFile && it.extension == "md" }.sortedBy { it.name }
+        assertTrue("Expected README.md to be found in ${root.path}", documents.any { it.name == "README.md" })
+        val broken =
+            documents.flatMap { document ->
+                val anchors = headingSlugs(document)
+                inPageLinkPattern.findAll(document.readText()).mapNotNull { match ->
+                    val anchor = match.groupValues[1].ifEmpty { match.groupValues[2] }
+                    if (anchor in anchors) null else "${document.name}: #$anchor"
+                }.toList()
+            }
+        assertTrue("In-page links to missing anchors:\n" + broken.joinToString("\n"), broken.isEmpty())
+    }
+
+    private val inPageLinkPattern = Regex("""href="#([A-Za-z0-9_-]+)"|\]\(#([A-Za-z0-9_-]+)\)""")
+
     private companion object {
         fun slug(heading: String): String =
             heading

@@ -15,6 +15,7 @@
   </p>
 
   <p>
+    <a href="#download"><b>Download</b></a> •
     <a href="#features"><b>Features</b></a> •
     <a href="#screenshots"><b>Screenshots</b></a> •
     <a href="#building"><b>Building</b></a> •
@@ -32,6 +33,37 @@ Strumma is created by **Akumaki**. It is a modified version of ArchiveTune, © R
 
 > [!IMPORTANT]
 > **Geographic availability:** If YouTube Music is not supported in your region, a VPN or proxy set to a supported region is required for initial data fetching.
+
+---
+
+## 📥 Download
+
+<a id="download"></a>
+
+Download the APK for your device from the [latest release](https://github.com/ksli-sketch/Strumma/releases/latest). Strumma needs Android 8.0 or newer.
+
+| Device | File |
+| --- | --- |
+| Most phones and tablets | `app-gms-mobile-arm64-release.apk` |
+| Not sure | `app-gms-mobile-universal-release.apk` |
+| Without Google Play services | `app-foss-mobile-universal-release.apk` |
+| Android TV | `app-gms-tv-universal-release.apk` |
+| Older 32-bit devices | `app-gms-mobile-armeabi-release.apk` |
+| x86 devices and emulators | `app-gms-mobile-x86_64-release.apk` or `app-gms-mobile-x86-release.apk` |
+
+The build without Google Play services has no Cast support and doesn't download updates inside the app.
+
+Strumma has its own app ID (`dev.akumaki.strumma`), so it installs as a separate app and doesn't replace ArchiveTune.
+
+**Updates:** the app checks this repository for new releases. When your version is two or more releases behind, it asks you to update before you continue.
+
+**Verify the download:** every release APK is signed with the same key. The SHA-256 fingerprint of its signing certificate is:
+
+```
+B0:57:8E:E5:C0:12:A3:C3:48:56:2B:5F:03:DF:CA:A8:08:55:DD:B4:89:7A:8A:FF:06:20:53:C1:72:63:6B:2D
+```
+
+To check a file, run `apksigner verify --print-certs <file>.apk` from the Android SDK build tools. It prints the same value in lowercase, without colons, as `certificate SHA-256 digest`.
 
 ---
 
