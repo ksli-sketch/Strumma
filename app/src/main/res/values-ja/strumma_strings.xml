@@ -413,7 +413,6 @@
     <string name="navigation_bar_mode">ナビゲーションバーモード</string>
     <string name="navigation_bar_mode_connected">接続済み</string>
     <string name="navigation_bar_mode_standalone">スタンドアロン</string>
-    <string name="navigation_bar_mode_apple_music" translatable="false">Apple Music</string>
     <string name="navigation_bar_background_apple_music">Apple Music モードは独自のガラス背景を使用します</string>
     <string name="acrylic">アクリル</string>
     <string name="glass">ガラス</string>
@@ -733,8 +732,6 @@
     <string name="theme_import_failed_desc">このファイルは有効な Strumma テーマではありません。</string>
     <string name="theme_hex_invalid">#ED5564 のように 6 桁または 8 桁の 16 進数を使用します</string>
     <string name="theme_seed_colors_desc">ロールを選択してシードカラーを編集します</string>
-    <string name="theme_editor_mode_hsv" translatable="false">HSV</string>
-    <string name="theme_editor_mode_rgb" translatable="false">RGB</string>
     <string name="theme_channel_hue">色相</string>
     <string name="theme_channel_saturation">彩度</string>
     <string name="theme_channel_red">赤</string>
@@ -918,7 +915,6 @@
     <string name="canvas_settings_update_failed">キャンバス設定を更新できませんでした</string>
     <string name="media_info_empty">情報はありません</string>
     <string name="media_info_load_error">この情報を読み込めませんでした</string>
-    <string name="media_info_itag" translatable="false">イタグ</string>
     <string name="media_info_copy_id">IDをコピーする</string>
     <string name="media_info_show_more">もっと見る</string>
     <string name="media_info_show_less">表示を少なくする</string>
