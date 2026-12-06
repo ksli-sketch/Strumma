@@ -1159,4 +1159,28 @@
     <string name="media_notification_reset_done">Notification settings reset</string>
     <string name="media_notification_settings_load_failed">Couldn\'t load notification settings</string>
     <string name="media_notification_settings_save_failed">Couldn\'t save notification settings</string>
+    <string name="search_suggestions_available">Suggestions available</string>
+    <string name="network_back_online">Back online</string>
+    <string name="queue_selection">Selection</string>
+    <string name="queue_mix_from_playlist">Mix from Playlist</string>
+    <plurals name="lyrics_provider_hits">
+        <item quantity="one">%d hit</item>
+        <item quantity="other">%d hits</item>
+    </plurals>
+    <string name="glow_animated">Glow Animated</string>
+    <string name="player_by_artists">by - %1$s</string>
+    <string name="import_playlist_no_songs">No songs found. Invalid file, or perhaps no song matches were found.</string>
+    <plurals name="redownloading_offline_songs">
+        <item quantity="one">Re-downloading %d offline song…</item>
+        <item quantity="other">Re-downloading %d offline songs…</item>
+    </plurals>
+    <string name="lyrics_animation_tuning">Animation Tuning</string>
+    <string name="lyrics_line_bounce">Line Bounce Effect</string>
+    <string name="lyrics_line_bounce_description">Enable bounce animation for line-synced (LRC) lyrics</string>
+    <string name="lyrics_bounce_amplitude">Bounce Amplitude</string>
+    <string name="lyrics_bounce_amplitude_description">Adjust the bounce effect when a word is sung (%1$d%%)</string>
+    <string name="lyrics_glow_intensity">Glow Intensity</string>
+    <string name="lyrics_glow_intensity_description">Adjust the glow brightness of the sung word (%1$d%%)</string>
+    <string name="lyrics_fill_transition">Fill Transition Smoothness</string>
+    <string name="lyrics_fill_transition_description">Adjust the gradient edge width of the liquid fill effect (%1$d dp)</string>
 </resources>

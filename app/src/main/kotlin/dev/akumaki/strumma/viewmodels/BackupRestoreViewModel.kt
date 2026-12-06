@@ -956,7 +956,7 @@ class BackupRestoreViewModel
                 Toast
                     .makeText(
                         context,
-                        "No songs found. Invalid file, or perhaps no song matches were found.",
+                        R.string.import_playlist_no_songs,
                         Toast.LENGTH_SHORT,
                     ).show()
             }
@@ -1011,7 +1011,7 @@ class BackupRestoreViewModel
                 Toast
                     .makeText(
                         context,
-                        "No songs found. Invalid file, or perhaps no song matches were found.",
+                        R.string.import_playlist_no_songs,
                         Toast.LENGTH_SHORT,
                     ).show()
             }

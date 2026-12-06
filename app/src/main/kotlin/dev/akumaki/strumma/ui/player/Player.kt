@@ -2431,7 +2431,7 @@ private fun LittlePlayerContent(
                             label = "little_artists",
                         ) { artistLine ->
                             Text(
-                                text = "by - $artistLine",
+                                text = stringResource(R.string.player_by_artists, artistLine),
                                 color = secondaryColor,
                                 style = MaterialTheme.typography.bodyMedium,
                                 maxLines = 1,

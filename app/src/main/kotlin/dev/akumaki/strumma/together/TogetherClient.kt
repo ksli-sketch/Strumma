@@ -9,6 +9,8 @@ package dev.akumaki.strumma.together
 
 import androidx.compose.runtime.Immutable
 import io.ktor.client.HttpClient
+import io.ktor.client.engine.cio.CIO
+import io.ktor.client.engine.cio.endpoint
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.websocket.WebSockets
 import io.ktor.client.plugins.websocket.webSocket
@@ -103,21 +105,44 @@ class TogetherClient(
     clientId: String = UUID.randomUUID().toString(),
     private val bearerToken: String? = null,
 ) {
-    private val client =
-        HttpClient(OkHttp) {
-            engine {
-                config {
-                    connectTimeout(15, TimeUnit.SECONDS)
-                    readTimeout(30, TimeUnit.SECONDS)
-                    writeTimeout(15, TimeUnit.SECONDS)
-                    pingInterval(25, TimeUnit.SECONDS)
-                    retryOnConnectionFailure(true)
+    // Online sessions use TLS through OkHttp, which applies the app's network security policy.
+    private val remoteClientDelegate =
+        lazy {
+            HttpClient(OkHttp) {
+                engine {
+                    config {
+                        connectTimeout(15, TimeUnit.SECONDS)
+                        readTimeout(30, TimeUnit.SECONDS)
+                        writeTimeout(15, TimeUnit.SECONDS)
+                        pingInterval(25, TimeUnit.SECONDS)
+                        retryOnConnectionFailure(true)
+                    }
+                }
+                install(WebSockets) {
+                    pingIntervalMillis = 25_000
                 }
             }
-            install(WebSockets) {
-                pingIntervalMillis = 25_000
+        }
+    private val remoteClient by remoteClientDelegate
+
+    // A LAN host serves plain ws:// on the local network. The app's network security policy forbids cleartext,
+    // and OkHttp enforces it, so LAN sessions open their own sockets through CIO. They only connect to
+    // local-network addresses (TogetherLink.isLocalNetworkAddress) and never send a bearer token.
+    private val localClientDelegate =
+        lazy {
+            HttpClient(CIO) {
+                engine {
+                    endpoint {
+                        connectTimeout = 15_000
+                    }
+                }
+                install(WebSockets) {
+                    pingIntervalMillis = 25_000
+                    maxFrameSize = TogetherFrameLimits.AfterJoin
+                }
             }
         }
+    private val localClient by localClientDelegate
 
     private val scope = CoroutineScope(externalScope.coroutineContext + SupervisorJob())
 
@@ -141,40 +166,33 @@ class TogetherClient(
             disconnect()
             _state.value = TogetherClientState.Connecting(joinInfo)
 
-            val wsUrl = joinInfo.toWebSocketUrl()
-            val urls = listOfNotNull(wsUrl, alternateWebSocketSchemeOrNull(wsUrl)).distinct()
-
-            val token = normalizedBearerToken
-
-            var lastError: Throwable? = null
-            for (candidate in urls) {
-                try {
-                    client.webSocket(
-                        urlString = candidate,
-                        request = {
-                            if (token != null) header("Authorization", "Bearer $token")
-                        },
-                    ) {
-                        session = this
-                        val hello =
-                            ClientHello(
-                                protocolVersion = TogetherProtocolVersion,
-                                sessionId = joinInfo.sessionId,
-                                sessionKey = joinInfo.sessionKey,
-                                clientId = clientId,
-                                displayName = displayName.trim(),
-                            )
-                        send(TogetherJson.json.encodeToString(TogetherMessage.serializer(), hello))
-                        _state.value = TogetherClientState.Connected(joinInfo)
-                        runLoop(this, joinInfo.sessionId)
+            // The host only serves plain ws://, so there is no wss:// address to try after this one.
+            val failure =
+                if (!TogetherLink.isLocalNetworkAddress(joinInfo.host)) {
+                    IllegalArgumentException("${joinInfo.host} is not on the local network")
+                } else {
+                    try {
+                        localClient.webSocket(urlString = joinInfo.toWebSocketUrl()) {
+                            session = this
+                            val hello =
+                                ClientHello(
+                                    protocolVersion = TogetherProtocolVersion,
+                                    sessionId = joinInfo.sessionId,
+                                    sessionKey = joinInfo.sessionKey,
+                                    clientId = clientId,
+                                    displayName = displayName.trim(),
+                                )
+                            send(TogetherJson.json.encodeToString(TogetherMessage.serializer(), hello))
+                            _state.value = TogetherClientState.Connected(joinInfo)
+                            runLoop(this, joinInfo.sessionId)
+                        }
+                        return@launch
+                    } catch (t: Throwable) {
+                        t
                     }
-                    return@launch
-                } catch (t: Throwable) {
-                    lastError = t
                 }
-            }
 
-            _events.tryEmit(TogetherClientEvent.Error(connectionFailureMessage(lastError), lastError))
+            _events.tryEmit(TogetherClientEvent.Error(connectionFailureMessage(failure), failure))
             _state.value = TogetherClientState.Idle
         }
     }
@@ -196,7 +214,7 @@ class TogetherClient(
             var lastError: Throwable? = null
             for (candidate in urls) {
                 try {
-                    client.webSocket(
+                    remoteClient.webSocket(
                         urlString = candidate,
                         request = {
                             if (token != null) header("Authorization", "Bearer $token")
@@ -283,6 +301,20 @@ class TogetherClient(
         session = null
         selfParticipantId = null
         _state.value = TogetherClientState.Idle
+    }
+
+    /**
+     * Disconnects, stops a join that is still in progress and releases the HTTP clients. A closed client cannot connect
+     * again.
+     */
+    suspend fun close() {
+        disconnect()
+        // Closing an HttpClient lets requests in flight carry on, so a join still waiting for the host would keep its
+        // connection open after the session stopped. Cancelling this client's coroutines ends it; waiting for them
+        // also means no client can be created after the checks below.
+        checkNotNull(scope.coroutineContext[Job]).cancelAndJoin()
+        if (localClientDelegate.isInitialized()) localClient.close()
+        if (remoteClientDelegate.isInitialized()) remoteClient.close()
     }
 
     fun requestControl(

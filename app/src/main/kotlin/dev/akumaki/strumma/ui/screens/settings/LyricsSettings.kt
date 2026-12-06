@@ -1136,7 +1136,7 @@ private fun PaxsenixProviderRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "${providerStats.hits} hits",
+                text = pluralStringResource(R.plurals.lyrics_provider_hits, providerStats.hits, providerStats.hits),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

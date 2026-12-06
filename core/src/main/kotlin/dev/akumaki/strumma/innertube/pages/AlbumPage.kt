@@ -96,6 +96,12 @@ data class AlbumPage(
                 ?.toIntOrNull()
         }
 
+        /** Whether the album header shows the explicit badge next to the album type and year. */
+        fun isExplicit(response: BrowseResponse): Boolean =
+            getHeader(response)
+                ?.subtitleBadge
+                ?.any { it.musicInlineBadgeRenderer?.icon?.iconType == "MUSIC_EXPLICIT_BADGE" } == true
+
         fun getThumbnailInfo(response: BrowseResponse): Thumbnail? =
             response.background?.musicThumbnailRenderer?.getBestThumbnail()
                 ?: getHeader(response)?.thumbnail?.musicThumbnailRenderer?.getBestThumbnail()

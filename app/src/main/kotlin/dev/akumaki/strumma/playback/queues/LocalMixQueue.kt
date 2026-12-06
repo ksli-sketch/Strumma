@@ -20,6 +20,8 @@ import dev.akumaki.strumma.models.MediaMetadata
 class LocalMixQueue(
     private val database: MusicDatabase,
     private val playlistId: String,
+    // Shown in the player as the name of the queue, so callers pass a translated string.
+    private val title: String,
     private val maxMixSize: Int = 500,
 ) : Queue {
     override val preloadItem: MediaMetadata? = null
@@ -45,7 +47,7 @@ class LocalMixQueue(
 
             if (finalMix.isNotEmpty()) {
                 return@withContext Queue.Status(
-                    title = "Mix from Playlist",
+                    title = title,
                     items = finalMix.map { it.toMediaItem() },
                     mediaItemIndex = 0,
                 )
@@ -53,7 +55,7 @@ class LocalMixQueue(
 
             val seedSongId =
                 playlistSongIds.firstOrNull()
-                    ?: return@withContext Queue.Status(title = "Mix from Playlist", items = emptyList(), mediaItemIndex = 0)
+                    ?: return@withContext Queue.Status(title = title, items = emptyList(), mediaItemIndex = 0)
 
             val nextResult = YouTube.next(WatchEndpoint(videoId = seedSongId)).getOrNull()
             val fromNext =
@@ -81,7 +83,7 @@ class LocalMixQueue(
                     .take(maxMixSize)
 
             Queue.Status(
-                title = "Mix from Playlist",
+                title = title,
                 items = onlineMix,
                 mediaItemIndex = 0,
             )

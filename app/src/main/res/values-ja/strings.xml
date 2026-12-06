@@ -382,10 +382,10 @@
     <plurals name="minute">
         <item quantity="other">%d分</item>
     </plurals>
-    <string name="error_no_stream" translatable="false">利用可能なストリームがありません</string>
+    <string name="error_no_stream">利用可能なストリームがありません</string>
     <string name="error_no_internet">ネットワーク接続がありません</string>
-    <string name="error_timeout" translatable="false">タイムアウト</string>
-    <string name="error_malformed_stream" translatable="false">ソースエラー</string>
+    <string name="error_timeout">タイムアウト</string>
+    <string name="error_malformed_stream">ソースエラー</string>
     <string name="error_unknown">不明なエラー</string>
     <string name="action_like">いいね</string>
     <string name="action_remove_like">いいねを削除</string>
@@ -584,19 +584,18 @@
     <string name="action_login">ログイン</string>
     <string name="login">ログイン</string>
     <string name="not_logged_in">ログインしていません</string>
-    <string name="playback_confirmation_required" translatable="false">再生確認が必要です</string>
-    <string name="playback_requires_youtube_music_confirmation" translatable="false">YouTube Music で再生を確認し、Strumma に戻ります。</string>
-    <string name="playback_login_refresh_required" translatable="false">YouTube Music のログインを更新する</string>
-    <string name="playback_requires_youtube_music_login_refresh" translatable="false">YouTube Music のログインを更新してから、Strumma に戻ります。</string>
-    <string name="playback_error_unknown" translatable="false">不明なエラー</string>
-    <string name="playback_error_no_internet" translatable="false">ネットワーク接続がありません</string>
-    <string name="playback_error_details" translatable="false">詳細</string>
+    <string name="playback_confirmation_required">再生確認が必要です</string>
+    <string name="playback_requires_youtube_music_confirmation">YouTube Music で再生を確認し、Strumma に戻ります。</string>
+    <string name="playback_login_refresh_required">YouTube Music のログインを更新する</string>
+    <string name="playback_requires_youtube_music_login_refresh">YouTube Music のログインを更新してから、Strumma に戻ります。</string>
+    <string name="playback_error_unknown">不明なエラー</string>
+    <string name="playback_error_no_internet">ネットワーク接続がありません</string>
+    <string name="playback_error_details">詳細</string>
     <string name="playback_error_reporting_hint">この問題をサポート サーバーまたはグループに報告する前に、最新リリースに更新して再試行してください。</string>
-    <string name="playback_error_app_version" translatable="false">アプリのバージョン: %1$s (%2$d)</string>
-    <string name="playback_error_code" translatable="false">コード</string>
-    <string name="playback_error_http" translatable="false">HTTP</string>
-    <string name="playback_error_message" translatable="false">メッセージ</string>
-    <string name="playback_error_cause" translatable="false">原因</string>
+    <string name="playback_error_app_version">アプリのバージョン: %1$s (%2$d)</string>
+    <string name="playback_error_code">コード</string>
+    <string name="playback_error_message">メッセージ</string>
+    <string name="playback_error_cause">原因</string>
     <string name="playback_error_decoder_title">このトラックをデコードできません</string>
     <string name="playback_error_http_title">サーバーエラー</string>
     <string name="playback_error_hint_no_internet">Wi-Fi またはモバイル データ接続を確認して、もう一度試してください。</string>
@@ -636,7 +635,6 @@
     <string name="enable_youlyplus_lyrics">YouLyPlus の歌詞を有効にする</string>
     <string name="enable_binimum_lyrics">ビニマムの歌詞を有効にする</string>
     <string name="enable_lrcred_lyrics">lrc.red の歌詞を有効にする</string>
-    <string name="binimum_lyrics" translatable="false">ビニマム 歌詞</string>
     <string name="enable_unison_lyrics">ユニゾン歌詞を有効にする</string>
     <string name="enable_simpmusic_lyrics">SimpMusic の歌詞を有効にする</string>
     <string name="enable_megalobiz_lyrics">Megalobiz の歌詞を有効にする</string>

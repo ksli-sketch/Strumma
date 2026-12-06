@@ -16,6 +16,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavController
+import dev.akumaki.strumma.R
 import dev.akumaki.strumma.models.MediaMetadata
 import dev.akumaki.strumma.ui.component.BottomSheetState
 import dev.akumaki.strumma.ui.utils.navigateToAlbum
@@ -80,13 +81,13 @@ fun rememberPlayerTitleActions(
                 clipboardManager.setPrimaryClip(
                     ClipData.newPlainText("Copied Title", mediaMetadata.title)
                 )
-                Toast.makeText(context, "Copied Title", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
             },
             onCopyArtists = {
                 clipboardManager.setPrimaryClip(
                     ClipData.newPlainText("Copied Artist", artistLine)
                 )
-                Toast.makeText(context, "Copied Artist", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
             },
         )
     }

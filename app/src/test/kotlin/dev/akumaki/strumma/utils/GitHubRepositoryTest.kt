@@ -24,6 +24,15 @@ class GitHubRepositoryTest {
     }
 
     @Test
+    fun recentCommitsComeFromTheDefaultBranch() {
+        val repository = GitHubRepository.parseOrNull("octo-org", "Strumma")!!
+
+        // Naming a branch the repository does not have (the update screen once asked for "dev") makes GitHub answer
+        // 404, so no branch is named and GitHub uses the default branch.
+        assertEquals("https://api.github.com/repos/octo-org/Strumma/commits?per_page=30", repository.recentCommitsApiUrl(30))
+    }
+
+    @Test
     fun rejectsMissingOrMalformedCoordinates() {
         assertNull(GitHubRepository.parseOrNull("", "Strumma"))
         assertNull(GitHubRepository.parseOrNull("owner", " "))

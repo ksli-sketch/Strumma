@@ -6300,7 +6300,7 @@ class MusicService :
         togetherPendingGuestControl = null
 
         try {
-            togetherClient?.disconnect()
+            togetherClient?.close()
         } catch (_: Exception) {
         }
         togetherClient = null

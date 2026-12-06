@@ -574,7 +574,7 @@ fun ArtistScreen(
                                                 } else {
                                                     playerConnection.playQueue(
                                                         ListQueue(
-                                                            title = libraryArtist?.artist?.name ?: "Unknown Artist",
+                                                            title = libraryArtist?.artist?.name ?: resources.getString(R.string.unknown_artist),
                                                             items = librarySongs.map { it.toMediaItem() },
                                                             startIndex = index,
                                                         ),

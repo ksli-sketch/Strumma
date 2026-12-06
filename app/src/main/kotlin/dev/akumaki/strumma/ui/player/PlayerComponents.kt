@@ -3978,7 +3978,7 @@ fun PlayerBackground(
                         Box(modifier = Modifier.fillMaxSize()) {
                             AsyncImage(
                                 model = thumbnailUrl.highRes(),
-                                contentDescription = "Blurred background",
+                                contentDescription = null,
                                 contentScale = ContentScale.Crop,
                                 modifier =
                                     Modifier.fillMaxSize().let {
@@ -4087,7 +4087,7 @@ fun PlayerBackground(
                         Box(modifier = Modifier.fillMaxSize()) {
                             AsyncImage(
                                 model = thumbnailUrl.highRes(),
-                                contentDescription = "Blurred background",
+                                contentDescription = null,
                                 contentScale = ContentScale.Crop,
                                 modifier =
                                     Modifier.fillMaxSize().let {
@@ -4156,7 +4156,7 @@ fun PlayerBackground(
 
                             AsyncImage(
                                 model = Uri.parse(uri),
-                                contentDescription = "Custom background",
+                                contentDescription = null,
                                 contentScale = ContentScale.Crop,
                                 modifier =
                                     Modifier.fillMaxSize().let {
@@ -4670,7 +4670,7 @@ fun V10PlayerContent(
                 field = field,
                 size = 44.dp
             ) {
-                Icon(painter = painterResource(R.drawable.expand_more), contentDescription = "Collapse", modifier = Modifier.size(26.dp))
+                Icon(painter = painterResource(R.drawable.expand_more), contentDescription = stringResource(R.string.player_collapse), modifier = Modifier.size(26.dp))
             }
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -4699,7 +4699,7 @@ fun V10PlayerContent(
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Icon(
                                     painter = painterResource(R.drawable.bedtime),
-                                    contentDescription = "Sleep timer",
+                                    contentDescription = stringResource(R.string.sleep_timer),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -4712,7 +4712,7 @@ fun V10PlayerContent(
                         field = accent,
                         size = 44.dp
                     ) {
-                        Icon(painter = painterResource(R.drawable.bedtime), contentDescription = "Sleep timer", modifier = Modifier.size(22.dp))
+                        Icon(painter = painterResource(R.drawable.bedtime), contentDescription = stringResource(R.string.sleep_timer), modifier = Modifier.size(22.dp))
                     }
                 }
 
@@ -4722,7 +4722,7 @@ fun V10PlayerContent(
                     field = field,
                     size = 44.dp
                 ) {
-                    Icon(painter = painterResource(R.drawable.lyrics), contentDescription = "Lyrics", modifier = Modifier.size(22.dp))
+                    Icon(painter = painterResource(R.drawable.lyrics), contentDescription = stringResource(R.string.lyrics), modifier = Modifier.size(22.dp))
                 }
                 EditorialCircleButton(
                     onClick = onMenuClick,
@@ -4730,7 +4730,7 @@ fun V10PlayerContent(
                     field = field,
                     size = 44.dp
                 ) {
-                    Icon(painter = painterResource(R.drawable.more_vert), contentDescription = "More", modifier = Modifier.size(22.dp))
+                    Icon(painter = painterResource(R.drawable.more_vert), contentDescription = stringResource(R.string.more_options), modifier = Modifier.size(22.dp))
                 }
             }
         }
@@ -4800,7 +4800,7 @@ fun V10PlayerContent(
                 if (mediaMetadata.explicit) {
                     Icon(
                         painter = painterResource(R.drawable.explicit),
-                        contentDescription = "Explicit",
+                        contentDescription = stringResource(R.string.library_explicit),
                         tint = accent.copy(alpha = 0.8f),
                         modifier = Modifier
                             .padding(end = 6.dp)
@@ -4882,7 +4882,7 @@ fun V10PlayerContent(
                     field = field,
                     size = 80.dp
                 ) {
-                    Icon(painter = painterResource(R.drawable.skip_next), contentDescription = "Next", modifier = Modifier.size(34.dp))
+                    Icon(painter = painterResource(R.drawable.skip_next), contentDescription = stringResource(R.string.next), modifier = Modifier.size(34.dp))
                 }
             }
 
@@ -4903,7 +4903,7 @@ fun V10PlayerContent(
                     field = field,
                     size = 80.dp
                 ) {
-                    Icon(painter = painterResource(R.drawable.skip_previous), contentDescription = "Previous", modifier = Modifier.size(34.dp))
+                    Icon(painter = painterResource(R.drawable.skip_previous), contentDescription = stringResource(R.string.widget_previous), modifier = Modifier.size(34.dp))
                 }
 
                 Column(modifier = Modifier.weight(1f)) {
@@ -5066,7 +5066,7 @@ private fun EditorialDieCutArt(
             if (artworkUrl != null) {
                 AsyncImage(
                     model = artworkUrl,
-                    contentDescription = "Album Art",
+                    contentDescription = null,
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop
                 )
