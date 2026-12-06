@@ -71,12 +71,12 @@ To check a file, run `apksigner verify --print-certs <file>.apk` from the Androi
 
 <div align="center" id="screenshots">
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_2.jpg" alt="Live lyrics" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_4.jpg" alt="Listening statistics" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_5.jpg" alt="Artist" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_6.jpg" alt="Album" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_7.jpg" alt="Player" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_9.jpg" alt="Settings" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_1.jpg" alt="My top 50 playlist" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_2.jpg" alt="Player" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_3.jpg" alt="YouTube Music playlist" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_4.jpg" alt="Artist" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_5.jpg" alt="Listening statistics" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_6.jpg" alt="Live lyrics with romanization" width="30%" />
 
 </div>
 

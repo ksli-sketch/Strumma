@@ -71,12 +71,12 @@ B0:57:8E:E5:C0:12:A3:C3:48:56:2B:5F:03:DF:CA:A8:08:55:DD:B4:89:7A:8A:FF:06:20:53
 
 <div align="center" id="screenshots">
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_2.jpg" alt="ライブ歌詞" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_4.jpg" alt="リスニング統計" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_5.jpg" alt="アーティスト" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_6.jpg" alt="アルバム" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_7.jpg" alt="プレイヤー" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_9.jpg" alt="設定" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_1.jpg" alt="「My top 50」プレイリスト" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_2.jpg" alt="プレイヤー" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_3.jpg" alt="YouTube Music のプレイリスト" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_4.jpg" alt="アーティスト" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_5.jpg" alt="リスニング統計" width="30%" />
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screenshot_6.jpg" alt="ローマ字表記付きのライブ歌詞" width="30%" />
 
 </div>
 
