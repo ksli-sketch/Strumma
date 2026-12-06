@@ -491,7 +491,7 @@ object YouTube {
                     thumbnail = albumThumbnail.normalizedUrl,
                     thumbnailWidth = albumThumbnail.width,
                     thumbnailHeight = albumThumbnail.height,
-                    explicit = false, // TODO: Extract explicit badge for albums from YouTube response
+                    explicit = AlbumPage.isExplicit(response),
                 )
             val inlineSongs = if (withSongs) AlbumPage.getSongs(response, albumItem) else emptyList()
             val songs =

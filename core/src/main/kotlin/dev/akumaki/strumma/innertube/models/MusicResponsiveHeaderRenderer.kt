@@ -15,6 +15,8 @@ data class MusicResponsiveHeaderRenderer(
     val buttons: List<Button> = emptyList(),
     val title: Runs,
     val subtitle: Runs,
+    // Album headers carry the explicit badge here.
+    val subtitleBadge: List<Badges>? = null,
     val secondSubtitle: Runs? = null,
     val straplineTextOne: Runs? = null,
     val description: Description? = null,
