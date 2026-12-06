@@ -2887,7 +2887,7 @@ class MainActivity : ComponentActivity() {
                                 }.onFailure { reportException(it) }
                         }
                     } else {
-                        navController.navigate("online_playlist/$playlistId")
+                        YouTubeLinkRoutes.onlinePlaylistOrNull(playlistId)?.let { route -> navController.navigate(route) }
                     }
                 }
             }
@@ -2960,7 +2960,7 @@ class MainActivity : ComponentActivity() {
                                     pendingDeepLinkQueue = YouTubeQueue.playlist(it)
                                     startMusicServiceSafely()
                                     playPendingDeepLinkQueueIfReady()
-                                } ?: navController.navigate("online_playlist/$playlistId")
+                                } ?: YouTubeLinkRoutes.onlinePlaylistOrNull(playlistId)?.let { route -> navController.navigate(route) }
                             }.onFailure {
                                 reportException(it)
                             }
